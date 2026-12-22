@@ -1,0 +1,29 @@
+{
+  "recordedAt": "2026-12-22T01:12:31.721Z",
+  "status": "blocked-awaiting-local-authentication",
+  "buildId": "tBuK8aQ8PNkPjJ4jLfxKp",
+  "sourceSetSha256": "1016a530dfc2409ab64312be714a90294ebcd8ea761f52fcd0f37e7dbb6d6381",
+  "origin": "http://localhost:3102",
+  "server": "Verified candidate Production build running on loopback port 3102",
+  "observed": [
+    "Local homepage loaded in native DuckDuckGo",
+    "Existing populated MHD Analysis route redirected to Member Login",
+    "No authenticated populated Analysis page reached in this preflight"
+  ],
+  "notCompleted": [
+    "123-row source loading and charts",
+    "123-row whole-log / pull selection and return",
+    "144-row source loading and charts",
+    "144-row fourth-gear selection and return",
+    "Analysis navigation and approved stacked-section visual inspection"
+  ],
+  "accessAction": "User asked to sign in locally; no credentials requested in chat, extracted or stored. Awaiting response.",
+  "previousEvidence": {
+    "date": "2026-11-01",
+    "path": "../consistency/browser-verification.json",
+    "disposition": "Historical only; not represented as refreshed December acceptance"
+  },
+  "syntheticBm3": "Separate from browser checks; focused real-render checks passed. No authentic BM3 acceptance claimed.",
+  "subscriberWrites": false,
+  "visualChanges": false
+}

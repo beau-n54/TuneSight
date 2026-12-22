@@ -1,0 +1,360 @@
+diff --git a/app/dashboard/vehicles/[id]/analysis/page.tsx b/app/dashboard/vehicles/[id]/analysis/page.tsx
+index 132ba7e..a3d5452 100644
+--- a/app/dashboard/vehicles/[id]/analysis/page.tsx
++++ b/app/dashboard/vehicles/[id]/analysis/page.tsx
+@@ -246,13 +246,21 @@ export default async function AnalysisPage({ params, searchParams }: PageProps)
+     log => readAnalysisSource(log, user.id, vehicle.id), query.log);
+   const latestLog = selection.result ? selection.log : measurementSelection?.log ?? selection.log;
+   const source = measurementSelection?.source ?? (latestLog ? await readAnalysisSource(latestLog, user.id, vehicle.id) : null);
+-  const recovered = recoverAnalysisWorkspace({log: latestLog, owner: user.id, vehicle: vehicleContext, source});
++  // Existing stored provenance binds ownership/lifecycle, not this source digest
++  // and dispatch interpretation. Coincident metrics cannot establish compatibility.
++  // For affected reads retain that authority as history and present source facts;
++  // do not substitute unbound historical or newly inferred diagnostic conclusions.
++  const incompatibleStoredInterpretation = Boolean(selection.result) && source?.state === "available" && Boolean(source.digest)
++    && source.measurements?.interpretation.changedFromReleasedDispatch === true;
++  const useStoredInterpretation = Boolean(selection.result) && query.reprocess !== "1" && !incompatibleStoredInterpretation;
++  const recovered = recoverAnalysisWorkspace({log: latestLog, owner: user.id, vehicle: vehicleContext, source,
++    allowDiagnostics: !incompatibleStoredInterpretation});
+   const factualEvidence = analysisEvidenceSections(source);
+   const observations = sourceObservationEvents(source);
+   const investigation = sourceInvestigation(source);
+   const calibrationEvidence = readAnalysisCalibration(latestLog, user.id, vehicle.id).then(context =>
+     resolveAnalysisCalibration(context, latestLog, user.id, vehicle.id, factualEvidence.ranges.map(range => range.channel)));
+-  const diagnosticsAvailable = (Boolean(selection.result) && query.reprocess !== "1") || recovered.diagnostics;
++  const diagnosticsAvailable = useStoredInterpretation || recovered.diagnostics;
+   const sourcePanel = <SourceMeasurements vehicleId={vehicle.id} vehicle={vehicleContext} logs={ownedLogs} selected={latestLog} source={source}
+     diagnostics={diagnosticsAvailable} historyUnavailable={historyUnavailable} priorResultId={selection.result?.id ?? latestLog?.authoritative_log_summary_id ?? null}/>;
+ 
+@@ -340,7 +348,7 @@ export default async function AnalysisPage({ params, searchParams }: PageProps)
+       : null;
+ 
+   // Historical rows are immutable lineage, not current diagnostic authority.
+-  const latestSummary = selection.result && query.reprocess !== "1" ? storedSummary : recovered.summaryRow;
++  const latestSummary = useStoredInterpretation ? storedSummary : recovered.summaryRow;
+ 
+   const { data: historicalAuthorityLogs } = await supabase
+     .from("logs")
+diff --git a/lib/analysis/analysisCapabilities.ts b/lib/analysis/analysisCapabilities.ts
+index 0bb02d4..56ba847 100644
+--- a/lib/analysis/analysisCapabilities.ts
++++ b/lib/analysis/analysisCapabilities.ts
+@@ -8,6 +8,7 @@ import { loadEvidenceReloadWithProvenance } from "./evidenceProvenance.ts";
+ import type { TranslatedLogRow } from "../logging/types.ts";
+ import type { VehicleSetup } from "./types.ts";
+ import { channelRecognition } from "../logging/channelRecognition.ts";
++import { sourceInterpretation } from "./sourceInterpretation.ts";
+ 
+ export type OwnedLog = { id: string; user_id: string; vehicle_id: string; created_at: string; log_name?: string | null; raw_source_storage_path?: string | null; file_url?: string | null; authoritative_log_summary_id?: string | null };
+ export type OwnedResult = { id: string; user_id: string; vehicle_id: string; log_id: string; created_at?: string; summary?: unknown };
+@@ -67,11 +68,12 @@ export function parseSourceMeasurements(text: string) {
+     metadataTrailer = true;
+   }
+   const translated = translateLogRows(csv.rows);
++  const interpretation = sourceInterpretation(csv.rows, translated);
+   const recognition = channelRecognition(csv.headers, translated.platform, Object.values(channelDefinitions).map(([field]) => field));
+   const headerEvidence = {headers: csv.headers, unassigned: recognition.unassigned,
+     channels: Object.entries(channelDefinitions).filter(([key,[field]]) => !(/^(timing_correction_cyl_[78]|ignition_timing_cyl_)/.test(key)) || recognition.fields[field]?.length).map(([key, [field]]) => ({key, headers: recognition.fields[field]}))};
+   const qualification = qualifyTranslatedEvidenceSource(translated, {sourceLogId: null, sourceAvailability: "unknown"});
+-  if (qualification.kind === "unsupported_source") return {headerEvidence, parsedLog: null, timestamps: null, channels: [] as {key: string; unit: string; values: (number | null)[]}[], blockers: ["CSV parsed, but no qualified channel/unit translator exists for this source format. No measurements or diagnostic conclusions are inferred."], sourceFormat: translated.platform, sampleCount: csv.rows.length};
++  if (qualification.kind === "unsupported_source") return {interpretation, headerEvidence, parsedLog: null, timestamps: null, channels: [] as {key: string; unit: string; values: (number | null)[]}[], blockers: ["CSV parsed, but no qualified channel/unit translator exists for this source format. No measurements or diagnostic conclusions are inferred."], sourceFormat: translated.platform, sampleCount: csv.rows.length};
+   const times = translated.rows.map(row => row.time);
+   const timestamps = times.length && times.every(finite) && times.every((value, index) => index === 0 || value > times[index - 1]!) ? times as number[] : null;
+   const channels: {key: string; unit: string; values: (number | null)[]}[] = [];
+@@ -93,7 +95,7 @@ export function parseSourceMeasurements(text: string) {
+   let parsedLog: ParsedLog | null = null;
+   try { parsedLog = buildQualifiedParsedLog(translated); }
+   catch { blockers.push("Diagnostic input unavailable: aligned finite RPM and a strictly increasing timebase are required."); }
+-  return {headerEvidence, parsedLog, timestamps, channels, blockers, sourceFormat: translated.platform, sampleCount: translated.rows.length};
++  return {interpretation, headerEvidence, parsedLog, timestamps, channels, blockers, sourceFormat: translated.platform, sampleCount: translated.rows.length};
+ }
+ export type SourceMeasurements = Omit<ReturnType<typeof parseSourceMeasurements>, "headerEvidence"> & {
+   headerEvidence?: ReturnType<typeof parseSourceMeasurements>["headerEvidence"];
+diff --git a/lib/analysis/analysisWorkspace.test.ts b/lib/analysis/analysisWorkspace.test.ts
+index 461f341..32b229f 100644
+--- a/lib/analysis/analysisWorkspace.test.ts
++++ b/lib/analysis/analysisWorkspace.test.ts
+@@ -38,6 +38,7 @@ let authorised = true, declaration = "N54b30", selectedSource: AnalysisSource, h
+ let admittedContext: AnalysisCalibrationContext | null = null;
+ let delayedCalibration: Promise<AnalysisCalibrationContext> | null = null;
+ let calibrationReads = 0;
++let storedReadFixture: {logs: Record<string, unknown>[]; summaries: Record<string, unknown>[]} | null = null;
+ const logs = ["first", "second"].map((id, index) => ({id, user_id: "owner", vehicle_id: "vehicle", created_at: `2026-01-0${index + 1}`, log_name: id, authoritative_log_summary_id: null}));
+ const reads: string[] = [];
+ function query(table: string) {
+@@ -50,8 +51,8 @@ function query(table: string) {
+     summary: {engine_v2: {inputQualification: {contract: "qualified-source-v1", platform: "n54"}}},
+   }));
+   const result = () => ({data: table === "vehicles" ? {id: "vehicle", engine_code: declaration, nickname: "Controlled vehicle"}
+-    : table === "logs" ? logs.map(log => historicalN54 ? {...log, authoritative_log_summary_id: `result-${log.id}`} : log)
+-    : table === "log_summaries" && historicalN54 ? historicalRows : [], error: null});
++    : table === "logs" ? storedReadFixture?.logs ?? logs.map(log => historicalN54 ? {...log, authoritative_log_summary_id: `result-${log.id}`} : log)
++    : table === "log_summaries" ? storedReadFixture?.summaries ?? (historicalN54 ? historicalRows : []) : [], error: null});
+   q.single = async () => result();
+   q.maybeSingle = async () => ({data: null, error: null});
+   q.then = (resolve: (value: unknown) => unknown) => Promise.resolve(result()).then(resolve);
+@@ -283,3 +284,144 @@ test("telemetry server tree does not await supplementary Calibration; one read s
+   assert.match(html,/50 source samples/);assert.equal(calibrationReads,1);
+  } finally {if(timer)clearTimeout(timer); finish({state:"unavailable",reason:"Synthetic end"}); delayedCalibration=null;}
+ });
++
++// Synthetic historical authority plus the actual current Analysis tree. These
++// fixtures never call a write method or reprocess action and preserve all bytes.
++const a02Rows = Array.from({length: 8}, (_, i) => ({Time: i / 2, RPM: 3000 + i * 250,
++  "Boost (psi)": 10, "Boost Target (psi)": 12, "Pedal Position (%)": 95, "Wastegate (%)": 60}));
++const asCsv = (rows: Record<string, unknown>[]) => Object.keys(rows[0]).join(",") + "\n" + rows.map(row => Object.values(row).join(",")).join("\n");
++function storedReadHistory(boost = 22, modern = false) {
++  const engine = structuredClone(recover().summaryRow!.summary.engine_v2!);
++  engine.quickVerdict.summary = "SYNTHETIC STORED VERDICT";
++  assert(engine.events.length > 0); // Real previously derived dependent findings.
++  const value = {logs: logs.map(log => ({...log, authoritative_log_summary_id: `result-${log.id}`,
++    raw_source_storage_path: `owner/vehicle/${log.id}.csv`, evidence_source_availability: "unknown", evidence_lifecycle_state: "legacy_unclassified",
++    evidence_processing_contract_version: null, evidence_processing_stage: null, evidence_processing_outcome_kind: null,
++    evidence_logger_platform: null, evidence_processing_reason_code: null, evidence_retry_disposition: null,
++    evidence_diagnostic_reference: null, evidence_processing_started_at: null, evidence_processing_completed_at: null})),
++    summaries: logs.map((log, i) => ({id: `result-${log.id}`, user_id: "owner", vehicle_id: "vehicle", log_id: log.id,
++      avg_boost: boost, max_boost: boost, maxIat: 30 + i * 30, minRailPressure: 2000 - i * 500,
++      cylinderCorrections: {cyl1: -6}, summary: {engine_v2: {...structuredClone(engine), ...(modern ? {evidenceProvenance: {
++        provenanceContractVersion: "1.0", logId: log.id, vehicleId: "vehicle", userId: "owner", sourceAvailability: "available",
++        rawSourceStoragePath: `owner/vehicle/${log.id}.csv`, loggerPlatform: "bm3", processingContractVersion: "1.0", processingStartedAt: "2026-11-01T00:00:00Z",
++      }} : {})}}}))};
++  function freeze(value: unknown) { if (value && typeof value === "object") {Object.values(value).forEach(freeze); Object.freeze(value);} }
++  freeze(value);
++  return value;
++}
++async function actualCurrentView() {
++  declaration = "N54b30"; reads.length = 0;
++  const tree = await Page({params: Promise.resolve({id: "vehicle"}), searchParams: Promise.resolve({log: "first"})});
++  const nodes: {type: {name?: string}; props: Record<string, unknown>}[] = [];
++  function walk(value: unknown) {
++    if (Array.isArray(value)) {value.forEach(walk); return;}
++    if (!React.isValidElement(value)) return;
++    const node = value as typeof nodes[number]; nodes.push(node); Object.values(node.props).forEach(walk);
++  }
++  walk(tree);
++  const graphs = nodes.filter(node => node.type.name === "TelemetryGraphV1");
++  const html = renderToStaticMarkup(await resolveServerTree(tree)) as string;
++  return {html, telemetry: graphs[0]?.props.telemetry as Record<string, (number | null)[]> | undefined,
++    chartEvents: graphs[0]?.props.events as {id: string}[] | undefined,
++    sourceProps: nodes.find(node => node.type.name === "SourceMeasurements")?.props};
++}
++function metricText(html: string, title: string) {
++  const start = html.indexOf(title); assert(start >= 0, title);
++  return html.slice(start, start + 200);
++}
++
++for (const conflicting of [false, true]) test(`A02 actual current view excludes incompatible stored metrics/findings: ${conflicting ? "conflicting boost" : "original collision"}`, async () => {
++  storedReadFixture = storedReadHistory();
++  selectedSource = {state: "available", digest: "isolated-a02-source", finding: "Synthetic source", measurements: parseSourceMeasurements(asCsv(a02Rows.map(row => conflicting ? {...row, "Boost Mean PSI": 22} : row)))};
++  const before = JSON.stringify({storedReadFixture, selectedSource});
++  try {
++    const {html, telemetry, chartEvents, sourceProps} = await actualCurrentView();
++    assert.match(html, /Read-only view of the selected original source; stored results remain unchanged/);
++    assert.match(html, /Prior stored result: result-first/);
++    assert.doesNotMatch(html, /Qualified stored analysis for the selected log|SYNTHETIC STORED VERDICT|Cylinder Correction Trend|No Significant Engineering Warnings/);
++    assert.equal(sourceProps?.diagnostics, false);
++    assert.deepEqual(telemetry?.boost ?? null, conflicting ? null : Array(8).fill(10));
++    assert.deepEqual(telemetry?.boostTarget, Array(8).fill(12));
++    assert.deepEqual(telemetry?.accelerator_pedal, Array(8).fill(95));
++    assert.deepEqual(telemetry?.wgdc, Array(8).fill(60));
++    assert.match(metricText(html, "Whole-log Average Boost (psi)"), conflicting ? /Interpretation unavailable/ : />10\.00</);
++    assert.match(metricText(html, "Whole-log Average Boost Target (psi)"), />12\.0</);
++    assert.match(metricText(html, "Whole-log Max WGDC (%)"), />60\.0</);
++    assert.match(metricText(html, "Throttle Closure Detected"), /Interpretation unavailable/);
++    assert.match(html, /Boost Control Engineering Inspection Panel/);
++    assert((chartEvents ?? []).every(event => !event.id || event.id.startsWith("actual-below-target:")));
++    assert.equal(JSON.stringify({storedReadFixture, selectedSource}), before);
++  } finally {storedReadFixture = null;}
++});
++
++test("matching historical metric values do not prove a compatible interpretation", async () => {
++  storedReadFixture = storedReadHistory(10);
++  selectedSource = {state: "available", digest: "isolated-a02-source", finding: "Synthetic", measurements: parseSourceMeasurements(asCsv(a02Rows))};
++  try {
++    const {html, sourceProps} = await actualCurrentView();
++    assert.match(metricText(html, "Whole-log Average Boost (psi)"), />10\.00</);
++    assert.equal(sourceProps?.diagnostics, false);
++    assert.doesNotMatch(html, /SYNTHETIC STORED VERDICT|Qualified stored analysis for the selected log/);
++  } finally {storedReadFixture = null;}
++});
++
++test("modern provenance and matching format/value still do not bind a stored result to the current source interpretation", async () => {
++  const fixture = storedReadHistory(10, true); storedReadFixture = fixture;
++  selectedSource = {state: "available", digest: "isolated-a02-source", finding: "Synthetic", measurements: parseSourceMeasurements(asCsv(a02Rows))};
++  const before = JSON.stringify(fixture);
++  try {
++    const {selectAnalysisEvidence} = load("lib/analysis/analysisCapabilities.ts") as typeof import("./analysisCapabilities.ts");
++    const admitted = await selectAnalysisEvidence(fixture.logs, fixture.summaries, "owner", {vehicleId: "vehicle", engineCode: "N54b30"}, "first");
++    assert.equal(admitted.result?.id, "result-first");
++    const {html, sourceProps} = await actualCurrentView();
++    assert.equal(sourceProps?.diagnostics, false);
++    assert.doesNotMatch(html, /SYNTHETIC STORED VERDICT|Qualified stored analysis for the selected log/);
++    assert.equal(JSON.stringify(fixture), before);
++  } finally {storedReadFixture = null;}
++});
++
++for (const layout of ["mhd", "shared", "direct-bm3"]) test(`compatible admitted historical ${layout} keeps its existing current-result path`, async () => {
++  const rows = a02Rows.map(row => layout === "mhd" ? {Time: row.Time, RPM: row.RPM, "Boost Mean PSI": 10, "Boost target (PSI)": 12, "Accel Ped. Pos. (%)": 95, "WGDC Bank 1 (%)": 60}
++    : layout === "shared" ? {Time: row.Time, RPM: row.RPM, "Boost (Pre-Throttle)[psig]": 10, "Boost pressure (Target)[psig]": 12, "Accel. Pedal[%]": 95, "WGDC[%]": 60}
++      : {Time: row.Time, RPM: row.RPM, "Boost (psi)": 10, "Target Boost (psi)": 12, "Pedal Position (%)": 95, "Wastegate (%)": 60});
++  storedReadFixture = storedReadHistory(10);
++  selectedSource = {state: "available", digest: "isolated-unchanged-source", finding: "Synthetic", measurements: parseSourceMeasurements(asCsv(rows))};
++  const before = JSON.stringify(storedReadFixture);
++  try {
++    assert.equal(selectedSource.measurements?.interpretation.changedFromReleasedDispatch, false);
++    const {html, telemetry, sourceProps} = await actualCurrentView();
++    assert.match(html, /Qualified stored analysis for the selected log/); assert.match(html, /SYNTHETIC STORED VERDICT/);
++    assert.equal(sourceProps?.diagnostics, true); assert.deepEqual(telemetry?.boost, Array(8).fill(10));
++    assert.equal(JSON.stringify(storedReadFixture), before);
++  } finally {storedReadFixture = null;}
++});
++
++for (const state of ["missing", "temporarily_unavailable", "unresolved"] as const) test(`missing fresh interpretation (${state}) preserves admitted history without creating fresh charts`, async () => {
++  storedReadFixture = storedReadHistory();
++  selectedSource = {state, measurements: null, digest: null, finding: "Synthetic unavailable source"};
++  const before = JSON.stringify(storedReadFixture);
++  try {
++    const {html, telemetry} = await actualCurrentView();
++    assert.match(html, /Qualified stored analysis for the selected log|SYNTHETIC STORED VERDICT/);
++    assert.match(html, /Source inspection unavailable/); assert.equal(telemetry, undefined);
++    assert.match(metricText(html, "Whole-log Average Boost (psi)"), />22\.00</);
++    assert.equal(JSON.stringify(storedReadFixture), before);
++  } finally {storedReadFixture = null;}
++});
++
++test("affected source with invalid RPM retains measured values without restoring stored dependent conclusions", async () => {
++  storedReadFixture = storedReadHistory();
++  selectedSource = {state: "available", digest: "isolated-invalid-rpm", finding: "Synthetic", measurements: parseSourceMeasurements(asCsv(a02Rows.map(row => ({...row, RPM: ""}))))};
++  try {
++    const {html, telemetry, sourceProps} = await actualCurrentView();
++    assert.equal(sourceProps?.diagnostics, false); assert.deepEqual(telemetry?.boost, Array(8).fill(10));
++    assert.doesNotMatch(html, /SYNTHETIC STORED VERDICT|Cylinder Correction Trend/);
++    assert.match(metricText(html, "Throttle Closure Detected"), /Interpretation unavailable/);
++  } finally {storedReadFixture = null;}
++});
++
++test("affected reads still fail authentication before accessing history/source", async () => {
++  storedReadFixture = storedReadHistory(); authorised = false;
++  try {await assert.rejects(actualCurrentView(), /signed-out/); assert.deepEqual(reads, []);}
++  finally {storedReadFixture = null; authorised = true;}
++});
+diff --git a/lib/analysis/analysisWorkspace.ts b/lib/analysis/analysisWorkspace.ts
+index 063dc64..7f32156 100644
+--- a/lib/analysis/analysisWorkspace.ts
++++ b/lib/analysis/analysisWorkspace.ts
+@@ -7,6 +7,7 @@ import type { VehicleSetup } from "./types";
+ /** Response-only view. Deliberately no database, storage or write capability. */
+ export function recoverAnalysisWorkspace(input: {
+   log: OwnedLog | null; owner: string; vehicle: VehicleSetup; source: AnalysisSource | null;
++  allowDiagnostics?: boolean;
+ }) {
+   const { log, owner, vehicle, source } = input;
+   const owned = log?.user_id === owner && log.vehicle_id === vehicle.vehicleId;
+@@ -21,10 +22,10 @@ export function recoverAnalysisWorkspace(input: {
+   const average = (key: string) => { const values = observed(key); return values.length ? values.reduce((a, b) => a + b, 0) / values.length : null; };
+   let analysis: ReturnType<typeof buildAnalysisResult> | null = null;
+   let finding = !measurements ? source?.finding ?? "No owned source is selected."
+-    : qualifiedAnalysisPlatform(vehicle) === "unknown"
++    : input.allowDiagnostics === false || qualifiedAnalysisPlatform(vehicle) === "unknown"
+       ? "Owned source recovered. Source-derived events, comparisons and inspection evidence are available. A platform-specific fault conclusion requires its own applicable rule and complete inputs."
+       : "Source measurements recovered. Diagnostic input lacks a fully observed RPM channel or qualified timebase.";
+-  if (measurements?.parsedLog && qualifiedAnalysisPlatform(vehicle) === "n54") {
++  if (input.allowDiagnostics !== false && measurements?.parsedLog && qualifiedAnalysisPlatform(vehicle) === "n54") {
+     try {
+       // An unrelated latest tune/profile cannot establish which tune produced this log.
+       analysis = buildAnalysisResult({ parsedLog: measurements.parsedLog, vehicle, tuneProfile: null });
+diff --git a/lib/analysis/sourceInterpretation.ts b/lib/analysis/sourceInterpretation.ts
+new file mode 100644
+--- /dev/null
++++ b/lib/analysis/sourceInterpretation.ts
+@@ -0,0 +1,30 @@
++import { translateBm3Rows } from "../logging/bm3.ts";
++import { channelRecognition } from "../logging/channelRecognition.ts";
++import { translateMhdRows } from "../logging/mhd.ts";
++import type { TranslatedLog } from "../logging/types.ts";
++
++/** Read-time evidence about this exact source, not a stored-result version claim. */
++export function sourceInterpretation(rawRows: Record<string, unknown>[], translated: TranslatedLog) {
++  const contract = "mhd-bm3-dispatch-v2" as const;
++  const unchanged = { contract, changedFromReleasedDispatch: false };
++  if (translated.platform !== "mhd" && translated.platform !== "bm3") return unchanged;
++  const headers = Object.keys(rawRows[0] ?? {});
++  const signature = ["boostPsi", "boostTargetPsi", "acceleratorPedal"];
++  const recognition = channelRecognition(headers, "bm3", signature);
++  if (!signature.every(field => recognition.fields[field].length > 0)) return unchanged;
++
++  // These are the released MHD route hints retained by the A02 dispatcher.
++  // Only an already selected MHD/BM3 route and its exact BM3 signature reach here.
++  const priorMhd = headers.some(header => ["boost mean psi", "boost target", "wgdc", "bank 1 afr"]
++    .some(hint => header.toLowerCase().includes(hint)));
++  const priorFormat = priorMhd ? "mhd" : "bm3";
++  if (translated.platform !== priorFormat) return { contract, changedFromReleasedDispatch: true };
++
++  // Replay the unchanged former channel contract against the SAME source rows.
++  // A contract switch is affected even when readings coincide. This comparison
++  // detects additional withheld observations; it never compares stored numbers
++  // or treats matching stored metrics as proof of compatible provenance.
++  const prior = priorMhd ? translateMhdRows(rawRows) : translateBm3Rows(rawRows);
++  return { contract, changedFromReleasedDispatch: translated.rows.some((row, index) =>
++    Object.keys(row).some(field => row[field] !== prior.rows[index]?.[field])) };
++}
+diff --git a/lib/analysis/sourceInterpretation.test.ts b/lib/analysis/sourceInterpretation.test.ts
+new file mode 100644
+--- /dev/null
++++ b/lib/analysis/sourceInterpretation.test.ts
+@@ -0,0 +1,55 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { parseSourceMeasurements } from "./analysisCapabilities.ts";
++
++const bm3 = {Time: 0, RPM: 3000, "Boost (psi)": 10, "Boost Target (psi)": 12, "Pedal Position (%)": 95, "Wastegate (%)": 60};
++const shared = {Time: 0, RPM: 3000, "Boost (Pre-Throttle)[psig]": 10, "Boost pressure (Target)[psig]": 12, "Accel. Pedal[%]": 95, "WGDC[%]": 60};
++const parse = (row: Record<string, unknown>) => parseSourceMeasurements(Object.keys(row).join(",") + "\n" + Object.values(row).join(","));
++
++test("A02 interpretation evidence records a source-contract switch independently of stored values", () => {
++  for (const row of [bm3, {...bm3, "Boost Mean PSI": 22}, {...bm3, "Boost Mean PSI": 10}, {...bm3, "Boost Mean PSI": ""}]) {
++    const before = JSON.stringify(row), result = parse(row);
++    assert.deepEqual(result.interpretation, {contract: "mhd-bm3-dispatch-v2", changedFromReleasedDispatch: true});
++    assert.equal(JSON.stringify(row), before);
++  }
++});
++
++test("unchanged MHD, complete shared layouts and already-direct BM3 remain outside the correction", () => {
++  for (const row of [
++    shared,
++    {Time: 0, RPM: 3000, "Boost Mean PSI": 10, "Boost target (PSI)": 12, "Accel Ped. Pos. (%)": 95, "WGDC Bank 1 (%)": 60},
++    {Time: 0, RPM: 3000, "Boost (psi)": 10, "Target Boost (psi)": 12, "Pedal Position (%)": 95, "Wastegate (%)": 60},
++    {...shared, "Lambda Actual": 0.85},
++  ]) assert.equal(parse(row).interpretation.changedFromReleasedDispatch, false);
++});
++
++test("same-contract conflicts and opposing ambiguity are affected even without a format switch", () => {
++  for (const row of [
++    {...shared, "Rail pressure mean 1 (PSI)": 2400, "Rail Pressure (psi)": 2200},
++    {...shared, "Boost (psi)": 10}, // BM3 duplicate aliases force withholding despite equal numbers.
++    {...shared, "Boost (psi)": ""},
++  ]) {
++    const result = parse(row);
++    assert.equal(result.sourceFormat, "mhd");
++    assert.equal(result.interpretation.changedFromReleasedDispatch, true);
++  }
++  assert.equal(parse({...shared, "Rail pressure mean 1 (PSI)": 2200, "Rail Pressure (psi)": 2200}).interpretation.changedFromReleasedDispatch, false);
++});
++
++test("generic aliases, unsupported units and unrelated routes do not gain interpretation or parser support", () => {
++  for (const row of [
++    {Time: 0, Gear: 3, "Engine speed[1/min]": 3000},
++    {Time: 0, "Manifold Pressure": 10, "Engine Speed (RPM)": 3000},
++    {ProTool: "log", time: 0, rpm: 3000},
++    {Time: 0, RPM: 3000, "Boost (kPa)": 10, "Boost Target (bar)": 12, "Pedal Position": 95},
++  ]) assert.equal(parse(row).interpretation.changedFromReleasedDispatch, false);
++  assert.throws(() => parseSourceMeasurements("Time,RPM,RPM\n0,3000,3000"), /Ambiguous/);
++});
++
++test("later-row disagreements are captured while agreeing shared source rows remain unchanged", () => {
++  const row = {...shared, "Rail pressure mean 1 (PSI)": 2200, "Rail Pressure (psi)": 2200};
++  const text = Object.keys(row).join(",") + "\n" + Object.values(row).join(",") + "\n" + Object.values({...row, Time: 1, "Rail Pressure (psi)": 2400}).join(",");
++  const result = parseSourceMeasurements(text);
++  assert.equal(result.interpretation.changedFromReleasedDispatch, true);
++  assert.deepEqual(result.channels.find(channel => channel.key === "rail_pressure")?.values, [2200, null]);
++});

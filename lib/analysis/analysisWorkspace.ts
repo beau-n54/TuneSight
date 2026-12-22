@@ -7,6 +7,7 @@ import type { VehicleSetup } from "./types";
 /** Response-only view. Deliberately no database, storage or write capability. */
 export function recoverAnalysisWorkspace(input: {
   log: OwnedLog | null; owner: string; vehicle: VehicleSetup; source: AnalysisSource | null;
+  allowDiagnostics?: boolean;
 }) {
   const { log, owner, vehicle, source } = input;
   const owned = log?.user_id === owner && log.vehicle_id === vehicle.vehicleId;
@@ -21,10 +22,10 @@ export function recoverAnalysisWorkspace(input: {
   const average = (key: string) => { const values = observed(key); return values.length ? values.reduce((a, b) => a + b, 0) / values.length : null; };
   let analysis: ReturnType<typeof buildAnalysisResult> | null = null;
   let finding = !measurements ? source?.finding ?? "No owned source is selected."
-    : qualifiedAnalysisPlatform(vehicle) === "unknown"
+    : input.allowDiagnostics === false || qualifiedAnalysisPlatform(vehicle) === "unknown"
       ? "Owned source recovered. Source-derived events, comparisons and inspection evidence are available. A platform-specific fault conclusion requires its own applicable rule and complete inputs."
       : "Source measurements recovered. Diagnostic input lacks a fully observed RPM channel or qualified timebase.";
-  if (measurements?.parsedLog && qualifiedAnalysisPlatform(vehicle) === "n54") {
+  if (input.allowDiagnostics !== false && measurements?.parsedLog && qualifiedAnalysisPlatform(vehicle) === "n54") {
     try {
       // An unrelated latest tune/profile cannot establish which tune produced this log.
       analysis = buildAnalysisResult({ parsedLog: measurements.parsedLog, vehicle, tuneProfile: null });

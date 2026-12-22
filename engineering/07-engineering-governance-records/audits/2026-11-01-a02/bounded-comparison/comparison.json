@@ -1,0 +1,2932 @@
+{
+  "recordedAt": "2026-11-01T08:58:30.484Z",
+  "baseline": "8b0b413094701c891ee09a2563d8ee9e63d8ec62",
+  "sourceSetSha256": "a60a5e2ffe99e0f9223a0419cbb20b2649bbba25e6139892a79c03577d9ef4a9",
+  "sourceFilesUnchanged": 643,
+  "scope": "Four isolated synthetic real-page renders; exact same admitted historical rows across both cases and revisions; no subscriber access, reprocess query, application edit or broad test rerun",
+  "method": "Existing read-only auth/database/source test boundary. Actual released/candidate dispatcher loaded in memory; page-selected chart props resolved by actual chart definitions and resolver; matching real inspection-panel markup asserted. Stored/source component markup and internal provenance captured independently. This is controlled server-render evidence, not a new browser smoke test.",
+  "fixtureLimitation": "Stored average/max boost 22 psi is the same previously used admitted synthetic legacy record. It is not claimed to have been generated from the original six-header BM3 input by the released parser. No actual affected subscriber record is established.",
+  "fixtures": {
+    "original-bm3-collision": {
+      "csv": "Time,RPM,Boost (psi),Boost Target (psi),Pedal Position (%),Wastegate (%)\n0,3000,10,12,95,60\n0.5,3250,10,12,95,60\n1,3500,10,12,95,60\n1.5,3750,10,12,95,60\n2,4000,10,12,95,60\n2.5,4250,10,12,95,60\n3,4500,10,12,95,60\n3.5,4750,10,12,95,60",
+      "sha256": "7fce4b0f38362ecfa4314ddcfef00acc6bcb24e9fd5567337b58b78197ab6126",
+      "synthetic": true
+    },
+    "conflicting-boost": {
+      "csv": "Time,RPM,Boost (psi),Boost Target (psi),Pedal Position (%),Wastegate (%),Boost Mean PSI\n0,3000,10,12,95,60,22\n0.5,3250,10,12,95,60,22\n1,3500,10,12,95,60,22\n1.5,3750,10,12,95,60,22\n2,4000,10,12,95,60,22\n2.5,4250,10,12,95,60,22\n3,4500,10,12,95,60,22\n3.5,4750,10,12,95,60,22",
+      "sha256": "4090526b776ac8fd20b6720d4c4d808c38b99df2d8a0ff708f6bb13c4ef1aeca",
+      "synthetic": true
+    }
+  },
+  "results": [
+    {
+      "scenario": "original-bm3-collision",
+      "revision": "released-baseline",
+      "sourceSha256": "7fce4b0f38362ecfa4314ddcfef00acc6bcb24e9fd5567337b58b78197ab6126",
+      "dispatcherSha256": "8b053f2f8f4db285fa2f85ba12a4ab4059fb73d6a3a703256807951f19f2c195",
+      "sourceFormat": "mhd",
+      "freshlyParsed": {
+        "boost": null,
+        "boost_target": null,
+        "accelerator_pedal": null,
+        "wgdc": null
+      },
+      "sourceBlockers": [
+        "boost: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "iat: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "afr: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract."
+      ],
+      "sourceFacts": {
+        "source": "8 source rows; 1 qualified channel/unit mappings. Original bytes remain unchanged.",
+        "blockers": [
+          "boost: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "afr: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract."
+        ],
+        "missing": [
+          "boost: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "afr: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract."
+        ],
+        "units": [
+          "boost: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "afr: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract."
+        ],
+        "ranges": [
+          {
+            "channel": "rpm",
+            "unit": "rpm",
+            "count": 8,
+            "missing": 0,
+            "minimum": 3000,
+            "maximum": 4750
+          }
+        ],
+        "targetDifference": null,
+        "timing": [],
+        "systems": [
+          {
+            "channels": [
+              "rpm"
+            ],
+            "system": "Engine speed measurements"
+          }
+        ]
+      },
+      "sourceFindings": {
+        "summary": "0 source-derived event intervals across 0 checks; 8 checks need additional channels. Observations do not establish a fault or severity.",
+        "events": [],
+        "checks": [
+          {
+            "id": "actual-above-target",
+            "title": "Boost actual above logged target",
+            "channels": [
+              "boost",
+              "boost_target"
+            ],
+            "state": "unavailable",
+            "reason": "Requires both actual boost and logged target in qualified psi at matching source rows.",
+            "events": []
+          },
+          {
+            "id": "actual-below-target",
+            "title": "Boost actual below logged target",
+            "channels": [
+              "boost",
+              "boost_target"
+            ],
+            "state": "unavailable",
+            "reason": "Requires both actual boost and logged target in qualified psi at matching source rows.",
+            "events": []
+          },
+          {
+            "id": "rail_pressure",
+            "title": "Measured rail-pressure decline",
+            "channels": [
+              "rail_pressure"
+            ],
+            "state": "unavailable",
+            "reason": "Requires finite adjacent rail_pressure observations in psi; gaps cannot be bridged.",
+            "events": []
+          },
+          {
+            "id": "lpfp",
+            "title": "Measured low-pressure fuel decline",
+            "channels": [
+              "lpfp"
+            ],
+            "state": "unavailable",
+            "reason": "Requires finite adjacent lpfp observations in psi; gaps cannot be bridged.",
+            "events": []
+          },
+          {
+            "id": "iat",
+            "title": "Measured intake-temperature rise",
+            "channels": [
+              "iat"
+            ],
+            "state": "unavailable",
+            "reason": "Requires finite adjacent iat observations in °C; gaps cannot be bridged.",
+            "events": []
+          },
+          {
+            "id": "pedal-plate",
+            "title": "Pedal and throttle percentage difference",
+            "channels": [
+              "accelerator_pedal",
+              "throttle"
+            ],
+            "state": "unavailable",
+            "reason": "Requires separately identified pedal and throttle-plate percentage channels at matching rows.",
+            "events": []
+          },
+          {
+            "id": "cylinder-spread",
+            "title": "Cylinder-relative timing-correction spread",
+            "channels": [],
+            "state": "unavailable",
+            "reason": "Requires at least two identified timing-correction channels with finite values at the same source rows.",
+            "events": []
+          },
+          {
+            "id": "timing-correction",
+            "title": "Signed cylinder timing-correction activity",
+            "channels": [],
+            "state": "unavailable",
+            "reason": "Requires explicitly identified timing-correction channels in degrees. Actual ignition timing is a separate quantity.",
+            "events": []
+          }
+        ],
+        "pullState": "blocked",
+        "windows": []
+      },
+      "displayedCharts": [
+        {
+          "id": "rpm",
+          "title": "Engine Speed",
+          "series": [
+            {
+              "id": "rpm",
+              "label": "Engine Speed",
+              "unit": "RPM",
+              "values": [
+                3000,
+                3250,
+                3500,
+                3750,
+                4000,
+                4250,
+                4500,
+                4750
+              ]
+            }
+          ]
+        }
+      ],
+      "actualPageChartTelemetry": {
+        "rpm": [
+          3000,
+          3250,
+          3500,
+          3750,
+          4000,
+          4250,
+          4500,
+          4750
+        ],
+        "timestamps": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          2.5,
+          3,
+          3.5
+        ],
+        "boost": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "boostTarget": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "iat": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "afr": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rail": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "railPressure": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rail_pressure": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lpfp": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "wgdc": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ethanol": [],
+        "throttle": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_1": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_2": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_3": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_4": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_5": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_6": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "chartEventAnnotations": [],
+      "chartPullWindows": [],
+      "historicalResult": {
+        "id": "result-first",
+        "user_id": "owner",
+        "vehicle_id": "vehicle",
+        "log_id": "first",
+        "avg_boost": 22,
+        "max_boost": 22,
+        "maxIat": 30,
+        "minRailPressure": 2000,
+        "cylinderCorrections": {
+          "cyl1": -6
+        },
+        "summary": {
+          "engine_v2": {
+            "inputQualification": {
+              "contract": "qualified-source-v1",
+              "platform": "n54"
+            }
+          }
+        }
+      },
+      "storedRowsSha256": "f32372b602ed5f09301345275adede169677a32280ce98046e6fa80cb4581749",
+      "internalProvenance": {
+        "state": "available",
+        "provenance": {
+          "provenanceContractVersion": "1.0",
+          "provenanceClassification": "legacy_partial",
+          "logId": "first",
+          "authoritativeSummaryId": "result-first",
+          "vehicleId": "vehicle",
+          "userId": "owner",
+          "sourceAvailability": "unknown",
+          "rawSourceStoragePath": "owner/vehicle/first.csv",
+          "loggerPlatform": null,
+          "processingContractVersion": null,
+          "processingStartedAt": null,
+          "processingCompletedAt": null
+        }
+      },
+      "renderedSurfaces": [
+        {
+          "component": "EngineeringSummaryCard",
+          "title": null,
+          "text": "Engineering Summary Source-derived engineering summary info 0 source-derived event intervals across 0 checks; 8 checks need additional channels. Observations do not establish a fault or severity. Analysis availability info Existing owned source analysed in memory under qualified-source-v1. No log, result or source was created or changed.",
+          "htmlSha256": "e5bbfce621ed1df08295e41055c80b3df9d58ec126f76aacc369cf6bc772b5a3",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "SourceMeasurements",
+          "title": null,
+          "text": "Selected log · complete owned history first · 2026-01-01 second · 2026-01-02 View selected log Open complete owned-log history Selected: first · first Controlled synthetic source Reprocess existing owned source (read-only) Download original source log Source lineage and channel/unit blockers Prior stored result: result-first. Existing results and original bytes are preserved. SHA-256: 7fce4b0f38362ecfa4314ddcfef00acc6bcb24e9fd5567337b58b78197ab6126 Read-only processing creates no log, result or storage object. Repeated requests create no duplicates. Saved labels are owner declarations; neither logger format nor uploaded software establishes observed DME/ROM identity. Source measurements available: 8 source rows · mhd channel translator. boost: no unambiguous finite observations accepted by the mhd channel/unit contract. boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract. throttle: no unambiguous finite observations accepted by the mhd channel/unit contract. accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract. iat: no unambiguous finite observations accepted by the mhd channel/unit contract. afr: no unambiguous finite observations accepted by the mhd channel/unit contract. rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract. lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract. wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract. ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "htmlSha256": "ada2e3461fdd3ff234cfd69f51162f79165d723966bda9cf0f5a2df09bffa985",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "ContextualFindings",
+          "title": null,
+          "text": "Contextual findings — measured observations Families with intervals wholly inside a measured acceleration window appear first; transitions and other operating states remain explicit. This is an inspection reading order, not severity, causation or fault probability. No whole-log peak is promoted to an acceleration diagnosis. No qualifying observation captured. Check unavailable inputs below; this is not a health confirmation.",
+          "htmlSha256": "c3294ce2f4ba0674af9b0e3158251507bb3e160754def3d1495bbeb04a2ddcad",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "EngineeringCorrelationSurface",
+          "title": null,
+          "text": "Qualified observation relationships Engineering Correlation Deterministic relationships between existing events and evidence. Correlation does not establish a global diagnosis or inspection direction. 0 qualified relationships No qualified cross-event relationship can be established from the available persisted analysis.",
+          "htmlSha256": "21896c0f31bbdf92065a1e63cbc6a6842d03df80589f3226a449d807ca60744a",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "FactualInvestigation",
+          "title": null,
+          "text": "Pull and operating windows 3000–4750 rpm over 3.500 seconds. Requires independently qualified RPM, accelerator pedal percentage and source timestamps. Throttle angle is not substituted for pedal. Window criteria and exact source intervals High-demand windows require qualified pedal ≥85%, finite RPM and increasing source time. At least two seconds and a net RPM rise qualify an acceleration window. This is a selection heuristic, not proof of road load, gear, WOT, safety or fault severity. Factual observations rpm → Engine speed measurements. Factual channel-to-system association only; not a Definition binding or diagnosis. Evidence-supported investigation candidates Root cause is not established. Measured inspection candidates below remain available without a platform-specific fault contract or active modified BIN. Inspection candidates are ranked by measured magnitude within each check, then earliest source row. Different units and possible causes are not assigned a shared severity or probability score. No event candidate established by the available source checks; individual channel blockers remain listed below. Alternatives and rejected explanations Alternatives remain open unless independent evidence distinguishes them. A source-derived observation is not a component diagnosis. Inspection directions Inspect the original source rows and channel gaps alongside the graphs. Exact Calibration inspection requires the admitted Definition relationship shown in Related XDF; a measured range is not an instruction to change a table. Event notes Qualified diagnostic event notes remain attached to their event records below. 0 source-derived event notes, independent of diagnostic qualification. No fault severity is implied. Exact event notes and channel blockers Boost actual above logged target: Requires both actual boost and logged target in qualified psi at matching source rows. Boost actual below logged target: Requires both actual boost and logged target in qualified psi at matching source rows. Measured rail-pressure decline: Requires finite adjacent rail_pressure observations in psi; gaps cannot be bridged. Measured low-pressure fuel decline: Requires finite adjacent lpfp observations in psi; gaps cannot be bridged. Measured intake-temperature rise: Requires finite adjacent iat observations in °C; gaps cannot be bridged. Pedal and throttle percentage difference: Requires separately identified pedal and throttle-plate percentage channels at matching rows. Cylinder-relative timing-correction spread: Requires at least two identified timing-correction channels with finite values at the same source rows. Signed cylinder timing-correction activity: Requires explicitly identified timing-correction channels in degrees. Actual ignition timing is a separate quantity. Cylinder Timing Observation Unavailable: no unambiguous cylinder timing-correction channel with qualified units. Damaged or missing headers are not inferred. Channel and unit blockers boost: no unambiguous finite observations accepted by the mhd channel/unit contract. boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract. throttle: no unambiguous finite observations accepted by the mhd channel/unit contract. accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract. iat: no unambiguous finite observations accepted by the mhd channel/unit contract. afr: no unambiguous finite observations accepted by the mhd channel/unit contract. rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract. lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract. wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract. ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "htmlSha256": "5c3ae22988d0cfb3296e9b2cd9513b5ecf38354ca4d65e737f236e985758e076",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Average Boost (psi)",
+          "text": "Whole-log Average Boost (psi) 22.00",
+          "htmlSha256": "6a720559fab8ff4030dea49cd299ddc757508f8630f3354486370520eec1795c",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max Boost (psi)",
+          "text": "Whole-log Max Boost (psi) 22.0",
+          "htmlSha256": "5019527ce7eefe2555b875fb9c19d2f9b83216883683d5003141d0843688d50b",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Average Boost Target (psi)",
+          "text": "Whole-log Average Boost Target (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "bd3a57a3ed2ce62dcb7b6808b74f4ae8b1fb3bb3b058ff850ae6bad3b1d2b358",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max Boost Target (psi)",
+          "text": "Whole-log Max Boost Target (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "2e285d99ae9048844054dcf45bdd851b8737c582270bc1f72dc595e0dda7b570",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log same-row boost minus target range",
+          "text": "Whole-log same-row boost minus target range Requires qualified same-row pressure channels",
+          "htmlSha256": "e3f2ba54f5a90758e82dd9508230674b441b6c666253c2836f00f1b08cc64211",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max IAT (°C)",
+          "text": "Whole-log Max IAT (°C) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "483033b716d6141a95be66f46a9342ece01c2fb574f9f2d6327aea0b6de3b4a1",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Min AFR (AFR)",
+          "text": "Whole-log Min AFR (AFR) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "92355d74984232d577d49cb5827c140c0b260c682a5385732d1fad39a6379096",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max WGDC (%)",
+          "text": "Whole-log Max WGDC (%) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "afcc8818bf5de5ef31b0173dd4b444170ac1150438259cdb3fc683df935910eb",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Min Rail Pressure (psi)",
+          "text": "Whole-log Min Rail Pressure (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "683d784126670255f200a98078c0c4daada1ee23642c5c0a31c8f8763dd218d8",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Min LPFP (psi)",
+          "text": "Whole-log Min LPFP (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "37e4616240d5131702b23d5bd299b40665d9b1ff67c7ec4c8e3ad2c118f397b4",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Ethanol Content (%)",
+          "text": "Whole-log Ethanol Content (%) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "ad4d903a1824bded6655f9907a489e15a73b396dacb29b36dfc3949d6e2d24f2",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Throttle Closure Detected",
+          "text": "Throttle Closure Detected Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "15dfef3437b16d57ad08b4fcae99aa61eaa92256f1ed2502487a1beeedd94926",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Pull Windows",
+          "text": "Pull Windows 0",
+          "htmlSha256": "014033b5b1f69cc3502ec899d04b9f4c6954022a935647307c4d3167534e7430",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Detected Events",
+          "text": "Detected Events 0",
+          "htmlSha256": "1c251aef2af955dc7ad18e855c6a99bfbdaa0fd8732a2f4c1995af9f5cc9a7af",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Pull Quality",
+          "text": "Pull Quality Unknown",
+          "htmlSha256": "3e25fce5ae194bf2cd06d7fa421d720aad2b2eb17695e174dcc52cbe8f1e9247",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "SourceWarningSections",
+          "title": null,
+          "text": "Source and data quality 8 source rows; 1 qualified channel/unit mappings. Original bytes remain unchanged. Missing or unusable channels 16 distinct evidence blocker(s) Missing-channel warnings, unit and header warnings retain their exact reasons below. This status describes evidence availability, not fault severity. Channel and source-quality evidence boost: no unambiguous finite observations accepted by the mhd channel/unit contract. boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract. throttle: no unambiguous finite observations accepted by the mhd channel/unit contract. accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract. iat: no unambiguous finite observations accepted by the mhd channel/unit contract. afr: no unambiguous finite observations accepted by the mhd channel/unit contract. rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract. lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract. wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract. ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract. Measured operating ranges Observed ranges are source extrema, not validated operating limits or an all-clear. rpm 3,000 to 4,750 rpm 8 observations; 0 gaps Factual target-versus-actual observations Unavailable: both unambiguous boost and boost-target channels in the same qualified unit are required. Independent peaks are not subtracted. Platform-specific diagnostic warnings Qualified diagnostic warnings and event evidence follow below; source facts above retain their independent authority.",
+          "htmlSha256": "f9351edfcedd9b923bfcce0240f0822b3d0ac65c3d30c04b1c8ca8a2389217af",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "IntelligentWarningsSummaryCard",
+          "title": null,
+          "text": "No Significant Engineering Warnings healthy No significant engineering warnings detected.",
+          "htmlSha256": "8a0daa14ce3fa7f609e172d28dd40a7c535ddb83884f2a119c58ddf8e02eee52",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "WorkshopDiagnosticCard",
+          "title": "Cylinder Correction Trend",
+          "text": "warn Cylinder Correction Trend Source: Historical-Comparison ▼ Details",
+          "htmlSha256": "eb0407471c245ae94cb779b2dac39048598dbfe97f7b4d797e35024c238cd52a",
+          "source": "stored result or stored history"
+        }
+      ],
+      "renderedQualifiedStoredLabel": true,
+      "renderedSourceDigest": true,
+      "parserVersionBoundToStoredResult": false,
+      "htmlEvidence": {
+        "path": "original-bm3-collision--released-baseline.html",
+        "sha256": "e1b250782af3508bab6597bd01dff6a9e7f0b4f98d6c3f2d05589ddec329a10c"
+      }
+    },
+    {
+      "scenario": "original-bm3-collision",
+      "revision": "revision-2",
+      "sourceSha256": "7fce4b0f38362ecfa4314ddcfef00acc6bcb24e9fd5567337b58b78197ab6126",
+      "dispatcherSha256": "34b58577b02671880b439ff090b55eb14b50de7d2ea5f061e4dc8bd8d64646ba",
+      "sourceFormat": "bm3",
+      "freshlyParsed": {
+        "boost": {
+          "key": "boost",
+          "unit": "psi",
+          "values": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "boost_target": {
+          "key": "boost_target",
+          "unit": "psi",
+          "values": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "accelerator_pedal": {
+          "key": "accelerator_pedal",
+          "unit": "%",
+          "values": [
+            95,
+            95,
+            95,
+            95,
+            95,
+            95,
+            95,
+            95
+          ]
+        },
+        "wgdc": {
+          "key": "wgdc",
+          "unit": "%",
+          "values": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ]
+        }
+      },
+      "sourceBlockers": [
+        "throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "iat: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "afr: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract."
+      ],
+      "sourceFacts": {
+        "source": "8 source rows; 5 qualified channel/unit mappings. Original bytes remain unchanged.",
+        "blockers": [
+          "throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "afr: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract."
+        ],
+        "missing": [
+          "throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "afr: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract."
+        ],
+        "units": [
+          "throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "afr: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract."
+        ],
+        "ranges": [
+          {
+            "channel": "rpm",
+            "unit": "rpm",
+            "count": 8,
+            "missing": 0,
+            "minimum": 3000,
+            "maximum": 4750
+          },
+          {
+            "channel": "boost",
+            "unit": "psi",
+            "count": 8,
+            "missing": 0,
+            "minimum": 10,
+            "maximum": 10
+          },
+          {
+            "channel": "boost_target",
+            "unit": "psi",
+            "count": 8,
+            "missing": 0,
+            "minimum": 12,
+            "maximum": 12
+          },
+          {
+            "channel": "accelerator_pedal",
+            "unit": "%",
+            "count": 8,
+            "missing": 0,
+            "minimum": 95,
+            "maximum": 95
+          },
+          {
+            "channel": "wgdc",
+            "unit": "%",
+            "count": 8,
+            "missing": 0,
+            "minimum": 60,
+            "maximum": 60
+          }
+        ],
+        "targetDifference": {
+          "count": 8,
+          "unit": "psi",
+          "minimum": -2,
+          "maximum": -2
+        },
+        "timing": [],
+        "systems": [
+          {
+            "channels": [
+              "rpm"
+            ],
+            "system": "Engine speed measurements"
+          },
+          {
+            "channels": [
+              "accelerator_pedal"
+            ],
+            "system": "Air / driver demand"
+          },
+          {
+            "channels": [
+              "boost",
+              "boost_target",
+              "wgdc"
+            ],
+            "system": "Boost / wastegate measurements"
+          }
+        ]
+      },
+      "sourceFindings": {
+        "summary": "1 source-derived event intervals across 1 checks; 6 checks need additional channels. Observations do not establish a fault or severity.",
+        "events": [
+          {
+            "id": "actual-below-target:0:7",
+            "kind": "actual-below-target",
+            "title": "Boost actual below logged target",
+            "grade": "target-relative observation",
+            "channels": [
+              "boost",
+              "boost_target"
+            ],
+            "unit": "psi",
+            "startRow": 0,
+            "endRow": 7,
+            "startSeconds": 0,
+            "endSeconds": 3.5,
+            "value": 2,
+            "evidence": "Largest same-row difference in this interval: 2.00 psi below the logged target.",
+            "alternatives": [
+              "Transient tracking response",
+              "Different sensor or target measurement locations",
+              "A command or operating-state transition"
+            ],
+            "withheld": "Fault significance, calibrated tolerance and cause require matched pressure locations, operating context and applicable rule evidence.",
+            "inspection": "Inspect actual and target at these exact rows with RPM, pedal, throttle and WGDC. A difference alone is not overboost or hardware failure."
+          }
+        ],
+        "checks": [
+          {
+            "id": "actual-above-target",
+            "title": "Boost actual above logged target",
+            "channels": [
+              "boost",
+              "boost_target"
+            ],
+            "state": "not_observed",
+            "reason": "No matching observation in the supplied finite rows. This is not an all-systems health confirmation.",
+            "events": []
+          },
+          {
+            "id": "actual-below-target",
+            "title": "Boost actual below logged target",
+            "channels": [
+              "boost",
+              "boost_target"
+            ],
+            "state": "observed",
+            "reason": "1 contiguous source interval(s). No fault tolerance or severity threshold is implied.",
+            "events": [
+              {
+                "id": "actual-below-target:0:7",
+                "kind": "actual-below-target",
+                "title": "Boost actual below logged target",
+                "grade": "target-relative observation",
+                "channels": [
+                  "boost",
+                  "boost_target"
+                ],
+                "unit": "psi",
+                "startRow": 0,
+                "endRow": 7,
+                "startSeconds": 0,
+                "endSeconds": 3.5,
+                "value": 2,
+                "evidence": "Largest same-row difference in this interval: 2.00 psi below the logged target.",
+                "alternatives": [
+                  "Transient tracking response",
+                  "Different sensor or target measurement locations",
+                  "A command or operating-state transition"
+                ],
+                "withheld": "Fault significance, calibrated tolerance and cause require matched pressure locations, operating context and applicable rule evidence.",
+                "inspection": "Inspect actual and target at these exact rows with RPM, pedal, throttle and WGDC. A difference alone is not overboost or hardware failure."
+              }
+            ]
+          },
+          {
+            "id": "rail_pressure",
+            "title": "Measured rail-pressure decline",
+            "channels": [
+              "rail_pressure"
+            ],
+            "state": "unavailable",
+            "reason": "Requires finite adjacent rail_pressure observations in psi; gaps cannot be bridged.",
+            "events": []
+          },
+          {
+            "id": "lpfp",
+            "title": "Measured low-pressure fuel decline",
+            "channels": [
+              "lpfp"
+            ],
+            "state": "unavailable",
+            "reason": "Requires finite adjacent lpfp observations in psi; gaps cannot be bridged.",
+            "events": []
+          },
+          {
+            "id": "iat",
+            "title": "Measured intake-temperature rise",
+            "channels": [
+              "iat"
+            ],
+            "state": "unavailable",
+            "reason": "Requires finite adjacent iat observations in °C; gaps cannot be bridged.",
+            "events": []
+          },
+          {
+            "id": "pedal-plate",
+            "title": "Pedal and throttle percentage difference",
+            "channels": [
+              "accelerator_pedal",
+              "throttle"
+            ],
+            "state": "unavailable",
+            "reason": "Requires separately identified pedal and throttle-plate percentage channels at matching rows.",
+            "events": []
+          },
+          {
+            "id": "cylinder-spread",
+            "title": "Cylinder-relative timing-correction spread",
+            "channels": [],
+            "state": "unavailable",
+            "reason": "Requires at least two identified timing-correction channels with finite values at the same source rows.",
+            "events": []
+          },
+          {
+            "id": "timing-correction",
+            "title": "Signed cylinder timing-correction activity",
+            "channels": [],
+            "state": "unavailable",
+            "reason": "Requires explicitly identified timing-correction channels in degrees. Actual ignition timing is a separate quantity.",
+            "events": []
+          }
+        ],
+        "pullState": "observed",
+        "windows": [
+          {
+            "startRow": 0,
+            "endRow": 7,
+            "startSeconds": 0,
+            "endSeconds": 3.5,
+            "rpmStart": 3000,
+            "rpmEnd": 4750,
+            "loadedAcceleration": true
+          }
+        ]
+      },
+      "displayedCharts": [
+        {
+          "id": "rpm",
+          "title": "Engine Speed",
+          "series": [
+            {
+              "id": "rpm",
+              "label": "Engine Speed",
+              "unit": "RPM",
+              "values": [
+                3000,
+                3250,
+                3500,
+                3750,
+                4000,
+                4250,
+                4500,
+                4750
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pedal",
+          "title": "Accelerator Pedal",
+          "series": [
+            {
+              "id": "accelerator_pedal",
+              "label": "Accelerator Pedal",
+              "unit": "%",
+              "values": [
+                95,
+                95,
+                95,
+                95,
+                95,
+                95,
+                95,
+                95
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boost",
+          "title": "Boost Control",
+          "series": [
+            {
+              "id": "boost_actual",
+              "label": "Boost Actual",
+              "unit": "psi",
+              "values": [
+                10,
+                10,
+                10,
+                10,
+                10,
+                10,
+                10,
+                10
+              ]
+            },
+            {
+              "id": "boost_target",
+              "label": "Boost Target",
+              "unit": "psi",
+              "values": [
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "air-control",
+          "title": "Air Control",
+          "series": [
+            {
+              "id": "wgdc",
+              "label": "Wastegate Duty Cycle",
+              "unit": "%",
+              "values": [
+                60,
+                60,
+                60,
+                60,
+                60,
+                60,
+                60,
+                60
+              ]
+            }
+          ]
+        }
+      ],
+      "actualPageChartTelemetry": {
+        "rpm": [
+          3000,
+          3250,
+          3500,
+          3750,
+          4000,
+          4250,
+          4500,
+          4750
+        ],
+        "boost": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "boostTarget": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "accelerator_pedal": [
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          95
+        ],
+        "wgdc": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "timestamps": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          2.5,
+          3,
+          3.5
+        ],
+        "iat": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "afr": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rail": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "railPressure": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rail_pressure": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lpfp": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ethanol": [],
+        "throttle": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_1": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_2": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_3": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_4": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_5": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_6": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "chartEventAnnotations": [
+        {
+          "id": "actual-below-target:0:7",
+          "type": "Boost actual below logged target",
+          "startIndex": 0,
+          "endIndex": 7,
+          "supportingChannels": [
+            "boost",
+            "boost_target"
+          ]
+        }
+      ],
+      "chartPullWindows": [
+        {
+          "id": "source-acceleration-0",
+          "startIndex": 0,
+          "endIndex": 7,
+          "rpmStart": 3000,
+          "rpmEnd": 4750,
+          "durationSec": 3.5,
+          "issues": [
+            "High-demand windows require qualified pedal ≥85%, finite RPM and increasing source time. At least two seconds and a net RPM rise qualify an acceleration window. This is a selection heuristic, not proof of road load, gear, WOT, safety or fault severity."
+          ]
+        }
+      ],
+      "historicalResult": {
+        "id": "result-first",
+        "user_id": "owner",
+        "vehicle_id": "vehicle",
+        "log_id": "first",
+        "avg_boost": 22,
+        "max_boost": 22,
+        "maxIat": 30,
+        "minRailPressure": 2000,
+        "cylinderCorrections": {
+          "cyl1": -6
+        },
+        "summary": {
+          "engine_v2": {
+            "inputQualification": {
+              "contract": "qualified-source-v1",
+              "platform": "n54"
+            }
+          }
+        }
+      },
+      "storedRowsSha256": "f32372b602ed5f09301345275adede169677a32280ce98046e6fa80cb4581749",
+      "internalProvenance": {
+        "state": "available",
+        "provenance": {
+          "provenanceContractVersion": "1.0",
+          "provenanceClassification": "legacy_partial",
+          "logId": "first",
+          "authoritativeSummaryId": "result-first",
+          "vehicleId": "vehicle",
+          "userId": "owner",
+          "sourceAvailability": "unknown",
+          "rawSourceStoragePath": "owner/vehicle/first.csv",
+          "loggerPlatform": null,
+          "processingContractVersion": null,
+          "processingStartedAt": null,
+          "processingCompletedAt": null
+        }
+      },
+      "renderedSurfaces": [
+        {
+          "component": "EngineeringSummaryCard",
+          "title": null,
+          "text": "Engineering Summary Source-derived engineering summary info 1 source-derived event intervals across 1 checks; 6 checks need additional channels. Observations do not establish a fault or severity. Analysis availability info Existing owned source analysed in memory under qualified-source-v1. No log, result or source was created or changed.",
+          "htmlSha256": "cc5c3cb3c9fecb1ce5d60ad6be26458e29a6be4632ece6a3a89da75bf6474fdf",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "SourceMeasurements",
+          "title": null,
+          "text": "Selected log · complete owned history first · 2026-01-01 second · 2026-01-02 View selected log Open complete owned-log history Selected: first · first Controlled synthetic source Reprocess existing owned source (read-only) Download original source log Source lineage and channel/unit blockers Prior stored result: result-first. Existing results and original bytes are preserved. SHA-256: 7fce4b0f38362ecfa4314ddcfef00acc6bcb24e9fd5567337b58b78197ab6126 Read-only processing creates no log, result or storage object. Repeated requests create no duplicates. Saved labels are owner declarations; neither logger format nor uploaded software establishes observed DME/ROM identity. Source measurements available: 8 source rows · bm3 channel translator. throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract. iat: no unambiguous finite observations accepted by the bm3 channel/unit contract. afr: no unambiguous finite observations accepted by the bm3 channel/unit contract. rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract. lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract. ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "htmlSha256": "e42cd246ddc1b96e36751c601ca4e28e9ffd690016a081b93a054722cf47e2ea",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "ContextualFindings",
+          "title": null,
+          "text": "Contextual findings — measured observations Families with intervals wholly inside a measured acceleration window appear first; transitions and other operating states remain explicit. This is an inspection reading order, not severity, causation or fault probability. No whole-log peak is promoted to an acceleration diagnosis. Boost actual below logged target 1 distinct occurrence(s) · 1 within acceleration only · 0 transitional, mixed or other context. Fault significance, calibrated tolerance and cause require matched pressure locations, operating context and applicable rule evidence. Next check: Inspect actual and target at these exact rows with RPM, pedal, throttle and WGDC. A difference alone is not overboost or hardware failure. Measurements and linked telemetry — 1 occurrences 0–3.5 s · 3.5 s duration · Within a measured high-demand acceleration window Largest same-row difference in this interval: 2.00 psi below the logged target. Channels: boost, boost_target. Recorded gears: unknown. Transitions: none established. Show this interval in all telemetry panels Exact source evidence and unresolved alternatives Source rows 1–8; stable finding actual-below-target:0:7; grade: target-relative observation. Alternatives still open: Transient tracking response; Different sensor or target measurement locations; A command or operating-state transition. None is excluded by these measurements alone. Fault significance, calibrated tolerance and cause require matched pressure locations, operating context and applicable rule evidence. Copy exact evidence",
+          "htmlSha256": "3bbd02aca96f8840b6058ef89a100862707c9974f2c0670ce77dc5b8da033ae0",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "EngineeringCorrelationSurface",
+          "title": null,
+          "text": "Qualified observation relationships Engineering Correlation Deterministic relationships between existing events and evidence. Correlation does not establish a global diagnosis or inspection direction. 0 qualified relationships No qualified cross-event relationship can be established from the available persisted analysis.",
+          "htmlSha256": "21896c0f31bbdf92065a1e63cbc6a6842d03df80589f3226a449d807ca60744a",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "FactualInvestigation",
+          "title": null,
+          "text": "Pull and operating windows 3000–4750 rpm over 3.500 seconds. 1 measured high-demand acceleration window(s). Window criteria and exact source intervals High-demand windows require qualified pedal ≥85%, finite RPM and increasing source time. At least two seconds and a net RPM rise qualify an acceleration window. This is a selection heuristic, not proof of road load, gear, WOT, safety or fault severity. Rows 1–8; 0–3.5 s; 3000–4750 rpm. Acceleration selection criteria met. Factual observations rpm → Engine speed measurements. Factual channel-to-system association only; not a Definition binding or diagnosis. accelerator_pedal → Air / driver demand. Factual channel-to-system association only; not a Definition binding or diagnosis. boost, boost_target, wgdc → Boost / wastegate measurements. Factual channel-to-system association only; not a Definition binding or diagnosis. Evidence-supported investigation candidates Root cause is not established. Measured inspection candidates below remain available without a platform-specific fault contract or active modified BIN. Inspection candidates are ranked by measured magnitude within each check, then earliest source row. Different units and possible causes are not assigned a shared severity or probability score. Boost actual below logged target — 1 evidence-supported inspection candidates Canonical observation: Boost actual below logged target, rows 1–8 Coincident observations: none established. Coincidence does not identify a cause. Evidence-supported context candidate: Measured operating context — significance unqualified Measured interval context only; it does not prove a cause or gear change. Small changes are not promoted to meaningful transitions; recorded gear evidence is assessed separately. rpm: 3000 to 4750 rpm; observed range 3000–4750 rpm across source rows 1–8. Net change 1750.000 rpm; significance unqualified; gaps are not interpolated. accelerator_pedal: 95 to 95 %; observed range 95–95 % across source rows 1–8. Net change 0.000 %; significance unqualified; gaps are not interpolated. boost_target: 12 to 12 psi; observed range 12–12 psi across source rows 1–8. Net change 0.000 psi; significance unqualified; gaps are not interpolated. Alternatives and rejected explanations Alternatives remain open unless independent evidence distinguishes them. A source-derived observation is not a component diagnosis. Boost actual below logged target: alternatives and unsupported claims Review unresolved alternatives and withheld conclusions with the canonical observation. Inspection directions Inspect the original source rows and channel gaps alongside the graphs. Exact Calibration inspection requires the admitted Definition relationship shown in Related XDF; a measured range is not an instruction to change a table. Boost actual below logged target: next check Event notes Qualified diagnostic event notes remain attached to their event records below. 1 source-derived event notes, independent of diagnostic qualification. No fault severity is implied. Exact event notes and channel blockers Boost actual below logged target; rows 1–8 Measured rail-pressure decline: Requires finite adjacent rail_pressure observations in psi; gaps cannot be bridged. Measured low-pressure fuel decline: Requires finite adjacent lpfp observations in psi; gaps cannot be bridged. Measured intake-temperature rise: Requires finite adjacent iat observations in °C; gaps cannot be bridged. Pedal and throttle percentage difference: Requires separately identified pedal and throttle-plate percentage channels at matching rows. Cylinder-relative timing-correction spread: Requires at least two identified timing-correction channels with finite values at the same source rows. Signed cylinder timing-correction activity: Requires explicitly identified timing-correction channels in degrees. Actual ignition timing is a separate quantity. Cylinder Timing Observation Unavailable: no unambiguous cylinder timing-correction channel with qualified units. Damaged or missing headers are not inferred. Channel and unit blockers throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract. iat: no unambiguous finite observations accepted by the bm3 channel/unit contract. afr: no unambiguous finite observations accepted by the bm3 channel/unit contract. rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract. lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract. ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "htmlSha256": "4fbb5d9c739025d28b334e60af782804500009721407d3d0f6fa10fa952db1ad",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Average Boost (psi)",
+          "text": "Whole-log Average Boost (psi) 22.00",
+          "htmlSha256": "6a720559fab8ff4030dea49cd299ddc757508f8630f3354486370520eec1795c",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max Boost (psi)",
+          "text": "Whole-log Max Boost (psi) 22.0",
+          "htmlSha256": "5019527ce7eefe2555b875fb9c19d2f9b83216883683d5003141d0843688d50b",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Average Boost Target (psi)",
+          "text": "Whole-log Average Boost Target (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "bd3a57a3ed2ce62dcb7b6808b74f4ae8b1fb3bb3b058ff850ae6bad3b1d2b358",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max Boost Target (psi)",
+          "text": "Whole-log Max Boost Target (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "2e285d99ae9048844054dcf45bdd851b8737c582270bc1f72dc595e0dda7b570",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log same-row boost minus target range",
+          "text": "Whole-log same-row boost minus target range -2.00 to -2.00 psi (locations unverified)",
+          "htmlSha256": "d753621c99ce3175282154fb1cca558e027fe6142c86ef15319ced4d0e27f83c",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max IAT (°C)",
+          "text": "Whole-log Max IAT (°C) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "483033b716d6141a95be66f46a9342ece01c2fb574f9f2d6327aea0b6de3b4a1",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Min AFR (AFR)",
+          "text": "Whole-log Min AFR (AFR) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "92355d74984232d577d49cb5827c140c0b260c682a5385732d1fad39a6379096",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max WGDC (%)",
+          "text": "Whole-log Max WGDC (%) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "afcc8818bf5de5ef31b0173dd4b444170ac1150438259cdb3fc683df935910eb",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Min Rail Pressure (psi)",
+          "text": "Whole-log Min Rail Pressure (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "683d784126670255f200a98078c0c4daada1ee23642c5c0a31c8f8763dd218d8",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Min LPFP (psi)",
+          "text": "Whole-log Min LPFP (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "37e4616240d5131702b23d5bd299b40665d9b1ff67c7ec4c8e3ad2c118f397b4",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Ethanol Content (%)",
+          "text": "Whole-log Ethanol Content (%) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "ad4d903a1824bded6655f9907a489e15a73b396dacb29b36dfc3949d6e2d24f2",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Throttle Closure Detected",
+          "text": "Throttle Closure Detected Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "15dfef3437b16d57ad08b4fcae99aa61eaa92256f1ed2502487a1beeedd94926",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Pull Windows",
+          "text": "Pull Windows 0",
+          "htmlSha256": "014033b5b1f69cc3502ec899d04b9f4c6954022a935647307c4d3167534e7430",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Detected Events",
+          "text": "Detected Events 0",
+          "htmlSha256": "1c251aef2af955dc7ad18e855c6a99bfbdaa0fd8732a2f4c1995af9f5cc9a7af",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Pull Quality",
+          "text": "Pull Quality Unknown",
+          "htmlSha256": "3e25fce5ae194bf2cd06d7fa421d720aad2b2eb17695e174dcc52cbe8f1e9247",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "SourceWarningSections",
+          "title": null,
+          "text": "Source and data quality 8 source rows; 5 qualified channel/unit mappings. Original bytes remain unchanged. Missing or unusable channels 12 distinct evidence blocker(s) Missing-channel warnings, unit and header warnings retain their exact reasons below. This status describes evidence availability, not fault severity. Channel and source-quality evidence throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract. iat: no unambiguous finite observations accepted by the bm3 channel/unit contract. afr: no unambiguous finite observations accepted by the bm3 channel/unit contract. rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract. lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract. ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract. Measured operating ranges Observed ranges are source extrema, not validated operating limits or an all-clear. rpm 3,000 to 4,750 rpm 8 observations; 0 gaps boost 10 to 10 psi 8 observations; 0 gaps boost_target 12 to 12 psi 8 observations; 0 gaps accelerator_pedal 95 to 95 % 8 observations; 0 gaps wgdc 60 to 60 % 8 observations; 0 gaps Factual target-versus-actual observations Boost actual minus target at matching source rows: -2 to -2 psi, over 8 paired observations. This is not an overboost diagnosis, a taper classification or a calibrated tolerance. Platform-specific diagnostic warnings Qualified diagnostic warnings and event evidence follow below; source facts above retain their independent authority.",
+          "htmlSha256": "004c78942804c55a809168862e4fceeeb57f8c8884b84768ad7d6ad72933db15",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "IntelligentWarningsSummaryCard",
+          "title": null,
+          "text": "No Significant Engineering Warnings healthy No significant engineering warnings detected.",
+          "htmlSha256": "8a0daa14ce3fa7f609e172d28dd40a7c535ddb83884f2a119c58ddf8e02eee52",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "WorkshopDiagnosticCard",
+          "title": "Cylinder Correction Trend",
+          "text": "warn Cylinder Correction Trend Source: Historical-Comparison ▼ Details",
+          "htmlSha256": "eb0407471c245ae94cb779b2dac39048598dbfe97f7b4d797e35024c238cd52a",
+          "source": "stored result or stored history"
+        }
+      ],
+      "renderedQualifiedStoredLabel": true,
+      "renderedSourceDigest": true,
+      "parserVersionBoundToStoredResult": false,
+      "htmlEvidence": {
+        "path": "original-bm3-collision--revision-2.html",
+        "sha256": "fbc6bee39089c96efe32e05db91c2ab1485ec1935e88606e39e328b7a37697a0"
+      }
+    },
+    {
+      "scenario": "conflicting-boost",
+      "revision": "released-baseline",
+      "sourceSha256": "4090526b776ac8fd20b6720d4c4d808c38b99df2d8a0ff708f6bb13c4ef1aeca",
+      "dispatcherSha256": "8b053f2f8f4db285fa2f85ba12a4ab4059fb73d6a3a703256807951f19f2c195",
+      "sourceFormat": "mhd",
+      "freshlyParsed": {
+        "boost": {
+          "key": "boost",
+          "unit": "psi",
+          "values": [
+            22,
+            22,
+            22,
+            22,
+            22,
+            22,
+            22,
+            22
+          ]
+        },
+        "boost_target": null,
+        "accelerator_pedal": null,
+        "wgdc": null
+      },
+      "sourceBlockers": [
+        "boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "iat: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "afr: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+        "timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract."
+      ],
+      "sourceFacts": {
+        "source": "8 source rows; 2 qualified channel/unit mappings. Original bytes remain unchanged.",
+        "blockers": [
+          "boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "afr: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract."
+        ],
+        "missing": [
+          "boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "afr: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract."
+        ],
+        "units": [
+          "boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "afr: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract."
+        ],
+        "ranges": [
+          {
+            "channel": "rpm",
+            "unit": "rpm",
+            "count": 8,
+            "missing": 0,
+            "minimum": 3000,
+            "maximum": 4750
+          },
+          {
+            "channel": "boost",
+            "unit": "psi",
+            "count": 8,
+            "missing": 0,
+            "minimum": 22,
+            "maximum": 22
+          }
+        ],
+        "targetDifference": null,
+        "timing": [],
+        "systems": [
+          {
+            "channels": [
+              "rpm"
+            ],
+            "system": "Engine speed measurements"
+          },
+          {
+            "channels": [
+              "boost"
+            ],
+            "system": "Boost / wastegate measurements"
+          }
+        ]
+      },
+      "sourceFindings": {
+        "summary": "0 source-derived event intervals across 0 checks; 8 checks need additional channels. Observations do not establish a fault or severity.",
+        "events": [],
+        "checks": [
+          {
+            "id": "actual-above-target",
+            "title": "Boost actual above logged target",
+            "channels": [
+              "boost",
+              "boost_target"
+            ],
+            "state": "unavailable",
+            "reason": "Requires both actual boost and logged target in qualified psi at matching source rows.",
+            "events": []
+          },
+          {
+            "id": "actual-below-target",
+            "title": "Boost actual below logged target",
+            "channels": [
+              "boost",
+              "boost_target"
+            ],
+            "state": "unavailable",
+            "reason": "Requires both actual boost and logged target in qualified psi at matching source rows.",
+            "events": []
+          },
+          {
+            "id": "rail_pressure",
+            "title": "Measured rail-pressure decline",
+            "channels": [
+              "rail_pressure"
+            ],
+            "state": "unavailable",
+            "reason": "Requires finite adjacent rail_pressure observations in psi; gaps cannot be bridged.",
+            "events": []
+          },
+          {
+            "id": "lpfp",
+            "title": "Measured low-pressure fuel decline",
+            "channels": [
+              "lpfp"
+            ],
+            "state": "unavailable",
+            "reason": "Requires finite adjacent lpfp observations in psi; gaps cannot be bridged.",
+            "events": []
+          },
+          {
+            "id": "iat",
+            "title": "Measured intake-temperature rise",
+            "channels": [
+              "iat"
+            ],
+            "state": "unavailable",
+            "reason": "Requires finite adjacent iat observations in °C; gaps cannot be bridged.",
+            "events": []
+          },
+          {
+            "id": "pedal-plate",
+            "title": "Pedal and throttle percentage difference",
+            "channels": [
+              "accelerator_pedal",
+              "throttle"
+            ],
+            "state": "unavailable",
+            "reason": "Requires separately identified pedal and throttle-plate percentage channels at matching rows.",
+            "events": []
+          },
+          {
+            "id": "cylinder-spread",
+            "title": "Cylinder-relative timing-correction spread",
+            "channels": [],
+            "state": "unavailable",
+            "reason": "Requires at least two identified timing-correction channels with finite values at the same source rows.",
+            "events": []
+          },
+          {
+            "id": "timing-correction",
+            "title": "Signed cylinder timing-correction activity",
+            "channels": [],
+            "state": "unavailable",
+            "reason": "Requires explicitly identified timing-correction channels in degrees. Actual ignition timing is a separate quantity.",
+            "events": []
+          }
+        ],
+        "pullState": "blocked",
+        "windows": []
+      },
+      "displayedCharts": [
+        {
+          "id": "rpm",
+          "title": "Engine Speed",
+          "series": [
+            {
+              "id": "rpm",
+              "label": "Engine Speed",
+              "unit": "RPM",
+              "values": [
+                3000,
+                3250,
+                3500,
+                3750,
+                4000,
+                4250,
+                4500,
+                4750
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boost",
+          "title": "Boost Control",
+          "series": [
+            {
+              "id": "boost_actual",
+              "label": "Boost Actual",
+              "unit": "psi",
+              "values": [
+                22,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22
+              ]
+            }
+          ]
+        }
+      ],
+      "actualPageChartTelemetry": {
+        "rpm": [
+          3000,
+          3250,
+          3500,
+          3750,
+          4000,
+          4250,
+          4500,
+          4750
+        ],
+        "boost": [
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "timestamps": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          2.5,
+          3,
+          3.5
+        ],
+        "boostTarget": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "iat": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "afr": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rail": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "railPressure": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rail_pressure": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lpfp": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "wgdc": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ethanol": [],
+        "throttle": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_1": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_2": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_3": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_4": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_5": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_6": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "chartEventAnnotations": [],
+      "chartPullWindows": [],
+      "historicalResult": {
+        "id": "result-first",
+        "user_id": "owner",
+        "vehicle_id": "vehicle",
+        "log_id": "first",
+        "avg_boost": 22,
+        "max_boost": 22,
+        "maxIat": 30,
+        "minRailPressure": 2000,
+        "cylinderCorrections": {
+          "cyl1": -6
+        },
+        "summary": {
+          "engine_v2": {
+            "inputQualification": {
+              "contract": "qualified-source-v1",
+              "platform": "n54"
+            }
+          }
+        }
+      },
+      "storedRowsSha256": "f32372b602ed5f09301345275adede169677a32280ce98046e6fa80cb4581749",
+      "internalProvenance": {
+        "state": "available",
+        "provenance": {
+          "provenanceContractVersion": "1.0",
+          "provenanceClassification": "legacy_partial",
+          "logId": "first",
+          "authoritativeSummaryId": "result-first",
+          "vehicleId": "vehicle",
+          "userId": "owner",
+          "sourceAvailability": "unknown",
+          "rawSourceStoragePath": "owner/vehicle/first.csv",
+          "loggerPlatform": null,
+          "processingContractVersion": null,
+          "processingStartedAt": null,
+          "processingCompletedAt": null
+        }
+      },
+      "renderedSurfaces": [
+        {
+          "component": "EngineeringSummaryCard",
+          "title": null,
+          "text": "Engineering Summary Source-derived engineering summary info 0 source-derived event intervals across 0 checks; 8 checks need additional channels. Observations do not establish a fault or severity. Analysis availability info Existing owned source analysed in memory under qualified-source-v1. No log, result or source was created or changed.",
+          "htmlSha256": "e5bbfce621ed1df08295e41055c80b3df9d58ec126f76aacc369cf6bc772b5a3",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "SourceMeasurements",
+          "title": null,
+          "text": "Selected log · complete owned history first · 2026-01-01 second · 2026-01-02 View selected log Open complete owned-log history Selected: first · first Controlled synthetic source Reprocess existing owned source (read-only) Download original source log Source lineage and channel/unit blockers Prior stored result: result-first. Existing results and original bytes are preserved. SHA-256: 4090526b776ac8fd20b6720d4c4d808c38b99df2d8a0ff708f6bb13c4ef1aeca Read-only processing creates no log, result or storage object. Repeated requests create no duplicates. Saved labels are owner declarations; neither logger format nor uploaded software establishes observed DME/ROM identity. Source measurements available: 8 source rows · mhd channel translator. boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract. throttle: no unambiguous finite observations accepted by the mhd channel/unit contract. accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract. iat: no unambiguous finite observations accepted by the mhd channel/unit contract. afr: no unambiguous finite observations accepted by the mhd channel/unit contract. rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract. lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract. wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract. ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "htmlSha256": "c32992f624ea8cd70e68f51704a9a29112fbbe3fb61e383f790b17b5bbf017e2",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "ContextualFindings",
+          "title": null,
+          "text": "Contextual findings — measured observations Families with intervals wholly inside a measured acceleration window appear first; transitions and other operating states remain explicit. This is an inspection reading order, not severity, causation or fault probability. No whole-log peak is promoted to an acceleration diagnosis. No qualifying observation captured. Check unavailable inputs below; this is not a health confirmation.",
+          "htmlSha256": "c3294ce2f4ba0674af9b0e3158251507bb3e160754def3d1495bbeb04a2ddcad",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "EngineeringCorrelationSurface",
+          "title": null,
+          "text": "Qualified observation relationships Engineering Correlation Deterministic relationships between existing events and evidence. Correlation does not establish a global diagnosis or inspection direction. 0 qualified relationships No qualified cross-event relationship can be established from the available persisted analysis.",
+          "htmlSha256": "21896c0f31bbdf92065a1e63cbc6a6842d03df80589f3226a449d807ca60744a",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "FactualInvestigation",
+          "title": null,
+          "text": "Pull and operating windows 3000–4750 rpm over 3.500 seconds. Requires independently qualified RPM, accelerator pedal percentage and source timestamps. Throttle angle is not substituted for pedal. Window criteria and exact source intervals High-demand windows require qualified pedal ≥85%, finite RPM and increasing source time. At least two seconds and a net RPM rise qualify an acceleration window. This is a selection heuristic, not proof of road load, gear, WOT, safety or fault severity. Factual observations rpm → Engine speed measurements. Factual channel-to-system association only; not a Definition binding or diagnosis. boost → Boost / wastegate measurements. Factual channel-to-system association only; not a Definition binding or diagnosis. Evidence-supported investigation candidates Root cause is not established. Measured inspection candidates below remain available without a platform-specific fault contract or active modified BIN. Inspection candidates are ranked by measured magnitude within each check, then earliest source row. Different units and possible causes are not assigned a shared severity or probability score. No event candidate established by the available source checks; individual channel blockers remain listed below. Alternatives and rejected explanations Alternatives remain open unless independent evidence distinguishes them. A source-derived observation is not a component diagnosis. Inspection directions Inspect the original source rows and channel gaps alongside the graphs. Exact Calibration inspection requires the admitted Definition relationship shown in Related XDF; a measured range is not an instruction to change a table. Event notes Qualified diagnostic event notes remain attached to their event records below. 0 source-derived event notes, independent of diagnostic qualification. No fault severity is implied. Exact event notes and channel blockers Boost actual above logged target: Requires both actual boost and logged target in qualified psi at matching source rows. Boost actual below logged target: Requires both actual boost and logged target in qualified psi at matching source rows. Measured rail-pressure decline: Requires finite adjacent rail_pressure observations in psi; gaps cannot be bridged. Measured low-pressure fuel decline: Requires finite adjacent lpfp observations in psi; gaps cannot be bridged. Measured intake-temperature rise: Requires finite adjacent iat observations in °C; gaps cannot be bridged. Pedal and throttle percentage difference: Requires separately identified pedal and throttle-plate percentage channels at matching rows. Cylinder-relative timing-correction spread: Requires at least two identified timing-correction channels with finite values at the same source rows. Signed cylinder timing-correction activity: Requires explicitly identified timing-correction channels in degrees. Actual ignition timing is a separate quantity. Cylinder Timing Observation Unavailable: no unambiguous cylinder timing-correction channel with qualified units. Damaged or missing headers are not inferred. Channel and unit blockers boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract. throttle: no unambiguous finite observations accepted by the mhd channel/unit contract. accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract. iat: no unambiguous finite observations accepted by the mhd channel/unit contract. afr: no unambiguous finite observations accepted by the mhd channel/unit contract. rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract. lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract. wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract. ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "htmlSha256": "21054df34f45d70bbbcc975bb21f5223e750ec039c0377e925a84ae71ef05a92",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Average Boost (psi)",
+          "text": "Whole-log Average Boost (psi) 22.00",
+          "htmlSha256": "6a720559fab8ff4030dea49cd299ddc757508f8630f3354486370520eec1795c",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max Boost (psi)",
+          "text": "Whole-log Max Boost (psi) 22.0",
+          "htmlSha256": "5019527ce7eefe2555b875fb9c19d2f9b83216883683d5003141d0843688d50b",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Average Boost Target (psi)",
+          "text": "Whole-log Average Boost Target (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "bd3a57a3ed2ce62dcb7b6808b74f4ae8b1fb3bb3b058ff850ae6bad3b1d2b358",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max Boost Target (psi)",
+          "text": "Whole-log Max Boost Target (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "2e285d99ae9048844054dcf45bdd851b8737c582270bc1f72dc595e0dda7b570",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log same-row boost minus target range",
+          "text": "Whole-log same-row boost minus target range Requires qualified same-row pressure channels",
+          "htmlSha256": "e3f2ba54f5a90758e82dd9508230674b441b6c666253c2836f00f1b08cc64211",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max IAT (°C)",
+          "text": "Whole-log Max IAT (°C) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "483033b716d6141a95be66f46a9342ece01c2fb574f9f2d6327aea0b6de3b4a1",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Min AFR (AFR)",
+          "text": "Whole-log Min AFR (AFR) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "92355d74984232d577d49cb5827c140c0b260c682a5385732d1fad39a6379096",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max WGDC (%)",
+          "text": "Whole-log Max WGDC (%) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "afcc8818bf5de5ef31b0173dd4b444170ac1150438259cdb3fc683df935910eb",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Min Rail Pressure (psi)",
+          "text": "Whole-log Min Rail Pressure (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "683d784126670255f200a98078c0c4daada1ee23642c5c0a31c8f8763dd218d8",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Min LPFP (psi)",
+          "text": "Whole-log Min LPFP (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "37e4616240d5131702b23d5bd299b40665d9b1ff67c7ec4c8e3ad2c118f397b4",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Ethanol Content (%)",
+          "text": "Whole-log Ethanol Content (%) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "ad4d903a1824bded6655f9907a489e15a73b396dacb29b36dfc3949d6e2d24f2",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Throttle Closure Detected",
+          "text": "Throttle Closure Detected Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "15dfef3437b16d57ad08b4fcae99aa61eaa92256f1ed2502487a1beeedd94926",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Pull Windows",
+          "text": "Pull Windows 0",
+          "htmlSha256": "014033b5b1f69cc3502ec899d04b9f4c6954022a935647307c4d3167534e7430",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Detected Events",
+          "text": "Detected Events 0",
+          "htmlSha256": "1c251aef2af955dc7ad18e855c6a99bfbdaa0fd8732a2f4c1995af9f5cc9a7af",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Pull Quality",
+          "text": "Pull Quality Unknown",
+          "htmlSha256": "3e25fce5ae194bf2cd06d7fa421d720aad2b2eb17695e174dcc52cbe8f1e9247",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "SourceWarningSections",
+          "title": null,
+          "text": "Source and data quality 8 source rows; 2 qualified channel/unit mappings. Original bytes remain unchanged. Missing or unusable channels 15 distinct evidence blocker(s) Missing-channel warnings, unit and header warnings retain their exact reasons below. This status describes evidence availability, not fault severity. Channel and source-quality evidence boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract. throttle: no unambiguous finite observations accepted by the mhd channel/unit contract. accelerator_pedal: no unambiguous finite observations accepted by the mhd channel/unit contract. iat: no unambiguous finite observations accepted by the mhd channel/unit contract. afr: no unambiguous finite observations accepted by the mhd channel/unit contract. rail_pressure: no unambiguous finite observations accepted by the mhd channel/unit contract. lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract. wgdc: no unambiguous finite observations accepted by the mhd channel/unit contract. ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract. timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract. Measured operating ranges Observed ranges are source extrema, not validated operating limits or an all-clear. rpm 3,000 to 4,750 rpm 8 observations; 0 gaps boost 22 to 22 psi 8 observations; 0 gaps Factual target-versus-actual observations Unavailable: both unambiguous boost and boost-target channels in the same qualified unit are required. Independent peaks are not subtracted. Platform-specific diagnostic warnings Qualified diagnostic warnings and event evidence follow below; source facts above retain their independent authority.",
+          "htmlSha256": "e88699cbbe35189bfe1586a7e54cb8b5cca2c1adfc78fff504a4acc5612f8ab4",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "IntelligentWarningsSummaryCard",
+          "title": null,
+          "text": "No Significant Engineering Warnings healthy No significant engineering warnings detected.",
+          "htmlSha256": "8a0daa14ce3fa7f609e172d28dd40a7c535ddb83884f2a119c58ddf8e02eee52",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "WorkshopDiagnosticCard",
+          "title": "Cylinder Correction Trend",
+          "text": "warn Cylinder Correction Trend Source: Historical-Comparison ▼ Details",
+          "htmlSha256": "eb0407471c245ae94cb779b2dac39048598dbfe97f7b4d797e35024c238cd52a",
+          "source": "stored result or stored history"
+        }
+      ],
+      "renderedQualifiedStoredLabel": true,
+      "renderedSourceDigest": true,
+      "parserVersionBoundToStoredResult": false,
+      "htmlEvidence": {
+        "path": "conflicting-boost--released-baseline.html",
+        "sha256": "0a3d10bff2968d8a1d0adc6096b930d4f0e2596f539d437c70c4a0107a61ed42"
+      }
+    },
+    {
+      "scenario": "conflicting-boost",
+      "revision": "revision-2",
+      "sourceSha256": "4090526b776ac8fd20b6720d4c4d808c38b99df2d8a0ff708f6bb13c4ef1aeca",
+      "dispatcherSha256": "34b58577b02671880b439ff090b55eb14b50de7d2ea5f061e4dc8bd8d64646ba",
+      "sourceFormat": "bm3",
+      "freshlyParsed": {
+        "boost": null,
+        "boost_target": {
+          "key": "boost_target",
+          "unit": "psi",
+          "values": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "accelerator_pedal": {
+          "key": "accelerator_pedal",
+          "unit": "%",
+          "values": [
+            95,
+            95,
+            95,
+            95,
+            95,
+            95,
+            95,
+            95
+          ]
+        },
+        "wgdc": {
+          "key": "wgdc",
+          "unit": "%",
+          "values": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ]
+        }
+      },
+      "sourceBlockers": [
+        "boost: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "iat: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "afr: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+        "timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract."
+      ],
+      "sourceFacts": {
+        "source": "8 source rows; 4 qualified channel/unit mappings. Original bytes remain unchanged.",
+        "blockers": [
+          "boost: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "afr: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract."
+        ],
+        "missing": [
+          "boost: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "afr: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract."
+        ],
+        "units": [
+          "boost: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "afr: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract."
+        ],
+        "ranges": [
+          {
+            "channel": "rpm",
+            "unit": "rpm",
+            "count": 8,
+            "missing": 0,
+            "minimum": 3000,
+            "maximum": 4750
+          },
+          {
+            "channel": "boost_target",
+            "unit": "psi",
+            "count": 8,
+            "missing": 0,
+            "minimum": 12,
+            "maximum": 12
+          },
+          {
+            "channel": "accelerator_pedal",
+            "unit": "%",
+            "count": 8,
+            "missing": 0,
+            "minimum": 95,
+            "maximum": 95
+          },
+          {
+            "channel": "wgdc",
+            "unit": "%",
+            "count": 8,
+            "missing": 0,
+            "minimum": 60,
+            "maximum": 60
+          }
+        ],
+        "targetDifference": null,
+        "timing": [],
+        "systems": [
+          {
+            "channels": [
+              "rpm"
+            ],
+            "system": "Engine speed measurements"
+          },
+          {
+            "channels": [
+              "accelerator_pedal"
+            ],
+            "system": "Air / driver demand"
+          },
+          {
+            "channels": [
+              "boost_target",
+              "wgdc"
+            ],
+            "system": "Boost / wastegate measurements"
+          }
+        ]
+      },
+      "sourceFindings": {
+        "summary": "0 source-derived event intervals across 0 checks; 8 checks need additional channels. Observations do not establish a fault or severity.",
+        "events": [],
+        "checks": [
+          {
+            "id": "actual-above-target",
+            "title": "Boost actual above logged target",
+            "channels": [
+              "boost",
+              "boost_target"
+            ],
+            "state": "unavailable",
+            "reason": "Requires both actual boost and logged target in qualified psi at matching source rows.",
+            "events": []
+          },
+          {
+            "id": "actual-below-target",
+            "title": "Boost actual below logged target",
+            "channels": [
+              "boost",
+              "boost_target"
+            ],
+            "state": "unavailable",
+            "reason": "Requires both actual boost and logged target in qualified psi at matching source rows.",
+            "events": []
+          },
+          {
+            "id": "rail_pressure",
+            "title": "Measured rail-pressure decline",
+            "channels": [
+              "rail_pressure"
+            ],
+            "state": "unavailable",
+            "reason": "Requires finite adjacent rail_pressure observations in psi; gaps cannot be bridged.",
+            "events": []
+          },
+          {
+            "id": "lpfp",
+            "title": "Measured low-pressure fuel decline",
+            "channels": [
+              "lpfp"
+            ],
+            "state": "unavailable",
+            "reason": "Requires finite adjacent lpfp observations in psi; gaps cannot be bridged.",
+            "events": []
+          },
+          {
+            "id": "iat",
+            "title": "Measured intake-temperature rise",
+            "channels": [
+              "iat"
+            ],
+            "state": "unavailable",
+            "reason": "Requires finite adjacent iat observations in °C; gaps cannot be bridged.",
+            "events": []
+          },
+          {
+            "id": "pedal-plate",
+            "title": "Pedal and throttle percentage difference",
+            "channels": [
+              "accelerator_pedal",
+              "throttle"
+            ],
+            "state": "unavailable",
+            "reason": "Requires separately identified pedal and throttle-plate percentage channels at matching rows.",
+            "events": []
+          },
+          {
+            "id": "cylinder-spread",
+            "title": "Cylinder-relative timing-correction spread",
+            "channels": [],
+            "state": "unavailable",
+            "reason": "Requires at least two identified timing-correction channels with finite values at the same source rows.",
+            "events": []
+          },
+          {
+            "id": "timing-correction",
+            "title": "Signed cylinder timing-correction activity",
+            "channels": [],
+            "state": "unavailable",
+            "reason": "Requires explicitly identified timing-correction channels in degrees. Actual ignition timing is a separate quantity.",
+            "events": []
+          }
+        ],
+        "pullState": "observed",
+        "windows": [
+          {
+            "startRow": 0,
+            "endRow": 7,
+            "startSeconds": 0,
+            "endSeconds": 3.5,
+            "rpmStart": 3000,
+            "rpmEnd": 4750,
+            "loadedAcceleration": true
+          }
+        ]
+      },
+      "displayedCharts": [
+        {
+          "id": "rpm",
+          "title": "Engine Speed",
+          "series": [
+            {
+              "id": "rpm",
+              "label": "Engine Speed",
+              "unit": "RPM",
+              "values": [
+                3000,
+                3250,
+                3500,
+                3750,
+                4000,
+                4250,
+                4500,
+                4750
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pedal",
+          "title": "Accelerator Pedal",
+          "series": [
+            {
+              "id": "accelerator_pedal",
+              "label": "Accelerator Pedal",
+              "unit": "%",
+              "values": [
+                95,
+                95,
+                95,
+                95,
+                95,
+                95,
+                95,
+                95
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boost",
+          "title": "Boost Control",
+          "series": [
+            {
+              "id": "boost_target",
+              "label": "Boost Target",
+              "unit": "psi",
+              "values": [
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "air-control",
+          "title": "Air Control",
+          "series": [
+            {
+              "id": "wgdc",
+              "label": "Wastegate Duty Cycle",
+              "unit": "%",
+              "values": [
+                60,
+                60,
+                60,
+                60,
+                60,
+                60,
+                60,
+                60
+              ]
+            }
+          ]
+        }
+      ],
+      "actualPageChartTelemetry": {
+        "rpm": [
+          3000,
+          3250,
+          3500,
+          3750,
+          4000,
+          4250,
+          4500,
+          4750
+        ],
+        "boostTarget": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "accelerator_pedal": [
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          95
+        ],
+        "wgdc": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "timestamps": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          2.5,
+          3,
+          3.5
+        ],
+        "boost": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "iat": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "afr": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rail": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "railPressure": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rail_pressure": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lpfp": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ethanol": [],
+        "throttle": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_1": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_2": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_3": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_4": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_5": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "timing_correction_cyl_6": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "chartEventAnnotations": [],
+      "chartPullWindows": [
+        {
+          "id": "source-acceleration-0",
+          "startIndex": 0,
+          "endIndex": 7,
+          "rpmStart": 3000,
+          "rpmEnd": 4750,
+          "durationSec": 3.5,
+          "issues": [
+            "High-demand windows require qualified pedal ≥85%, finite RPM and increasing source time. At least two seconds and a net RPM rise qualify an acceleration window. This is a selection heuristic, not proof of road load, gear, WOT, safety or fault severity."
+          ]
+        }
+      ],
+      "historicalResult": {
+        "id": "result-first",
+        "user_id": "owner",
+        "vehicle_id": "vehicle",
+        "log_id": "first",
+        "avg_boost": 22,
+        "max_boost": 22,
+        "maxIat": 30,
+        "minRailPressure": 2000,
+        "cylinderCorrections": {
+          "cyl1": -6
+        },
+        "summary": {
+          "engine_v2": {
+            "inputQualification": {
+              "contract": "qualified-source-v1",
+              "platform": "n54"
+            }
+          }
+        }
+      },
+      "storedRowsSha256": "f32372b602ed5f09301345275adede169677a32280ce98046e6fa80cb4581749",
+      "internalProvenance": {
+        "state": "available",
+        "provenance": {
+          "provenanceContractVersion": "1.0",
+          "provenanceClassification": "legacy_partial",
+          "logId": "first",
+          "authoritativeSummaryId": "result-first",
+          "vehicleId": "vehicle",
+          "userId": "owner",
+          "sourceAvailability": "unknown",
+          "rawSourceStoragePath": "owner/vehicle/first.csv",
+          "loggerPlatform": null,
+          "processingContractVersion": null,
+          "processingStartedAt": null,
+          "processingCompletedAt": null
+        }
+      },
+      "renderedSurfaces": [
+        {
+          "component": "EngineeringSummaryCard",
+          "title": null,
+          "text": "Engineering Summary Source-derived engineering summary info 0 source-derived event intervals across 0 checks; 8 checks need additional channels. Observations do not establish a fault or severity. Analysis availability info Existing owned source analysed in memory under qualified-source-v1. No log, result or source was created or changed.",
+          "htmlSha256": "e5bbfce621ed1df08295e41055c80b3df9d58ec126f76aacc369cf6bc772b5a3",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "SourceMeasurements",
+          "title": null,
+          "text": "Selected log · complete owned history first · 2026-01-01 second · 2026-01-02 View selected log Open complete owned-log history Selected: first · first Controlled synthetic source Reprocess existing owned source (read-only) Download original source log Source lineage and channel/unit blockers Prior stored result: result-first. Existing results and original bytes are preserved. SHA-256: 4090526b776ac8fd20b6720d4c4d808c38b99df2d8a0ff708f6bb13c4ef1aeca Read-only processing creates no log, result or storage object. Repeated requests create no duplicates. Saved labels are owner declarations; neither logger format nor uploaded software establishes observed DME/ROM identity. Source measurements available: 8 source rows · bm3 channel translator. boost: no unambiguous finite observations accepted by the bm3 channel/unit contract. throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract. iat: no unambiguous finite observations accepted by the bm3 channel/unit contract. afr: no unambiguous finite observations accepted by the bm3 channel/unit contract. rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract. lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract. ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "htmlSha256": "8d08b41f4d1591b328ba3c1f0c4cb8aba173c62c06fd07c2c3900e7297dc17c0",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "ContextualFindings",
+          "title": null,
+          "text": "Contextual findings — measured observations Families with intervals wholly inside a measured acceleration window appear first; transitions and other operating states remain explicit. This is an inspection reading order, not severity, causation or fault probability. No whole-log peak is promoted to an acceleration diagnosis. No qualifying observation captured. Check unavailable inputs below; this is not a health confirmation.",
+          "htmlSha256": "c3294ce2f4ba0674af9b0e3158251507bb3e160754def3d1495bbeb04a2ddcad",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "EngineeringCorrelationSurface",
+          "title": null,
+          "text": "Qualified observation relationships Engineering Correlation Deterministic relationships between existing events and evidence. Correlation does not establish a global diagnosis or inspection direction. 0 qualified relationships No qualified cross-event relationship can be established from the available persisted analysis.",
+          "htmlSha256": "21896c0f31bbdf92065a1e63cbc6a6842d03df80589f3226a449d807ca60744a",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "FactualInvestigation",
+          "title": null,
+          "text": "Pull and operating windows 3000–4750 rpm over 3.500 seconds. 1 measured high-demand acceleration window(s). Window criteria and exact source intervals High-demand windows require qualified pedal ≥85%, finite RPM and increasing source time. At least two seconds and a net RPM rise qualify an acceleration window. This is a selection heuristic, not proof of road load, gear, WOT, safety or fault severity. Rows 1–8; 0–3.5 s; 3000–4750 rpm. Acceleration selection criteria met. Factual observations rpm → Engine speed measurements. Factual channel-to-system association only; not a Definition binding or diagnosis. accelerator_pedal → Air / driver demand. Factual channel-to-system association only; not a Definition binding or diagnosis. boost_target, wgdc → Boost / wastegate measurements. Factual channel-to-system association only; not a Definition binding or diagnosis. Evidence-supported investigation candidates Root cause is not established. Measured inspection candidates below remain available without a platform-specific fault contract or active modified BIN. Inspection candidates are ranked by measured magnitude within each check, then earliest source row. Different units and possible causes are not assigned a shared severity or probability score. No event candidate established by the available source checks; individual channel blockers remain listed below. Alternatives and rejected explanations Alternatives remain open unless independent evidence distinguishes them. A source-derived observation is not a component diagnosis. Inspection directions Inspect the original source rows and channel gaps alongside the graphs. Exact Calibration inspection requires the admitted Definition relationship shown in Related XDF; a measured range is not an instruction to change a table. Event notes Qualified diagnostic event notes remain attached to their event records below. 0 source-derived event notes, independent of diagnostic qualification. No fault severity is implied. Exact event notes and channel blockers Boost actual above logged target: Requires both actual boost and logged target in qualified psi at matching source rows. Boost actual below logged target: Requires both actual boost and logged target in qualified psi at matching source rows. Measured rail-pressure decline: Requires finite adjacent rail_pressure observations in psi; gaps cannot be bridged. Measured low-pressure fuel decline: Requires finite adjacent lpfp observations in psi; gaps cannot be bridged. Measured intake-temperature rise: Requires finite adjacent iat observations in °C; gaps cannot be bridged. Pedal and throttle percentage difference: Requires separately identified pedal and throttle-plate percentage channels at matching rows. Cylinder-relative timing-correction spread: Requires at least two identified timing-correction channels with finite values at the same source rows. Signed cylinder timing-correction activity: Requires explicitly identified timing-correction channels in degrees. Actual ignition timing is a separate quantity. Cylinder Timing Observation Unavailable: no unambiguous cylinder timing-correction channel with qualified units. Damaged or missing headers are not inferred. Channel and unit blockers boost: no unambiguous finite observations accepted by the bm3 channel/unit contract. throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract. iat: no unambiguous finite observations accepted by the bm3 channel/unit contract. afr: no unambiguous finite observations accepted by the bm3 channel/unit contract. rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract. lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract. ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract.",
+          "htmlSha256": "88e2f2aac60aa7c5147c51685abe56683e5f89de6c3f7a45286fdfd7a1623305",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Average Boost (psi)",
+          "text": "Whole-log Average Boost (psi) 22.00",
+          "htmlSha256": "6a720559fab8ff4030dea49cd299ddc757508f8630f3354486370520eec1795c",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max Boost (psi)",
+          "text": "Whole-log Max Boost (psi) 22.0",
+          "htmlSha256": "5019527ce7eefe2555b875fb9c19d2f9b83216883683d5003141d0843688d50b",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Average Boost Target (psi)",
+          "text": "Whole-log Average Boost Target (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "bd3a57a3ed2ce62dcb7b6808b74f4ae8b1fb3bb3b058ff850ae6bad3b1d2b358",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max Boost Target (psi)",
+          "text": "Whole-log Max Boost Target (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "2e285d99ae9048844054dcf45bdd851b8737c582270bc1f72dc595e0dda7b570",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log same-row boost minus target range",
+          "text": "Whole-log same-row boost minus target range Requires qualified same-row pressure channels",
+          "htmlSha256": "e3f2ba54f5a90758e82dd9508230674b441b6c666253c2836f00f1b08cc64211",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max IAT (°C)",
+          "text": "Whole-log Max IAT (°C) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "483033b716d6141a95be66f46a9342ece01c2fb574f9f2d6327aea0b6de3b4a1",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Min AFR (AFR)",
+          "text": "Whole-log Min AFR (AFR) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "92355d74984232d577d49cb5827c140c0b260c682a5385732d1fad39a6379096",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Max WGDC (%)",
+          "text": "Whole-log Max WGDC (%) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "afcc8818bf5de5ef31b0173dd4b444170ac1150438259cdb3fc683df935910eb",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Min Rail Pressure (psi)",
+          "text": "Whole-log Min Rail Pressure (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "683d784126670255f200a98078c0c4daada1ee23642c5c0a31c8f8763dd218d8",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Min LPFP (psi)",
+          "text": "Whole-log Min LPFP (psi) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "37e4616240d5131702b23d5bd299b40665d9b1ff67c7ec4c8e3ad2c118f397b4",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Whole-log Ethanol Content (%)",
+          "text": "Whole-log Ethanol Content (%) Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "ad4d903a1824bded6655f9907a489e15a73b396dacb29b36dfc3949d6e2d24f2",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Throttle Closure Detected",
+          "text": "Throttle Closure Detected Interpretation unavailable — see source-channel evidence",
+          "htmlSha256": "15dfef3437b16d57ad08b4fcae99aa61eaa92256f1ed2502487a1beeedd94926",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Pull Windows",
+          "text": "Pull Windows 0",
+          "htmlSha256": "014033b5b1f69cc3502ec899d04b9f4c6954022a935647307c4d3167534e7430",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Detected Events",
+          "text": "Detected Events 0",
+          "htmlSha256": "1c251aef2af955dc7ad18e855c6a99bfbdaa0fd8732a2f4c1995af9f5cc9a7af",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "AnalysisCard",
+          "title": "Pull Quality",
+          "text": "Pull Quality Unknown",
+          "htmlSha256": "3e25fce5ae194bf2cd06d7fa421d720aad2b2eb17695e174dcc52cbe8f1e9247",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "SourceWarningSections",
+          "title": null,
+          "text": "Source and data quality 8 source rows; 4 qualified channel/unit mappings. Original bytes remain unchanged. Missing or unusable channels 13 distinct evidence blocker(s) Missing-channel warnings, unit and header warnings retain their exact reasons below. This status describes evidence availability, not fault severity. Channel and source-quality evidence boost: no unambiguous finite observations accepted by the bm3 channel/unit contract. throttle: no unambiguous finite observations accepted by the bm3 channel/unit contract. iat: no unambiguous finite observations accepted by the bm3 channel/unit contract. afr: no unambiguous finite observations accepted by the bm3 channel/unit contract. rail_pressure: no unambiguous finite observations accepted by the bm3 channel/unit contract. lpfp: no unambiguous finite observations accepted by the bm3 channel/unit contract. ethanol: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_1: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_2: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_3: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_4: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_5: no unambiguous finite observations accepted by the bm3 channel/unit contract. timing_correction_cyl_6: no unambiguous finite observations accepted by the bm3 channel/unit contract. Measured operating ranges Observed ranges are source extrema, not validated operating limits or an all-clear. rpm 3,000 to 4,750 rpm 8 observations; 0 gaps boost_target 12 to 12 psi 8 observations; 0 gaps accelerator_pedal 95 to 95 % 8 observations; 0 gaps wgdc 60 to 60 % 8 observations; 0 gaps Factual target-versus-actual observations Unavailable: both unambiguous boost and boost-target channels in the same qualified unit are required. Independent peaks are not subtracted. Platform-specific diagnostic warnings Qualified diagnostic warnings and event evidence follow below; source facts above retain their independent authority.",
+          "htmlSha256": "285c4c0efe051e40be8b3d28283d9bf4b2984c92063c17c81c80d10d3221c911",
+          "source": "fresh source or source-derived"
+        },
+        {
+          "component": "IntelligentWarningsSummaryCard",
+          "title": null,
+          "text": "No Significant Engineering Warnings healthy No significant engineering warnings detected.",
+          "htmlSha256": "8a0daa14ce3fa7f609e172d28dd40a7c535ddb83884f2a119c58ddf8e02eee52",
+          "source": "stored result or stored history"
+        },
+        {
+          "component": "WorkshopDiagnosticCard",
+          "title": "Cylinder Correction Trend",
+          "text": "warn Cylinder Correction Trend Source: Historical-Comparison ▼ Details",
+          "htmlSha256": "eb0407471c245ae94cb779b2dac39048598dbfe97f7b4d797e35024c238cd52a",
+          "source": "stored result or stored history"
+        }
+      ],
+      "renderedQualifiedStoredLabel": true,
+      "renderedSourceDigest": true,
+      "parserVersionBoundToStoredResult": false,
+      "htmlEvidence": {
+        "path": "conflicting-boost--revision-2.html",
+        "sha256": "52200baae95b12c6a5e5d5e83fa8b317235ce1e72f7792158bef44490ae7f8f6"
+      }
+    }
+  ]
+}

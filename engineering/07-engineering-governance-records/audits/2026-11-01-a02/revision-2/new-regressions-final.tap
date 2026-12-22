@@ -1,0 +1,276 @@
+TAP version 13
+# (node:5128) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///[local-path] is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to [local-path]
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A02 CSV-to-Analysis retains exact numbers, units, source headers and direct translation
+ok 1 - A02 CSV-to-Analysis retains exact numbers, units, source headers and direct translation
+  ---
+  duration_ms: 8.0415
+  type: 'test'
+  ...
+# Subtest: populated synthetic MHD and BM3 owned-source journeys retain exact pull intervals without persistence
+ok 2 - populated synthetic MHD and BM3 owned-source journeys retain exact pull intervals without persistence
+  ---
+  duration_ms: 5.7907
+  type: 'test'
+  ...
+# Subtest: shared layout retains usable Analysis, full parsed semantics, units and source evidence
+ok 3 - shared layout retains usable Analysis, full parsed semantics, units and source evidence
+  ---
+  duration_ms: 1.8007
+  type: 'test'
+  ...
+# Subtest: opposing optional or empty columns do not discard the BM3 Analysis path or invent a hybrid translator
+ok 4 - opposing optional or empty columns do not discard the BM3 Analysis path or invent a hybrid translator
+  ---
+  duration_ms: 3.4909
+  type: 'test'
+  ...
+# Subtest: missing, conflicting and unsupported inputs remain qualified through Analysis
+ok 5 - missing, conflicting and unsupported inputs remain qualified through Analysis
+  ---
+  duration_ms: 2.7466
+  type: 'test'
+  ...
+# (node:26312) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///[local-path] is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to [local-path]
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A02 audit collision retains BM3 boost, target, pedal and wastegate through direct and automatic translation
+ok 6 - A02 audit collision retains BM3 boost, target, pedal and wastegate through direct and automatic translation
+  ---
+  duration_ms: 4.0036
+  type: 'test'
+  ...
+# Subtest: mhd: supported layout is selected independently of generic hints and column order
+ok 7 - mhd: supported layout is selected independently of generic hints and column order
+  ---
+  duration_ms: 1.0918
+  type: 'test'
+  ...
+# Subtest: bm3: supported layout is selected independently of generic hints and column order
+ok 8 - bm3: supported layout is selected independently of generic hints and column order
+  ---
+  duration_ms: 3.4399
+  type: 'test'
+  ...
+# Subtest: bm3: supported layout is selected independently of generic hints and column order
+ok 9 - bm3: supported layout is selected independently of generic hints and column order
+  ---
+  duration_ms: 3.0431
+  type: 'test'
+  ...
+# Subtest: mhd: supported layout is selected independently of generic hints and column order
+ok 10 - mhd: supported layout is selected independently of generic hints and column order
+  ---
+  duration_ms: 1.1357
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost Mean PSI alias survives dispatch
+ok 11 - mhd: exact Boost Mean PSI alias survives dispatch
+  ---
+  duration_ms: 0.3372
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost PSI alias survives dispatch
+ok 12 - mhd: exact Boost PSI alias survives dispatch
+  ---
+  duration_ms: 0.2448
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost (PSI) alias survives dispatch
+ok 13 - mhd: exact Boost (PSI) alias survives dispatch
+  ---
+  duration_ms: 0.1899
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost (Pre-Throttle)[psig] alias survives dispatch
+ok 14 - mhd: exact Boost (Pre-Throttle)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.2205
+  type: 'test'
+  ...
+# Subtest: mhd: exact (RAM) Boost (Pre-Throttle)[psig] alias survives dispatch
+ok 15 - mhd: exact (RAM) Boost (Pre-Throttle)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.4507
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost target (PSI) alias survives dispatch
+ok 16 - mhd: exact Boost target (PSI) alias survives dispatch
+  ---
+  duration_ms: 0.2142
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost Target PSI alias survives dispatch
+ok 17 - mhd: exact Boost Target PSI alias survives dispatch
+  ---
+  duration_ms: 0.1435
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost Setpoint (PSI) alias survives dispatch
+ok 18 - mhd: exact Boost Setpoint (PSI) alias survives dispatch
+  ---
+  duration_ms: 0.1894
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost pressure (Target)[psig] alias survives dispatch
+ok 19 - mhd: exact Boost pressure (Target)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.152
+  type: 'test'
+  ...
+# Subtest: mhd: exact (RAM) Boost Pressure (Target)[psig] alias survives dispatch
+ok 20 - mhd: exact (RAM) Boost Pressure (Target)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.3542
+  type: 'test'
+  ...
+# Subtest: mhd: exact Accel. Pedal[%] alias survives dispatch
+ok 21 - mhd: exact Accel. Pedal[%] alias survives dispatch
+  ---
+  duration_ms: 0.2397
+  type: 'test'
+  ...
+# Subtest: mhd: exact Accel Ped. Pos. (%) alias survives dispatch
+ok 22 - mhd: exact Accel Ped. Pos. (%) alias survives dispatch
+  ---
+  duration_ms: 0.2884
+  type: 'test'
+  ...
+# Subtest: mhd: exact WGDC Bank 1 (%) alias survives dispatch
+ok 23 - mhd: exact WGDC Bank 1 (%) alias survives dispatch
+  ---
+  duration_ms: 0.2297
+  type: 'test'
+  ...
+# Subtest: mhd: exact WGDC 1 (%) alias survives dispatch
+ok 24 - mhd: exact WGDC 1 (%) alias survives dispatch
+  ---
+  duration_ms: 0.2254
+  type: 'test'
+  ...
+# Subtest: mhd: exact WGDC[%] alias survives dispatch
+ok 25 - mhd: exact WGDC[%] alias survives dispatch
+  ---
+  duration_ms: 0.2534
+  type: 'test'
+  ...
+# Subtest: bm3: exact Boost (psi) alias survives dispatch
+ok 26 - bm3: exact Boost (psi) alias survives dispatch
+  ---
+  duration_ms: 0.9639
+  type: 'test'
+  ...
+# Subtest: bm3: exact Boost Pressure (psi) alias survives dispatch
+ok 27 - bm3: exact Boost Pressure (psi) alias survives dispatch
+  ---
+  duration_ms: 0.36
+  type: 'test'
+  ...
+# Subtest: bm3: exact Boost (Pre-Throttle)[psig] alias survives dispatch
+ok 28 - bm3: exact Boost (Pre-Throttle)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.277
+  type: 'test'
+  ...
+# Subtest: bm3: exact Boost Target (psi) alias survives dispatch
+ok 29 - bm3: exact Boost Target (psi) alias survives dispatch
+  ---
+  duration_ms: 0.292
+  type: 'test'
+  ...
+# Subtest: bm3: exact Target Boost (psi) alias survives dispatch
+ok 30 - bm3: exact Target Boost (psi) alias survives dispatch
+  ---
+  duration_ms: 0.2402
+  type: 'test'
+  ...
+# Subtest: bm3: exact Boost pressure (Target)[psig] alias survives dispatch
+ok 31 - bm3: exact Boost pressure (Target)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.2347
+  type: 'test'
+  ...
+# Subtest: bm3: exact Accel. Pedal[%] alias survives dispatch
+ok 32 - bm3: exact Accel. Pedal[%] alias survives dispatch
+  ---
+  duration_ms: 0.288
+  type: 'test'
+  ...
+# Subtest: bm3: exact Pedal Position (%) alias survives dispatch
+ok 33 - bm3: exact Pedal Position (%) alias survives dispatch
+  ---
+  duration_ms: 0.5999
+  type: 'test'
+  ...
+# Subtest: bm3: exact Wastegate (%) alias survives dispatch
+ok 34 - bm3: exact Wastegate (%) alias survives dispatch
+  ---
+  duration_ms: 0.3547
+  type: 'test'
+  ...
+# Subtest: bm3: exact WGDC[%] alias survives dispatch
+ok 35 - bm3: exact WGDC[%] alias survives dispatch
+  ---
+  duration_ms: 0.2921
+  type: 'test'
+  ...
+# Subtest: missing and invalid observations never choose another translator or become zero
+ok 36 - missing and invalid observations never choose another translator or become zero
+  ---
+  duration_ms: 1.9194
+  type: 'test'
+  ...
+# Subtest: conflicting aliases within one contract remain null, not a first-column winner
+ok 37 - conflicting aliases within one contract remain null, not a first-column winner
+  ---
+  duration_ms: 0.8092
+  type: 'test'
+  ...
+# Subtest: shared layout retains the released MHD contract and both translators' complete semantics
+ok 38 - shared layout retains the released MHD contract and both translators' complete semantics
+  ---
+  duration_ms: 1.8324
+  type: 'test'
+  ...
+# Subtest: empty opposing columns and overlap for different measurements do not veto a log
+ok 39 - empty opposing columns and overlap for different measurements do not veto a log
+  ---
+  duration_ms: 1.5278
+  type: 'test'
+  ...
+# Subtest: actual contradictions invalidate only the disputed channel and its derived values
+ok 40 - actual contradictions invalidate only the disputed channel and its derived values
+  ---
+  duration_ms: 1.327
+  type: 'test'
+  ...
+# Subtest: selecting another contract never repairs an ambiguous channel, including equal or empty aliases
+ok 41 - selecting another contract never repairs an ambiguous channel, including equal or empty aliases
+  ---
+  duration_ms: 0.4975
+  type: 'test'
+  ...
+# Subtest: unsupported units and substring lookalikes retain baseline classification without gaining values
+ok 42 - unsupported units and substring lookalikes retain baseline classification without gaining values
+  ---
+  duration_ms: 0.4154
+  type: 'test'
+  ...
+# Subtest: mixed fallback and generic aliases preserve released routing, including its known substring limitation
+ok 43 - mixed fallback and generic aliases preserve released routing, including its known substring limitation
+  ---
+  duration_ms: 0.3851
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 276.3253

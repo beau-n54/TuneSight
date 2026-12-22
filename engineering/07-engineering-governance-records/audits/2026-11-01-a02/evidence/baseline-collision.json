@@ -1,0 +1,32 @@
+{
+  "recordedAt": "2026-11-01T07:44:16.594Z",
+  "scope": "Original audit synthetic collision; not a Production log",
+  "inputRows": [
+    {
+      "Time": 0,
+      "RPM": 3000,
+      "Boost (psi)": 10,
+      "Boost Target (psi)": 12,
+      "Pedal Position (%)": 95,
+      "Wastegate (%)": 60
+    }
+  ],
+  "automatic": {
+    "platform": "mhd",
+    "values": {
+      "boostPsi": null,
+      "boostTargetPsi": null,
+      "acceleratorPedal": null,
+      "wgdc": null
+    }
+  },
+  "directBm3": {
+    "platform": "bm3",
+    "values": {
+      "boostPsi": 10,
+      "boostTargetPsi": 12,
+      "acceleratorPedal": 95,
+      "wgdc": 60
+    }
+  }
+}

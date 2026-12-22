@@ -1,0 +1,246 @@
+TAP version 13
+# (node:16936) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///[isolated-worktree]/lib/analysis/loggerDispatchRegression.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to [isolated-worktree]\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A02 CSV-to-Analysis retains exact numbers, units, source headers and direct translation
+ok 1 - A02 CSV-to-Analysis retains exact numbers, units, source headers and direct translation
+  ---
+  duration_ms: 4.4536
+  type: 'test'
+  ...
+# Subtest: populated synthetic MHD and BM3 owned-source journeys retain exact pull intervals without persistence
+ok 2 - populated synthetic MHD and BM3 owned-source journeys retain exact pull intervals without persistence
+  ---
+  duration_ms: 4.148
+  type: 'test'
+  ...
+# Subtest: missing, conflicting and unsupported inputs remain qualified through Analysis
+ok 3 - missing, conflicting and unsupported inputs remain qualified through Analysis
+  ---
+  duration_ms: 2.5514
+  type: 'test'
+  ...
+# (node:14812) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///[isolated-worktree]/lib/logging/translator.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to [isolated-worktree]\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A02 audit collision retains BM3 boost, target, pedal and wastegate through direct and automatic translation
+ok 4 - A02 audit collision retains BM3 boost, target, pedal and wastegate through direct and automatic translation
+  ---
+  duration_ms: 2.2718
+  type: 'test'
+  ...
+# Subtest: mhd: supported layout is selected independently of generic hints and column order
+ok 5 - mhd: supported layout is selected independently of generic hints and column order
+  ---
+  duration_ms: 0.8857
+  type: 'test'
+  ...
+# Subtest: bm3: supported layout is selected independently of generic hints and column order
+ok 6 - bm3: supported layout is selected independently of generic hints and column order
+  ---
+  duration_ms: 0.6932
+  type: 'test'
+  ...
+# Subtest: bm3: supported layout is selected independently of generic hints and column order
+ok 7 - bm3: supported layout is selected independently of generic hints and column order
+  ---
+  duration_ms: 0.7391
+  type: 'test'
+  ...
+# Subtest: mhd: supported layout is selected independently of generic hints and column order
+ok 8 - mhd: supported layout is selected independently of generic hints and column order
+  ---
+  duration_ms: 0.5086
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost Mean PSI alias survives dispatch
+ok 9 - mhd: exact Boost Mean PSI alias survives dispatch
+  ---
+  duration_ms: 0.3105
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost PSI alias survives dispatch
+ok 10 - mhd: exact Boost PSI alias survives dispatch
+  ---
+  duration_ms: 0.2002
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost (PSI) alias survives dispatch
+ok 11 - mhd: exact Boost (PSI) alias survives dispatch
+  ---
+  duration_ms: 0.1593
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost (Pre-Throttle)[psig] alias survives dispatch
+ok 12 - mhd: exact Boost (Pre-Throttle)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.2672
+  type: 'test'
+  ...
+# Subtest: mhd: exact (RAM) Boost (Pre-Throttle)[psig] alias survives dispatch
+ok 13 - mhd: exact (RAM) Boost (Pre-Throttle)[psig] alias survives dispatch
+  ---
+  duration_ms: 1.0107
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost target (PSI) alias survives dispatch
+ok 14 - mhd: exact Boost target (PSI) alias survives dispatch
+  ---
+  duration_ms: 0.2193
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost Target PSI alias survives dispatch
+ok 15 - mhd: exact Boost Target PSI alias survives dispatch
+  ---
+  duration_ms: 0.1264
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost Setpoint (PSI) alias survives dispatch
+ok 16 - mhd: exact Boost Setpoint (PSI) alias survives dispatch
+  ---
+  duration_ms: 0.0962
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost pressure (Target)[psig] alias survives dispatch
+ok 17 - mhd: exact Boost pressure (Target)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.0849
+  type: 'test'
+  ...
+# Subtest: mhd: exact (RAM) Boost Pressure (Target)[psig] alias survives dispatch
+ok 18 - mhd: exact (RAM) Boost Pressure (Target)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.193
+  type: 'test'
+  ...
+# Subtest: mhd: exact Accel. Pedal[%] alias survives dispatch
+ok 19 - mhd: exact Accel. Pedal[%] alias survives dispatch
+  ---
+  duration_ms: 0.3276
+  type: 'test'
+  ...
+# Subtest: mhd: exact Accel Ped. Pos. (%) alias survives dispatch
+ok 20 - mhd: exact Accel Ped. Pos. (%) alias survives dispatch
+  ---
+  duration_ms: 0.1526
+  type: 'test'
+  ...
+# Subtest: mhd: exact WGDC Bank 1 (%) alias survives dispatch
+ok 21 - mhd: exact WGDC Bank 1 (%) alias survives dispatch
+  ---
+  duration_ms: 0.1827
+  type: 'test'
+  ...
+# Subtest: mhd: exact WGDC 1 (%) alias survives dispatch
+ok 22 - mhd: exact WGDC 1 (%) alias survives dispatch
+  ---
+  duration_ms: 0.1341
+  type: 'test'
+  ...
+# Subtest: mhd: exact WGDC[%] alias survives dispatch
+ok 23 - mhd: exact WGDC[%] alias survives dispatch
+  ---
+  duration_ms: 0.147
+  type: 'test'
+  ...
+# Subtest: bm3: exact Boost (psi) alias survives dispatch
+ok 24 - bm3: exact Boost (psi) alias survives dispatch
+  ---
+  duration_ms: 0.1428
+  type: 'test'
+  ...
+# Subtest: bm3: exact Boost Pressure (psi) alias survives dispatch
+ok 25 - bm3: exact Boost Pressure (psi) alias survives dispatch
+  ---
+  duration_ms: 0.1076
+  type: 'test'
+  ...
+# Subtest: bm3: exact Boost (Pre-Throttle)[psig] alias survives dispatch
+ok 26 - bm3: exact Boost (Pre-Throttle)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.1839
+  type: 'test'
+  ...
+# Subtest: bm3: exact Boost Target (psi) alias survives dispatch
+ok 27 - bm3: exact Boost Target (psi) alias survives dispatch
+  ---
+  duration_ms: 0.2248
+  type: 'test'
+  ...
+# Subtest: bm3: exact Target Boost (psi) alias survives dispatch
+ok 28 - bm3: exact Target Boost (psi) alias survives dispatch
+  ---
+  duration_ms: 0.1389
+  type: 'test'
+  ...
+# Subtest: bm3: exact Boost pressure (Target)[psig] alias survives dispatch
+ok 29 - bm3: exact Boost pressure (Target)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.1415
+  type: 'test'
+  ...
+# Subtest: bm3: exact Accel. Pedal[%] alias survives dispatch
+ok 30 - bm3: exact Accel. Pedal[%] alias survives dispatch
+  ---
+  duration_ms: 0.2261
+  type: 'test'
+  ...
+# Subtest: bm3: exact Pedal Position (%) alias survives dispatch
+ok 31 - bm3: exact Pedal Position (%) alias survives dispatch
+  ---
+  duration_ms: 0.2199
+  type: 'test'
+  ...
+# Subtest: bm3: exact Wastegate (%) alias survives dispatch
+ok 32 - bm3: exact Wastegate (%) alias survives dispatch
+  ---
+  duration_ms: 0.1948
+  type: 'test'
+  ...
+# Subtest: bm3: exact WGDC[%] alias survives dispatch
+ok 33 - bm3: exact WGDC[%] alias survives dispatch
+  ---
+  duration_ms: 0.1622
+  type: 'test'
+  ...
+# Subtest: missing and invalid observations never choose another translator or become zero
+ok 34 - missing and invalid observations never choose another translator or become zero
+  ---
+  duration_ms: 1.5503
+  type: 'test'
+  ...
+# Subtest: conflicting aliases within one contract remain null, not a first-column winner
+ok 35 - conflicting aliases within one contract remain null, not a first-column winner
+  ---
+  duration_ms: 0.279
+  type: 'test'
+  ...
+# Subtest: mixed MHD/BM3 contracts fail closed regardless of priority, header order or populated values
+ok 36 - mixed MHD/BM3 contracts fail closed regardless of priority, header order or populated values
+  ---
+  duration_ms: 0.3052
+  type: 'test'
+  ...
+# Subtest: shared headers, unsupported units and substring lookalikes do not establish logger identity
+ok 37 - shared headers, unsupported units and substring lookalikes do not establish logger identity
+  ---
+  duration_ms: 0.3382
+  type: 'test'
+  ...
+# Subtest: unimplemented source hints stay unsupported, including the old boost-pressure substring collision
+ok 38 - unimplemented source hints stay unsupported, including the old boost-pressure substring collision
+  ---
+  duration_ms: 0.2652
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 260.0152

@@ -1,0 +1,47 @@
+{
+  "recordedAt": "2026-12-22T01:10:47.567Z",
+  "sourceSetSha256": "1016a530dfc2409ab64312be714a90294ebcd8ea761f52fcd0f37e7dbb6d6381",
+  "synthetic": true,
+  "subscriberWrites": false,
+  "focusedParser": {
+    "command": "node --test lib/logging/translator.test.ts lib/analysis/loggerDispatchRegression.test.ts lib/analysis/sourceInterpretation.test.ts",
+    "pass": 48,
+    "fail": 0,
+    "skipped": 0,
+    "log": "focused-parser.tap"
+  },
+  "focusedAnalysis": {
+    "command": "node --test --test-name-pattern=\"A02 actual current view|matching historical metric|modern provenance|compatible admitted historical|missing fresh interpretation|affected source with invalid RPM|affected reads still fail\" lib/analysis/analysisWorkspace.test.ts",
+    "pass": 12,
+    "fail": 0,
+    "skipped": 0,
+    "log": "focused-analysis.tap"
+  },
+  "comparison": {
+    "command": "node ../preflight-2026-12-22/compare.mjs",
+    "scriptUnchangedFrom": "../consistency/compare.mjs",
+    "renders": 6,
+    "log": "comparison.json",
+    "realAnalysisRendering": true,
+    "realChartDefinitions": true,
+    "historyAndSourceUnchanged": true
+  },
+  "retained": {
+    "date": "2026-11-01",
+    "regressions": 493,
+    "disputedChannelChecks": 20,
+    "typecheck": "pass",
+    "lint": "pass",
+    "authenticMhdBrowser": "Historical pass, not a refreshed December browser acceptance"
+  },
+  "warnings": [
+    "Existing controlled-render React key warnings",
+    "Existing Node module-type/stripTypeScriptTypes notices"
+  ],
+  "authenticatedMhdBrowserRefresh": {
+    "date": "2026-12-22",
+    "result": "pass",
+    "evidence": "browser-verification.json",
+    "synthetic": false
+  }
+}

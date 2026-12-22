@@ -38,6 +38,7 @@ let authorised = true, declaration = "N54b30", selectedSource: AnalysisSource, h
 let admittedContext: AnalysisCalibrationContext | null = null;
 let delayedCalibration: Promise<AnalysisCalibrationContext> | null = null;
 let calibrationReads = 0;
+let storedReadFixture: {logs: Record<string, unknown>[]; summaries: Record<string, unknown>[]} | null = null;
 const logs = ["first", "second"].map((id, index) => ({id, user_id: "owner", vehicle_id: "vehicle", created_at: `2026-01-0${index + 1}`, log_name: id, authoritative_log_summary_id: null}));
 const reads: string[] = [];
 function query(table: string) {
@@ -50,8 +51,8 @@ function query(table: string) {
     summary: {engine_v2: {inputQualification: {contract: "qualified-source-v1", platform: "n54"}}},
   }));
   const result = () => ({data: table === "vehicles" ? {id: "vehicle", engine_code: declaration, nickname: "Controlled vehicle"}
-    : table === "logs" ? logs.map(log => historicalN54 ? {...log, authoritative_log_summary_id: `result-${log.id}`} : log)
-    : table === "log_summaries" && historicalN54 ? historicalRows : [], error: null});
+    : table === "logs" ? storedReadFixture?.logs ?? logs.map(log => historicalN54 ? {...log, authoritative_log_summary_id: `result-${log.id}`} : log)
+    : table === "log_summaries" ? storedReadFixture?.summaries ?? (historicalN54 ? historicalRows : []) : [], error: null});
   q.single = async () => result();
   q.maybeSingle = async () => ({data: null, error: null});
   q.then = (resolve: (value: unknown) => unknown) => Promise.resolve(result()).then(resolve);
@@ -282,4 +283,145 @@ test("telemetry server tree does not await supplementary Calibration; one read s
   assert.match(html,/Calibration bindings not evaluated: Synthetic retrieval timeout/);
   assert.match(html,/50 source samples/);assert.equal(calibrationReads,1);
  } finally {if(timer)clearTimeout(timer); finish({state:"unavailable",reason:"Synthetic end"}); delayedCalibration=null;}
+});
+
+// Synthetic historical authority plus the actual current Analysis tree. These
+// fixtures never call a write method or reprocess action and preserve all bytes.
+const a02Rows = Array.from({length: 8}, (_, i) => ({Time: i / 2, RPM: 3000 + i * 250,
+  "Boost (psi)": 10, "Boost Target (psi)": 12, "Pedal Position (%)": 95, "Wastegate (%)": 60}));
+const asCsv = (rows: Record<string, unknown>[]) => Object.keys(rows[0]).join(",") + "\n" + rows.map(row => Object.values(row).join(",")).join("\n");
+function storedReadHistory(boost = 22, modern = false) {
+  const engine = structuredClone(recover().summaryRow!.summary.engine_v2!);
+  engine.quickVerdict.summary = "SYNTHETIC STORED VERDICT";
+  assert(engine.events.length > 0); // Real previously derived dependent findings.
+  const value = {logs: logs.map(log => ({...log, authoritative_log_summary_id: `result-${log.id}`,
+    raw_source_storage_path: `owner/vehicle/${log.id}.csv`, evidence_source_availability: "unknown", evidence_lifecycle_state: "legacy_unclassified",
+    evidence_processing_contract_version: null, evidence_processing_stage: null, evidence_processing_outcome_kind: null,
+    evidence_logger_platform: null, evidence_processing_reason_code: null, evidence_retry_disposition: null,
+    evidence_diagnostic_reference: null, evidence_processing_started_at: null, evidence_processing_completed_at: null})),
+    summaries: logs.map((log, i) => ({id: `result-${log.id}`, user_id: "owner", vehicle_id: "vehicle", log_id: log.id,
+      avg_boost: boost, max_boost: boost, maxIat: 30 + i * 30, minRailPressure: 2000 - i * 500,
+      cylinderCorrections: {cyl1: -6}, summary: {engine_v2: {...structuredClone(engine), ...(modern ? {evidenceProvenance: {
+        provenanceContractVersion: "1.0", logId: log.id, vehicleId: "vehicle", userId: "owner", sourceAvailability: "available",
+        rawSourceStoragePath: `owner/vehicle/${log.id}.csv`, loggerPlatform: "bm3", processingContractVersion: "1.0", processingStartedAt: "2026-11-01T00:00:00Z",
+      }} : {})}}}))};
+  function freeze(value: unknown) { if (value && typeof value === "object") {Object.values(value).forEach(freeze); Object.freeze(value);} }
+  freeze(value);
+  return value;
+}
+async function actualCurrentView() {
+  declaration = "N54b30"; reads.length = 0;
+  const tree = await Page({params: Promise.resolve({id: "vehicle"}), searchParams: Promise.resolve({log: "first"})});
+  const nodes: {type: {name?: string}; props: Record<string, unknown>}[] = [];
+  function walk(value: unknown) {
+    if (Array.isArray(value)) {value.forEach(walk); return;}
+    if (!React.isValidElement(value)) return;
+    const node = value as typeof nodes[number]; nodes.push(node); Object.values(node.props).forEach(walk);
+  }
+  walk(tree);
+  const graphs = nodes.filter(node => node.type.name === "TelemetryGraphV1");
+  const html = renderToStaticMarkup(await resolveServerTree(tree)) as string;
+  return {html, telemetry: graphs[0]?.props.telemetry as Record<string, (number | null)[]> | undefined,
+    chartEvents: graphs[0]?.props.events as {id: string}[] | undefined,
+    sourceProps: nodes.find(node => node.type.name === "SourceMeasurements")?.props};
+}
+function metricText(html: string, title: string) {
+  const start = html.indexOf(title); assert(start >= 0, title);
+  return html.slice(start, start + 200);
+}
+
+for (const conflicting of [false, true]) test(`A02 actual current view excludes incompatible stored metrics/findings: ${conflicting ? "conflicting boost" : "original collision"}`, async () => {
+  storedReadFixture = storedReadHistory();
+  selectedSource = {state: "available", digest: "isolated-a02-source", finding: "Synthetic source", measurements: parseSourceMeasurements(asCsv(a02Rows.map(row => conflicting ? {...row, "Boost Mean PSI": 22} : row)))};
+  const before = JSON.stringify({storedReadFixture, selectedSource});
+  try {
+    const {html, telemetry, chartEvents, sourceProps} = await actualCurrentView();
+    assert.match(html, /Read-only view of the selected original source; stored results remain unchanged/);
+    assert.match(html, /Prior stored result: result-first/);
+    assert.doesNotMatch(html, /Qualified stored analysis for the selected log|SYNTHETIC STORED VERDICT|Cylinder Correction Trend|No Significant Engineering Warnings/);
+    assert.equal(sourceProps?.diagnostics, false);
+    assert.deepEqual(telemetry?.boost ?? null, conflicting ? null : Array(8).fill(10));
+    assert.deepEqual(telemetry?.boostTarget, Array(8).fill(12));
+    assert.deepEqual(telemetry?.accelerator_pedal, Array(8).fill(95));
+    assert.deepEqual(telemetry?.wgdc, Array(8).fill(60));
+    assert.match(metricText(html, "Whole-log Average Boost (psi)"), conflicting ? /Interpretation unavailable/ : />10\.00</);
+    assert.match(metricText(html, "Whole-log Average Boost Target (psi)"), />12\.0</);
+    assert.match(metricText(html, "Whole-log Max WGDC (%)"), />60\.0</);
+    assert.match(metricText(html, "Throttle Closure Detected"), /Interpretation unavailable/);
+    assert.match(html, /Boost Control Engineering Inspection Panel/);
+    assert((chartEvents ?? []).every(event => !event.id || event.id.startsWith("actual-below-target:")));
+    assert.equal(JSON.stringify({storedReadFixture, selectedSource}), before);
+  } finally {storedReadFixture = null;}
+});
+
+test("matching historical metric values do not prove a compatible interpretation", async () => {
+  storedReadFixture = storedReadHistory(10);
+  selectedSource = {state: "available", digest: "isolated-a02-source", finding: "Synthetic", measurements: parseSourceMeasurements(asCsv(a02Rows))};
+  try {
+    const {html, sourceProps} = await actualCurrentView();
+    assert.match(metricText(html, "Whole-log Average Boost (psi)"), />10\.00</);
+    assert.equal(sourceProps?.diagnostics, false);
+    assert.doesNotMatch(html, /SYNTHETIC STORED VERDICT|Qualified stored analysis for the selected log/);
+  } finally {storedReadFixture = null;}
+});
+
+test("modern provenance and matching format/value still do not bind a stored result to the current source interpretation", async () => {
+  const fixture = storedReadHistory(10, true); storedReadFixture = fixture;
+  selectedSource = {state: "available", digest: "isolated-a02-source", finding: "Synthetic", measurements: parseSourceMeasurements(asCsv(a02Rows))};
+  const before = JSON.stringify(fixture);
+  try {
+    const {selectAnalysisEvidence} = load("lib/analysis/analysisCapabilities.ts") as typeof import("./analysisCapabilities.ts");
+    const admitted = await selectAnalysisEvidence(fixture.logs, fixture.summaries, "owner", {vehicleId: "vehicle", engineCode: "N54b30"}, "first");
+    assert.equal(admitted.result?.id, "result-first");
+    const {html, sourceProps} = await actualCurrentView();
+    assert.equal(sourceProps?.diagnostics, false);
+    assert.doesNotMatch(html, /SYNTHETIC STORED VERDICT|Qualified stored analysis for the selected log/);
+    assert.equal(JSON.stringify(fixture), before);
+  } finally {storedReadFixture = null;}
+});
+
+for (const layout of ["mhd", "shared", "direct-bm3"]) test(`compatible admitted historical ${layout} keeps its existing current-result path`, async () => {
+  const rows = a02Rows.map(row => layout === "mhd" ? {Time: row.Time, RPM: row.RPM, "Boost Mean PSI": 10, "Boost target (PSI)": 12, "Accel Ped. Pos. (%)": 95, "WGDC Bank 1 (%)": 60}
+    : layout === "shared" ? {Time: row.Time, RPM: row.RPM, "Boost (Pre-Throttle)[psig]": 10, "Boost pressure (Target)[psig]": 12, "Accel. Pedal[%]": 95, "WGDC[%]": 60}
+      : {Time: row.Time, RPM: row.RPM, "Boost (psi)": 10, "Target Boost (psi)": 12, "Pedal Position (%)": 95, "Wastegate (%)": 60});
+  storedReadFixture = storedReadHistory(10);
+  selectedSource = {state: "available", digest: "isolated-unchanged-source", finding: "Synthetic", measurements: parseSourceMeasurements(asCsv(rows))};
+  const before = JSON.stringify(storedReadFixture);
+  try {
+    assert.equal(selectedSource.measurements?.interpretation.changedFromReleasedDispatch, false);
+    const {html, telemetry, sourceProps} = await actualCurrentView();
+    assert.match(html, /Qualified stored analysis for the selected log/); assert.match(html, /SYNTHETIC STORED VERDICT/);
+    assert.equal(sourceProps?.diagnostics, true); assert.deepEqual(telemetry?.boost, Array(8).fill(10));
+    assert.equal(JSON.stringify(storedReadFixture), before);
+  } finally {storedReadFixture = null;}
+});
+
+for (const state of ["missing", "temporarily_unavailable", "unresolved"] as const) test(`missing fresh interpretation (${state}) preserves admitted history without creating fresh charts`, async () => {
+  storedReadFixture = storedReadHistory();
+  selectedSource = {state, measurements: null, digest: null, finding: "Synthetic unavailable source"};
+  const before = JSON.stringify(storedReadFixture);
+  try {
+    const {html, telemetry} = await actualCurrentView();
+    assert.match(html, /Qualified stored analysis for the selected log|SYNTHETIC STORED VERDICT/);
+    assert.match(html, /Source inspection unavailable/); assert.equal(telemetry, undefined);
+    assert.match(metricText(html, "Whole-log Average Boost (psi)"), />22\.00</);
+    assert.equal(JSON.stringify(storedReadFixture), before);
+  } finally {storedReadFixture = null;}
+});
+
+test("affected source with invalid RPM retains measured values without restoring stored dependent conclusions", async () => {
+  storedReadFixture = storedReadHistory();
+  selectedSource = {state: "available", digest: "isolated-invalid-rpm", finding: "Synthetic", measurements: parseSourceMeasurements(asCsv(a02Rows.map(row => ({...row, RPM: ""}))))};
+  try {
+    const {html, telemetry, sourceProps} = await actualCurrentView();
+    assert.equal(sourceProps?.diagnostics, false); assert.deepEqual(telemetry?.boost, Array(8).fill(10));
+    assert.doesNotMatch(html, /SYNTHETIC STORED VERDICT|Cylinder Correction Trend/);
+    assert.match(metricText(html, "Throttle Closure Detected"), /Interpretation unavailable/);
+  } finally {storedReadFixture = null;}
+});
+
+test("affected reads still fail authentication before accessing history/source", async () => {
+  storedReadFixture = storedReadHistory(); authorised = false;
+  try {await assert.rejects(actualCurrentView(), /signed-out/); assert.deepEqual(reads, []);}
+  finally {storedReadFixture = null; authorised = true;}
 });

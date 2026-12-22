@@ -1,0 +1,101 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { BM3_ALIASES, translateBm3Rows } from "./bm3.ts";
+import { MHD_ALIASES, translateMhdRows } from "./mhd.ts";
+import { translateLogRows } from "./translator.ts";
+
+// Synthetic contract fixtures. No fixture is claimed to be a physical-car export.
+const bm3 = { Time: 0, RPM: 3000, "Boost (psi)": 10, "Boost Target (psi)": 12, "Pedal Position (%)": 95, "Wastegate (%)": 60 };
+const mhd = { Time: 0, RPM: 3000, "Boost Mean PSI": 10, "Boost target (PSI)": 12, "Accel Ped. Pos. (%)": 95, "WGDC Bank 1 (%)": 60 };
+const values = (row: Record<string, unknown>) => [row.boostPsi, row.boostTargetPsi, row.acceleratorPedal, row.wgdc];
+
+test("A02 audit collision retains BM3 boost, target, pedal and wastegate through direct and automatic translation", () => {
+  const direct = translateBm3Rows([bm3]), automatic = translateLogRows([bm3]);
+  assert.deepEqual(values(direct.rows[0]), [10, 12, 95, 60]);
+  assert.deepEqual(automatic, direct);
+  assert.equal(automatic.rows[0].boostErrorPsi, 2);
+});
+
+for (const variant of [
+  { platform: "mhd", row: mhd, translate: translateMhdRows },
+  { platform: "bm3", row: bm3, translate: translateBm3Rows },
+  { platform: "bm3", row: { Time: 0, "Engine Speed (RPM)": 3000, "Boost Pressure (psi)": 10, "Target Boost (psi)": 12, "Pedal Position (%)": 95, "WGDC[%]": 60 }, translate: translateBm3Rows },
+  { platform: "mhd", row: { Time: 0, "Engine speed[1/min]": 3000, "(RAM) Boost (Pre-Throttle)[psig]": 10, "(RAM) Boost Pressure (Target)[psig]": 12, "Accel. Pedal[%]": 95, "WGDC[%]": 60 }, translate: translateMhdRows },
+]) test(`${variant.platform}: supported layout is selected independently of generic hints and column order`, () => {
+  for (const row of [variant.row, { ...variant.row, Gear: 3, "Load actual": 120, "Ignition Timing": 6 }, Object.fromEntries(Object.entries(variant.row).reverse())]) {
+    const original = structuredClone(row);
+    assert.equal(translateLogRows([row]).platform, variant.platform);
+    assert.deepEqual(translateLogRows([row]), variant.translate([row]));
+    assert.deepEqual(values(translateLogRows([row]).rows[0]), [10, 12, 95, 60]);
+    assert.deepEqual(row, original);
+  }
+});
+
+for (const [platform, base, translate, aliases] of [
+  ["mhd", mhd, translateMhdRows, [MHD_ALIASES.boost, MHD_ALIASES.boostTarget, MHD_ALIASES.acceleratorPedal, MHD_ALIASES.wgdc]],
+  ["bm3", bm3, translateBm3Rows, [BM3_ALIASES.boostPsi, BM3_ALIASES.boostTargetPsi, BM3_ALIASES.acceleratorPedal, BM3_ALIASES.wgdc]],
+] as const) {
+  const originalHeaders = Object.keys(base).slice(2);
+  aliases.forEach((names, channel) => names.forEach(alias => test(`${platform}: exact ${alias} alias survives dispatch`, () => {
+    const row: Record<string, unknown> = { ...base };
+    const value = row[originalHeaders[channel]];
+    delete row[originalHeaders[channel]];
+    row[alias] = value;
+    assert.deepEqual(translateLogRows([row]), translate([row]));
+    assert.deepEqual(values(translateLogRows([row]).rows[0]), [10, 12, 95, 60]);
+  })));
+}
+
+test("missing and invalid observations never choose another translator or become zero", () => {
+  for (const bad of [null, undefined, "", " ", "bad", "10 psi", Infinity, NaN, true]) {
+    const row = { ...bm3, "Boost (psi)": bad, "Boost Target (psi)": bad, "Pedal Position (%)": bad, "Wastegate (%)": bad };
+    const result = translateLogRows([row]);
+    assert.equal(result.platform, "bm3");
+    assert.deepEqual(values(result.rows[0]), [null, null, null, null]);
+    assert.deepEqual(result, translateBm3Rows([row]));
+  }
+  const zero = { ...bm3, "Boost (psi)": 0, "Boost Target (psi)": 0, "Pedal Position (%)": 0, "Wastegate (%)": 0 };
+  assert.deepEqual(values(translateLogRows([zero]).rows[0]), [0, 0, 0, 0]);
+});
+
+test("conflicting aliases within one contract remain null, not a first-column winner", () => {
+  for (const row of [{ ...bm3, "Boost Pressure (psi)": 22 }, { ...mhd, "Boost (PSI)": 22 }]) {
+    const result = translateLogRows([row]);
+    assert.notEqual(result.platform, "unknown");
+    assert.equal(result.rows[0].boostPsi, null);
+    assert.equal(result.rows[0].boostTargetPsi, 12);
+  }
+});
+
+test("mixed MHD/BM3 contracts fail closed regardless of priority, header order or populated values", () => {
+  for (const row of [{ ...bm3, ...mhd }, { ...mhd, ...bm3 }, { ...bm3, "Boost Mean PSI": null }, { ...mhd, "Pedal Position (%)": null }]) {
+    const result = translateLogRows([row]);
+    assert.equal(result.platform, "unknown");
+    assert.deepEqual(result.rows, []);
+    assert.equal(result.rowCount, 1);
+    assert.deepEqual(result.detectedHeaders, Object.keys(row));
+  }
+  for (const rows of [[bm3, mhd], [mhd, bm3]]) assert.equal(translateLogRows(rows).platform, "unknown");
+});
+
+test("shared headers, unsupported units and substring lookalikes do not establish logger identity", () => {
+  for (const row of [
+    { Time: 0, RPM: 3000 },
+    { Time: 0, RPM: 3000, "Boost (Pre-Throttle)[psig]": 10, "Boost pressure (Target)[psig]": 12, "Accel. Pedal[%]": 95, "WGDC[%]": 60 },
+    { Time: 0, RPM: 3000, "BOOST (psi)": 10, "boost target (psi)": 12, "Pedal Position (ratio)": 0.95, "Wastegate (V)": 5 },
+    { Time: 0, RPM: 3000, "Boost (kPa)": 10, "Boost Target (bar)": 12, "Pedal Position": 95, WGDC: 60 },
+    { Time: 0, RPM: 3000, "backup Boost Mean PSI": 10, "unqualified Boost Pressure": 10 },
+  ]) {
+    assert.equal(translateLogRows([row]).platform, "unknown");
+    assert.deepEqual(translateLogRows([row]).rows, []);
+  }
+  assert.equal(translateLogRows([]).platform, "unknown");
+});
+
+test("unimplemented source hints stay unsupported, including the old boost-pressure substring collision", () => {
+  for (const [row, platform] of [[{ Gear: 3 }, "xhp"], [{ "Manifold Pressure": 10 }, "dimsport"], [{ "Boost Pressure Actual": 10 }, "protool"]] as const) {
+    const result = translateLogRows([row]);
+    assert.equal(result.platform, platform);
+    assert.deepEqual(result.rows, []);
+  }
+});

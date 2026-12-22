@@ -1,0 +1,60 @@
+import { BM3_ALIASES, translateBm3Rows } from "./bm3.ts";
+import { translateDimsportRows } from "./dimsport.ts";
+import { MHD_ALIASES, translateMhdRows } from "./mhd.ts";
+import { translateProtoolRows } from "./protool.ts";
+import { translateXhpRows } from "./xhp.ts";
+import type { TranslatedLog } from "./types";
+
+function hasHeader(lowerHeaders: string[], terms: string[]): boolean {
+  return lowerHeaders.some((header) => terms.some((term) => header.includes(term)));
+}
+
+const mhdHeaders = new Set(Object.values(MHD_ALIASES).flat());
+const bm3Headers = new Set(Object.values(BM3_ALIASES).flat());
+
+export function translateLogRows(rawRows: Record<string, unknown>[]): TranslatedLog {
+  const headers = [...new Set(rawRows.flatMap((row) => Object.keys(row)))];
+  const lowerHeaders = headers.map((header) => header.toLowerCase());
+
+  // Select a channel/unit contract, not a vendor identity inferred from a
+  // substring, metadata label or column count. Shared aliases cannot decide.
+  const isMhd = headers.some((header) => mhdHeaders.has(header) && !bm3Headers.has(header));
+  const isBm3 = headers.some((header) => bm3Headers.has(header) && !mhdHeaders.has(header));
+  const unknown: TranslatedLog = {
+    platform: "unknown",
+    confidence: 0.2,
+    rowCount: rawRows.length,
+    rows: [],
+    detectedHeaders: headers,
+    missingCoreChannels: [],
+  };
+
+  // Mixed contracts are unresolved even if one side has more columns or null
+  // values. Include later rows so array order cannot hide conflicting headers.
+  if (isMhd && isBm3) return unknown;
+  if (isMhd) return translateMhdRows(rawRows);
+  if (isBm3) return translateBm3Rows(rawRows);
+
+  const isXhp = hasHeader(lowerHeaders, [
+    "gear",
+    "transmission",
+    "torque converter",
+    "shift",
+  ]);
+
+  const isDimsport = hasHeader(lowerHeaders, [
+    "manifold pressure",
+    "actual torque",
+  ]);
+
+  const isProtool = hasHeader(lowerHeaders, [
+    "protool",
+    "boost pressure actual",
+  ]);
+
+  if (isXhp) return translateXhpRows(rawRows);
+  if (isDimsport) return translateDimsportRows(rawRows);
+  if (isProtool) return translateProtoolRows(rawRows);
+
+  return unknown;
+}

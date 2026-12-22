@@ -1,0 +1,621 @@
+{
+  "recordedAt": "2026-11-01T08:48:35.344Z",
+  "scope": "Synthetic disputed-channel verification; real parser, source measurements, recovered engine/workspace, source facts/events, availability and real Analysis server rendering; read-only mocked I/O, no subscriber data. Fresh-source paths only; admitted stored results assessed separately in stored-boundary.json.",
+  "sourceSetSha256": "a60a5e2ffe99e0f9223a0419cbb20b2649bbba25e6139892a79c03577d9ef4a9",
+  "results": [
+    {
+      "channel": "boost",
+      "engine": "N54b30",
+      "partial": false,
+      "withheldRows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "finiteSamples": 0,
+      "sampleAvailability": "unavailable",
+      "checksUsingChannel": [
+        {
+          "id": "wgdc_saturation",
+          "state": "blocked"
+        },
+        {
+          "id": "throttle_closure",
+          "state": "blocked"
+        },
+        {
+          "id": "boost_overshoot",
+          "state": "blocked"
+        },
+        {
+          "id": "boost_undershoot",
+          "state": "blocked"
+        },
+        {
+          "id": "top_end_taper",
+          "state": "blocked"
+        },
+        {
+          "id": "rail_pressure_drop",
+          "state": "blocked"
+        },
+        {
+          "id": "lpfp_drop",
+          "state": "blocked"
+        },
+        {
+          "id": "lean_under_load",
+          "state": "blocked"
+        }
+      ],
+      "graphSeries": null,
+      "htmlSha256": "48191aed55a8492f737ade1ce4814b25167d62f965d27daa43198bc8e88a88ef",
+      "rendered": true
+    },
+    {
+      "channel": "boost",
+      "engine": "N54b30",
+      "partial": true,
+      "withheldRows": [
+        3
+      ],
+      "finiteSamples": 7,
+      "sampleAvailability": "available",
+      "checksUsingChannel": [
+        {
+          "id": "wgdc_saturation",
+          "state": "blocked"
+        },
+        {
+          "id": "throttle_closure",
+          "state": "blocked"
+        },
+        {
+          "id": "boost_overshoot",
+          "state": "blocked"
+        },
+        {
+          "id": "boost_undershoot",
+          "state": "blocked"
+        },
+        {
+          "id": "top_end_taper",
+          "state": "blocked"
+        },
+        {
+          "id": "rail_pressure_drop",
+          "state": "blocked"
+        },
+        {
+          "id": "lpfp_drop",
+          "state": "blocked"
+        },
+        {
+          "id": "lean_under_load",
+          "state": "blocked"
+        }
+      ],
+      "graphSeries": {
+        "id": "boost_actual",
+        "values": [
+          10,
+          10,
+          10,
+          null,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "htmlSha256": "4391fc5ede6e4d9709b92f634731b66af23bbb0640d63554205824153453dcd6",
+      "rendered": true
+    },
+    {
+      "channel": "boost",
+      "engine": "B58 Gen 1",
+      "partial": false,
+      "withheldRows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "finiteSamples": 0,
+      "sampleAvailability": "unavailable",
+      "checksUsingChannel": [],
+      "graphSeries": null,
+      "htmlSha256": "256a39dc20d2814e06a3509c8991844730c3f6fa78623a39eb9a3d200ca3608b",
+      "rendered": true
+    },
+    {
+      "channel": "boost",
+      "engine": "B58 Gen 1",
+      "partial": true,
+      "withheldRows": [
+        3
+      ],
+      "finiteSamples": 7,
+      "sampleAvailability": "available",
+      "checksUsingChannel": [],
+      "graphSeries": {
+        "id": "boost_actual",
+        "values": [
+          10,
+          10,
+          10,
+          null,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "htmlSha256": "50f19382a6b2eb81bbed9386171fae862ebfac939a7a420ff628b1b7fc3072dc",
+      "rendered": true
+    },
+    {
+      "channel": "boost_target",
+      "engine": "N54b30",
+      "partial": false,
+      "withheldRows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "finiteSamples": 0,
+      "sampleAvailability": "unavailable",
+      "checksUsingChannel": [
+        {
+          "id": "wgdc_saturation",
+          "state": "blocked"
+        },
+        {
+          "id": "throttle_closure",
+          "state": "blocked"
+        },
+        {
+          "id": "boost_overshoot",
+          "state": "blocked"
+        },
+        {
+          "id": "boost_undershoot",
+          "state": "blocked"
+        },
+        {
+          "id": "top_end_taper",
+          "state": "blocked"
+        }
+      ],
+      "graphSeries": null,
+      "htmlSha256": "b0e1184e40ca6f98f913d3f3e393ac7a10c4b39733858c2f776d0ebacab8fafe",
+      "rendered": true
+    },
+    {
+      "channel": "boost_target",
+      "engine": "N54b30",
+      "partial": true,
+      "withheldRows": [
+        3
+      ],
+      "finiteSamples": 7,
+      "sampleAvailability": "available",
+      "checksUsingChannel": [
+        {
+          "id": "wgdc_saturation",
+          "state": "blocked"
+        },
+        {
+          "id": "throttle_closure",
+          "state": "blocked"
+        },
+        {
+          "id": "boost_overshoot",
+          "state": "blocked"
+        },
+        {
+          "id": "boost_undershoot",
+          "state": "blocked"
+        },
+        {
+          "id": "top_end_taper",
+          "state": "blocked"
+        }
+      ],
+      "graphSeries": {
+        "id": "boost_target",
+        "values": [
+          12,
+          12,
+          12,
+          null,
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      "htmlSha256": "8ebe8e06eedbca79527d69d5c9d31d81307941c44e116666834d94c0e3939825",
+      "rendered": true
+    },
+    {
+      "channel": "boost_target",
+      "engine": "B58 Gen 1",
+      "partial": false,
+      "withheldRows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "finiteSamples": 0,
+      "sampleAvailability": "unavailable",
+      "checksUsingChannel": [],
+      "graphSeries": null,
+      "htmlSha256": "4f73a25180795c17162076269a4322cbe3d2f11e3d01a110b7c23e5ac5444eda",
+      "rendered": true
+    },
+    {
+      "channel": "boost_target",
+      "engine": "B58 Gen 1",
+      "partial": true,
+      "withheldRows": [
+        3
+      ],
+      "finiteSamples": 7,
+      "sampleAvailability": "available",
+      "checksUsingChannel": [],
+      "graphSeries": {
+        "id": "boost_target",
+        "values": [
+          12,
+          12,
+          12,
+          null,
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      "htmlSha256": "981b38eca470dc36f7919517cccbeba52132c2ede7bca09c772c1d712bc20076",
+      "rendered": true
+    },
+    {
+      "channel": "accelerator_pedal",
+      "engine": "N54b30",
+      "partial": false,
+      "withheldRows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "finiteSamples": 0,
+      "sampleAvailability": "unavailable",
+      "checksUsingChannel": [],
+      "graphSeries": null,
+      "htmlSha256": "e320fb7e3b27229ff0e7f48ddd0315bc5075ebde520f602fec6b443139b7d8fc",
+      "rendered": true
+    },
+    {
+      "channel": "accelerator_pedal",
+      "engine": "N54b30",
+      "partial": true,
+      "withheldRows": [
+        3
+      ],
+      "finiteSamples": 7,
+      "sampleAvailability": "available",
+      "checksUsingChannel": [],
+      "graphSeries": {
+        "id": "accelerator_pedal",
+        "values": [
+          95,
+          95,
+          95,
+          null,
+          95,
+          95,
+          95,
+          95
+        ]
+      },
+      "htmlSha256": "9128e0127d872eeb2d960d1d99b35ff97836637d19b50cfcac0a544ee2f9b66a",
+      "rendered": true
+    },
+    {
+      "channel": "accelerator_pedal",
+      "engine": "B58 Gen 1",
+      "partial": false,
+      "withheldRows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "finiteSamples": 0,
+      "sampleAvailability": "unavailable",
+      "checksUsingChannel": [],
+      "graphSeries": null,
+      "htmlSha256": "21411a76d30c32dea3cac2b551abfc887cb7c4f2652f49be2c35c4a4df19c075",
+      "rendered": true
+    },
+    {
+      "channel": "accelerator_pedal",
+      "engine": "B58 Gen 1",
+      "partial": true,
+      "withheldRows": [
+        3
+      ],
+      "finiteSamples": 7,
+      "sampleAvailability": "available",
+      "checksUsingChannel": [],
+      "graphSeries": {
+        "id": "accelerator_pedal",
+        "values": [
+          95,
+          95,
+          95,
+          null,
+          95,
+          95,
+          95,
+          95
+        ]
+      },
+      "htmlSha256": "745050cc8fa2876cd0fd18383e673e3c502ad413ff65043f9661972699ccf681",
+      "rendered": true
+    },
+    {
+      "channel": "wgdc",
+      "engine": "N54b30",
+      "partial": false,
+      "withheldRows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "finiteSamples": 0,
+      "sampleAvailability": "unavailable",
+      "checksUsingChannel": [
+        {
+          "id": "wgdc_saturation",
+          "state": "blocked"
+        },
+        {
+          "id": "boost_undershoot",
+          "state": "blocked"
+        },
+        {
+          "id": "top_end_taper",
+          "state": "blocked"
+        }
+      ],
+      "graphSeries": null,
+      "htmlSha256": "194a9b98d17762f261c61ae0644a015abbf8e904be4df727a52f817a41c05ffb",
+      "rendered": true
+    },
+    {
+      "channel": "wgdc",
+      "engine": "N54b30",
+      "partial": true,
+      "withheldRows": [
+        3
+      ],
+      "finiteSamples": 7,
+      "sampleAvailability": "available",
+      "checksUsingChannel": [
+        {
+          "id": "wgdc_saturation",
+          "state": "blocked"
+        },
+        {
+          "id": "boost_undershoot",
+          "state": "blocked"
+        },
+        {
+          "id": "top_end_taper",
+          "state": "blocked"
+        }
+      ],
+      "graphSeries": {
+        "id": "wgdc",
+        "values": [
+          60,
+          60,
+          60,
+          null,
+          60,
+          60,
+          60,
+          60
+        ]
+      },
+      "htmlSha256": "014ad6bcb31cf265dd5d01617a344a22ac141421277b6cc44ad2a7f5093b31b7",
+      "rendered": true
+    },
+    {
+      "channel": "wgdc",
+      "engine": "B58 Gen 1",
+      "partial": false,
+      "withheldRows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "finiteSamples": 0,
+      "sampleAvailability": "unavailable",
+      "checksUsingChannel": [],
+      "graphSeries": null,
+      "htmlSha256": "bb737c14e0cea0653c73f9e86ddbff30d8b9cb60fdfacbfead121373eed681bd",
+      "rendered": true
+    },
+    {
+      "channel": "wgdc",
+      "engine": "B58 Gen 1",
+      "partial": true,
+      "withheldRows": [
+        3
+      ],
+      "finiteSamples": 7,
+      "sampleAvailability": "available",
+      "checksUsingChannel": [],
+      "graphSeries": {
+        "id": "wgdc",
+        "values": [
+          60,
+          60,
+          60,
+          null,
+          60,
+          60,
+          60,
+          60
+        ]
+      },
+      "htmlSha256": "06864afb77d2625341703a143572d582b45830d50901039f1d127705b9aa5b9d",
+      "rendered": true
+    },
+    {
+      "channel": "rail_pressure",
+      "engine": "N54b30",
+      "partial": false,
+      "withheldRows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "finiteSamples": 0,
+      "sampleAvailability": "unavailable",
+      "checksUsingChannel": [
+        {
+          "id": "rail_pressure_drop",
+          "state": "blocked"
+        }
+      ],
+      "graphSeries": null,
+      "htmlSha256": "52999b972dbf52917720e94b005de473088bd8382b045b613d2e4cfc6be8b3bc",
+      "rendered": true
+    },
+    {
+      "channel": "rail_pressure",
+      "engine": "N54b30",
+      "partial": true,
+      "withheldRows": [
+        3
+      ],
+      "finiteSamples": 7,
+      "sampleAvailability": "available",
+      "checksUsingChannel": [
+        {
+          "id": "rail_pressure_drop",
+          "state": "blocked"
+        }
+      ],
+      "graphSeries": {
+        "id": "rail_pressure",
+        "values": [
+          2200,
+          2200,
+          2200,
+          null,
+          2200,
+          2200,
+          2200,
+          2200
+        ]
+      },
+      "htmlSha256": "d5ebed93640611ce271e60b35503f8e346fd35b957d36750d7c2966d5c5f39df",
+      "rendered": true
+    },
+    {
+      "channel": "rail_pressure",
+      "engine": "B58 Gen 1",
+      "partial": false,
+      "withheldRows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "finiteSamples": 0,
+      "sampleAvailability": "unavailable",
+      "checksUsingChannel": [],
+      "graphSeries": null,
+      "htmlSha256": "ae10ea74310e459d1b94585313d79a372ef22dc924ca39dc3cd4b229d1b69cb4",
+      "rendered": true
+    },
+    {
+      "channel": "rail_pressure",
+      "engine": "B58 Gen 1",
+      "partial": true,
+      "withheldRows": [
+        3
+      ],
+      "finiteSamples": 7,
+      "sampleAvailability": "available",
+      "checksUsingChannel": [],
+      "graphSeries": {
+        "id": "rail_pressure",
+        "values": [
+          2200,
+          2200,
+          2200,
+          null,
+          2200,
+          2200,
+          2200,
+          2200
+        ]
+      },
+      "htmlSha256": "75b442149f2240d1ef8ff2bc73369ae00637b1dde2f922e8edd445936d78b2dd",
+      "rendered": true
+    }
+  ]
+}

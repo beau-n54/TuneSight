@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-22T01:09:21.300Z",
+  "sourceFilesScanned": 429,
+  "excludes": "Test files and non-code evidence; source set bound by source-inputs.json",
+  "scans": {
+    "cacheDirectives": [],
+    "unstableCache": [],
+    "cacheComponents": [],
+    "rootParams": [],
+    "edgeRuntime": [],
+    "wsImports": [],
+    "realtimeConnections": [],
+    "semverImports": []
+  },
+  "builtConfig": {
+    "cacheComponents": false,
+    "images": {
+      "dangerouslyAllowSVG": false,
+      "remotePatterns": [],
+      "domains": []
+    }
+  },
+  "edgeFunctions": [],
+  "middlewareRoutes": [
+    "/"
+  ],
+  "limits": "Static call/directive search and built config inspection; not a proof of universal reachability or an exploit test."
+}

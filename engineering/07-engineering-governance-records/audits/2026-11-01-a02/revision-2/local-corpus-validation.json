@@ -1,0 +1,484 @@
+{
+  "recordedAt": "2026-11-01T08:10:54.169Z",
+  "baseline": "8b0b413094701c891ee09a2563d8ee9e63d8ec62",
+  "copies": 7,
+  "uniqueFiles": 5,
+  "allResultsUnchanged": true,
+  "limitations": [
+    "Files read from local disk only. No file uploaded or subscriber record reprocessed.",
+    "Local copies do not establish acquisition provenance or universal logger support.",
+    "BM3 export-formatted source rejects duplicate headers before dispatch; not repaired or normalised.",
+    "Christos files have not arrived. No fresh authentic positive BM3 corpus acceptance is claimed."
+  ],
+  "samples": [
+    {
+      "sampleId": "local-1",
+      "sha256": "67d43fec65d46ae2c235ea886274194333bca5a25806121a21c6906834296d86",
+      "bytes": 21539,
+      "dataRows": 67,
+      "evidenceClass": "Local BM3 export-formatted bytes; acquisition provenance unverified",
+      "resultUnchanged": true,
+      "baselineResultSha256": "56ba87843ad43cd7a4b9b64af7c4ad1af0abfbe74f3e7f339eb525ed87f79fd8",
+      "candidateResultSha256": "56ba87843ad43cd7a4b9b64af7c4ad1af0abfbe74f3e7f339eb525ed87f79fd8",
+      "result": {
+        "error": "Ambiguous or invalid log headers."
+      }
+    },
+    {
+      "sampleId": "local-2",
+      "sha256": "67d43fec65d46ae2c235ea886274194333bca5a25806121a21c6906834296d86",
+      "bytes": 21539,
+      "dataRows": 67,
+      "evidenceClass": "Local BM3 export-formatted bytes; acquisition provenance unverified",
+      "resultUnchanged": true,
+      "baselineResultSha256": "56ba87843ad43cd7a4b9b64af7c4ad1af0abfbe74f3e7f339eb525ed87f79fd8",
+      "candidateResultSha256": "56ba87843ad43cd7a4b9b64af7c4ad1af0abfbe74f3e7f339eb525ed87f79fd8",
+      "result": {
+        "error": "Ambiguous or invalid log headers."
+      }
+    },
+    {
+      "sampleId": "local-3",
+      "sha256": "4a39b0d4d707308157084680d6141a8c39c617c0f9c5f598c8d9131a676387b8",
+      "bytes": 134103,
+      "dataRows": 360,
+      "evidenceClass": "Local MHD-layout bytes; acquisition provenance unverified",
+      "resultUnchanged": true,
+      "baselineResultSha256": "b1eca4ead0a0f4948827badb3864a5802d9499c10f4492eb1c52e669eacd595e",
+      "candidateResultSha256": "b1eca4ead0a0f4948827badb3864a5802d9499c10f4492eb1c52e669eacd595e",
+      "result": {
+        "sourceFormat": "mhd",
+        "sampleCount": 360,
+        "channels": [
+          {
+            "key": "boost",
+            "unit": "psi",
+            "finiteCount": 360
+          },
+          {
+            "key": "boost_target",
+            "unit": "psi",
+            "finiteCount": 360
+          },
+          {
+            "key": "accelerator_pedal",
+            "unit": "%",
+            "finiteCount": 360
+          },
+          {
+            "key": "afr",
+            "unit": "AFR",
+            "finiteCount": 360
+          },
+          {
+            "key": "rail_pressure",
+            "unit": "psi",
+            "finiteCount": 360
+          },
+          {
+            "key": "lpfp",
+            "unit": "psi",
+            "finiteCount": 360
+          },
+          {
+            "key": "wgdc",
+            "unit": "%",
+            "finiteCount": 360
+          },
+          {
+            "key": "ethanol",
+            "unit": "%",
+            "finiteCount": 360
+          },
+          {
+            "key": "timing_correction_cyl_1",
+            "unit": "°",
+            "finiteCount": 360
+          },
+          {
+            "key": "timing_correction_cyl_2",
+            "unit": "°",
+            "finiteCount": 360
+          },
+          {
+            "key": "timing_correction_cyl_3",
+            "unit": "°",
+            "finiteCount": 360
+          },
+          {
+            "key": "timing_correction_cyl_4",
+            "unit": "°",
+            "finiteCount": 360
+          },
+          {
+            "key": "timing_correction_cyl_5",
+            "unit": "°",
+            "finiteCount": 360
+          },
+          {
+            "key": "timing_correction_cyl_6",
+            "unit": "°",
+            "finiteCount": 360
+          }
+        ],
+        "blockers": [
+          "rpm: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "Temperature unit/alias blocker: source headers IAT (°C). Exactly one recognised Celsius or Fahrenheit column with finite values is required.",
+          "Diagnostic input unavailable: aligned finite RPM and a strictly increasing timebase are required."
+        ]
+      }
+    },
+    {
+      "sampleId": "local-4",
+      "sha256": "4a39b0d4d707308157084680d6141a8c39c617c0f9c5f598c8d9131a676387b8",
+      "bytes": 134103,
+      "dataRows": 360,
+      "evidenceClass": "Local MHD-layout bytes; acquisition provenance unverified",
+      "resultUnchanged": true,
+      "baselineResultSha256": "b1eca4ead0a0f4948827badb3864a5802d9499c10f4492eb1c52e669eacd595e",
+      "candidateResultSha256": "b1eca4ead0a0f4948827badb3864a5802d9499c10f4492eb1c52e669eacd595e",
+      "result": {
+        "sourceFormat": "mhd",
+        "sampleCount": 360,
+        "channels": [
+          {
+            "key": "boost",
+            "unit": "psi",
+            "finiteCount": 360
+          },
+          {
+            "key": "boost_target",
+            "unit": "psi",
+            "finiteCount": 360
+          },
+          {
+            "key": "accelerator_pedal",
+            "unit": "%",
+            "finiteCount": 360
+          },
+          {
+            "key": "afr",
+            "unit": "AFR",
+            "finiteCount": 360
+          },
+          {
+            "key": "rail_pressure",
+            "unit": "psi",
+            "finiteCount": 360
+          },
+          {
+            "key": "lpfp",
+            "unit": "psi",
+            "finiteCount": 360
+          },
+          {
+            "key": "wgdc",
+            "unit": "%",
+            "finiteCount": 360
+          },
+          {
+            "key": "ethanol",
+            "unit": "%",
+            "finiteCount": 360
+          },
+          {
+            "key": "timing_correction_cyl_1",
+            "unit": "°",
+            "finiteCount": 360
+          },
+          {
+            "key": "timing_correction_cyl_2",
+            "unit": "°",
+            "finiteCount": 360
+          },
+          {
+            "key": "timing_correction_cyl_3",
+            "unit": "°",
+            "finiteCount": 360
+          },
+          {
+            "key": "timing_correction_cyl_4",
+            "unit": "°",
+            "finiteCount": 360
+          },
+          {
+            "key": "timing_correction_cyl_5",
+            "unit": "°",
+            "finiteCount": 360
+          },
+          {
+            "key": "timing_correction_cyl_6",
+            "unit": "°",
+            "finiteCount": 360
+          }
+        ],
+        "blockers": [
+          "rpm: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "iat: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "Temperature unit/alias blocker: source headers IAT (°C). Exactly one recognised Celsius or Fahrenheit column with finite values is required.",
+          "Diagnostic input unavailable: aligned finite RPM and a strictly increasing timebase are required."
+        ]
+      }
+    },
+    {
+      "sampleId": "local-5",
+      "sha256": "20ad8cd421769b90b4d7fd7ba7d063294f46b92b81ebed29418e7b06772989de",
+      "bytes": 27354,
+      "dataRows": 200,
+      "evidenceClass": "Local MHD-layout bytes; acquisition provenance unverified",
+      "resultUnchanged": true,
+      "baselineResultSha256": "3fd1e0d3d616f7e82d56ac355ddbcdfecba83b3ea774821d02a48a597847c731",
+      "candidateResultSha256": "3fd1e0d3d616f7e82d56ac355ddbcdfecba83b3ea774821d02a48a597847c731",
+      "result": {
+        "sourceFormat": "mhd",
+        "sampleCount": 200,
+        "channels": [
+          {
+            "key": "rpm",
+            "unit": "rpm",
+            "finiteCount": 200
+          },
+          {
+            "key": "boost",
+            "unit": "psi",
+            "finiteCount": 200
+          },
+          {
+            "key": "accelerator_pedal",
+            "unit": "%",
+            "finiteCount": 200
+          },
+          {
+            "key": "iat",
+            "unit": "°C",
+            "finiteCount": 200
+          },
+          {
+            "key": "afr",
+            "unit": "AFR",
+            "finiteCount": 200
+          },
+          {
+            "key": "rail_pressure",
+            "unit": "psi",
+            "finiteCount": 200
+          },
+          {
+            "key": "lpfp",
+            "unit": "psi",
+            "finiteCount": 200
+          },
+          {
+            "key": "wgdc",
+            "unit": "%",
+            "finiteCount": 200
+          },
+          {
+            "key": "ethanol",
+            "unit": "%",
+            "finiteCount": 200
+          },
+          {
+            "key": "timing_correction_cyl_1",
+            "unit": "°",
+            "finiteCount": 200
+          },
+          {
+            "key": "timing_correction_cyl_2",
+            "unit": "°",
+            "finiteCount": 200
+          },
+          {
+            "key": "timing_correction_cyl_3",
+            "unit": "°",
+            "finiteCount": 200
+          }
+        ],
+        "blockers": [
+          "boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract."
+        ]
+      }
+    },
+    {
+      "sampleId": "local-6",
+      "sha256": "4363a7cc12dec69074e771e524d5020c8f8cffad43f4af0926abfa4967e3c122",
+      "bytes": 29036,
+      "dataRows": 151,
+      "evidenceClass": "Explicitly simulated MHD sample",
+      "resultUnchanged": true,
+      "baselineResultSha256": "87d70d971338b24633c9d8829e6bb680e84169206555ef5e156aa3743db59c73",
+      "candidateResultSha256": "87d70d971338b24633c9d8829e6bb680e84169206555ef5e156aa3743db59c73",
+      "result": {
+        "sourceFormat": "mhd",
+        "sampleCount": 151,
+        "channels": [
+          {
+            "key": "rpm",
+            "unit": "rpm",
+            "finiteCount": 151
+          },
+          {
+            "key": "boost",
+            "unit": "psi",
+            "finiteCount": 151
+          },
+          {
+            "key": "boost_target",
+            "unit": "psi",
+            "finiteCount": 151
+          },
+          {
+            "key": "accelerator_pedal",
+            "unit": "%",
+            "finiteCount": 151
+          },
+          {
+            "key": "iat",
+            "unit": "°C",
+            "finiteCount": 151
+          },
+          {
+            "key": "afr",
+            "unit": "AFR",
+            "finiteCount": 151
+          },
+          {
+            "key": "rail_pressure",
+            "unit": "psi",
+            "finiteCount": 151
+          },
+          {
+            "key": "lpfp",
+            "unit": "psi",
+            "finiteCount": 151
+          },
+          {
+            "key": "wgdc",
+            "unit": "%",
+            "finiteCount": 151
+          },
+          {
+            "key": "ethanol",
+            "unit": "%",
+            "finiteCount": 151
+          },
+          {
+            "key": "timing_correction_cyl_1",
+            "unit": "°",
+            "finiteCount": 151
+          },
+          {
+            "key": "timing_correction_cyl_2",
+            "unit": "°",
+            "finiteCount": 151
+          },
+          {
+            "key": "timing_correction_cyl_3",
+            "unit": "°",
+            "finiteCount": 151
+          },
+          {
+            "key": "timing_correction_cyl_4",
+            "unit": "°",
+            "finiteCount": 151
+          },
+          {
+            "key": "timing_correction_cyl_5",
+            "unit": "°",
+            "finiteCount": 151
+          },
+          {
+            "key": "timing_correction_cyl_6",
+            "unit": "°",
+            "finiteCount": 151
+          }
+        ],
+        "blockers": [
+          "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract."
+        ]
+      }
+    },
+    {
+      "sampleId": "local-7",
+      "sha256": "96efb7c3415ad1b517463c289a00169a7459ae8d62d5d50e33844c1e6ad6fd1e",
+      "bytes": 131777,
+      "dataRows": 500,
+      "evidenceClass": "Local showcase sample; not physical vehicle validation",
+      "resultUnchanged": true,
+      "baselineResultSha256": "26de071aec460933b24b50d9a2a5c32acb11c3a28b2d1a0c2213e3143077bd7c",
+      "candidateResultSha256": "26de071aec460933b24b50d9a2a5c32acb11c3a28b2d1a0c2213e3143077bd7c",
+      "result": {
+        "sourceFormat": "mhd",
+        "sampleCount": 500,
+        "channels": [
+          {
+            "key": "rpm",
+            "unit": "rpm",
+            "finiteCount": 500
+          },
+          {
+            "key": "boost",
+            "unit": "psi",
+            "finiteCount": 500
+          },
+          {
+            "key": "throttle",
+            "unit": "%",
+            "finiteCount": 500
+          },
+          {
+            "key": "accelerator_pedal",
+            "unit": "%",
+            "finiteCount": 500
+          },
+          {
+            "key": "iat",
+            "unit": "°C",
+            "finiteCount": 500
+          },
+          {
+            "key": "afr",
+            "unit": "AFR",
+            "finiteCount": 500
+          },
+          {
+            "key": "rail_pressure",
+            "unit": "psi",
+            "finiteCount": 500
+          },
+          {
+            "key": "lpfp",
+            "unit": "psi",
+            "finiteCount": 500
+          },
+          {
+            "key": "wgdc",
+            "unit": "%",
+            "finiteCount": 500
+          },
+          {
+            "key": "ethanol",
+            "unit": "%",
+            "finiteCount": 500
+          }
+        ],
+        "blockers": [
+          "boost_target: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_1: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_2: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_3: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_4: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_5: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "timing_correction_cyl_6: no unambiguous finite observations accepted by the mhd channel/unit contract."
+        ]
+      }
+    }
+  ]
+}

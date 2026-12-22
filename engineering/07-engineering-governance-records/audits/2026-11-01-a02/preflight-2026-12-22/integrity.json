@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-22T01:23:58.883Z",
+  "sourceSetSha256": "1016a530dfc2409ab64312be714a90294ebcd8ea761f52fcd0f37e7dbb6d6381",
+  "sourceFiles": 645,
+  "sourceMismatches": 0,
+  "historicalArtifactManifests": 5,
+  "historicalArtifacts": 102,
+  "reviewDocuments": 5,
+  "protectedWorktrees": 6,
+  "protectedFiles": 38,
+  "stashUnchanged": true,
+  "installedManifestVersionsMatch": 406,
+  "head": "8b0b413094701c891ee09a2563d8ee9e63d8ec62",
+  "branch": "codex/a02-bm3-dispatch",
+  "stagedFiles": 0,
+  "gitStatus": " M app/dashboard/vehicles/[id]/analysis/page.tsx\n M engineering/07-engineering-governance-records/engineering-project-status.md\n M lib/analysis/analysisCapabilities.ts\n M lib/analysis/analysisWorkspace.test.ts\n M lib/analysis/analysisWorkspace.ts\n M lib/logging/translator.ts\n?? engineering/07-engineering-governance-records/audits/2026-11-01-a02/\n?? lib/analysis/loggerDispatchRegression.test.ts\n?? lib/analysis/sourceInterpretation.test.ts\n?? lib/analysis/sourceInterpretation.ts\n?? lib/logging/translator.test.ts"
+}

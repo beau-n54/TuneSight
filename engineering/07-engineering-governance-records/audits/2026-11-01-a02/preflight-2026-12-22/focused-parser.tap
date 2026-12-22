@@ -1,0 +1,68 @@
+(node:10064) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<candidate>/lib/analysis/loggerDispatchRegression.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <candidate>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ A02 CSV-to-Analysis retains exact numbers, units, source headers and direct translation (4.0562ms)
+✔ populated synthetic MHD and BM3 owned-source journeys retain exact pull intervals without persistence (3.1055ms)
+✔ shared layout retains usable Analysis, full parsed semantics, units and source evidence (1.299ms)
+✔ opposing optional or empty columns do not discard the BM3 Analysis path or invent a hybrid translator (2.4126ms)
+✔ missing, conflicting and unsupported inputs remain qualified through Analysis (1.8651ms)
+(node:2284) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<candidate>/lib/analysis/sourceInterpretation.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <candidate>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ A02 interpretation evidence records a source-contract switch independently of stored values (6.4902ms)
+✔ unchanged MHD, complete shared layouts and already-direct BM3 remain outside the correction (1.4111ms)
+✔ same-contract conflicts and opposing ambiguity are affected even without a format switch (1.9213ms)
+✔ generic aliases, unsupported units and unrelated routes do not gain interpretation or parser support (1.1627ms)
+✔ later-row disagreements are captured while agreeing shared source rows remain unchanged (0.6273ms)
+(node:6184) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<candidate>/lib/logging/translator.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <candidate>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ A02 audit collision retains BM3 boost, target, pedal and wastegate through direct and automatic translation (1.9482ms)
+✔ mhd: supported layout is selected independently of generic hints and column order (0.7208ms)
+✔ bm3: supported layout is selected independently of generic hints and column order (1.5821ms)
+✔ bm3: supported layout is selected independently of generic hints and column order (1.0972ms)
+✔ mhd: supported layout is selected independently of generic hints and column order (0.6565ms)
+✔ mhd: exact Boost Mean PSI alias survives dispatch (0.2174ms)
+✔ mhd: exact Boost PSI alias survives dispatch (0.1306ms)
+✔ mhd: exact Boost (PSI) alias survives dispatch (0.1238ms)
+✔ mhd: exact Boost (Pre-Throttle)[psig] alias survives dispatch (0.1333ms)
+✔ mhd: exact (RAM) Boost (Pre-Throttle)[psig] alias survives dispatch (0.1827ms)
+✔ mhd: exact Boost target (PSI) alias survives dispatch (0.1424ms)
+✔ mhd: exact Boost Target PSI alias survives dispatch (0.1015ms)
+✔ mhd: exact Boost Setpoint (PSI) alias survives dispatch (0.0788ms)
+✔ mhd: exact Boost pressure (Target)[psig] alias survives dispatch (0.1163ms)
+✔ mhd: exact (RAM) Boost Pressure (Target)[psig] alias survives dispatch (0.1123ms)
+✔ mhd: exact Accel. Pedal[%] alias survives dispatch (0.0965ms)
+✔ mhd: exact Accel Ped. Pos. (%) alias survives dispatch (0.1381ms)
+✔ mhd: exact WGDC Bank 1 (%) alias survives dispatch (0.128ms)
+✔ mhd: exact WGDC 1 (%) alias survives dispatch (0.0837ms)
+✔ mhd: exact WGDC[%] alias survives dispatch (0.1158ms)
+✔ bm3: exact Boost (psi) alias survives dispatch (0.4966ms)
+✔ bm3: exact Boost Pressure (psi) alias survives dispatch (0.2844ms)
+✔ bm3: exact Boost (Pre-Throttle)[psig] alias survives dispatch (0.1943ms)
+✔ bm3: exact Boost Target (psi) alias survives dispatch (0.1998ms)
+✔ bm3: exact Target Boost (psi) alias survives dispatch (0.1603ms)
+✔ bm3: exact Boost pressure (Target)[psig] alias survives dispatch (0.1706ms)
+✔ bm3: exact Accel. Pedal[%] alias survives dispatch (0.2132ms)
+✔ bm3: exact Pedal Position (%) alias survives dispatch (0.4406ms)
+✔ bm3: exact Wastegate (%) alias survives dispatch (0.2661ms)
+✔ bm3: exact WGDC[%] alias survives dispatch (0.2055ms)
+✔ missing and invalid observations never choose another translator or become zero (0.9943ms)
+✔ conflicting aliases within one contract remain null, not a first-column winner (0.4286ms)
+✔ shared layout retains the released MHD contract and both translators' complete semantics (0.9288ms)
+✔ empty opposing columns and overlap for different measurements do not veto a log (0.8312ms)
+✔ actual contradictions invalidate only the disputed channel and its derived values (0.9551ms)
+✔ selecting another contract never repairs an ambiguous channel, including equal or empty aliases (0.3518ms)
+✔ unsupported units and substring lookalikes retain baseline classification without gaining values (0.271ms)
+✔ mixed fallback and generic aliases preserve released routing, including its known substring limitation (0.279ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1872.0748

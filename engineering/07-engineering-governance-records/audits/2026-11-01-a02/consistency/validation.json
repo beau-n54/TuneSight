@@ -1,0 +1,67 @@
+{
+  "recordedAt": "2026-11-01T09:53:43.177Z",
+  "state": "Local review candidate only; not committed, pushed, deployed or ratified",
+  "baseline": "8b0b413094701c891ee09a2563d8ee9e63d8ec62",
+  "branch": "codex/a02-bm3-dispatch",
+  "sourceSetSha256": "1016a530dfc2409ab64312be714a90294ebcd8ea761f52fcd0f37e7dbb6d6381",
+  "buildId": "WuDvnsegThrFTLV2baq9o",
+  "implementationFiles": [
+    {
+      "path": "lib/analysis/sourceInterpretation.ts",
+      "sha256": "447550414a3c2e6835c4d7e5bc7003a6d4b87b521b76c110d022d1b15fdcc482"
+    },
+    {
+      "path": "lib/analysis/analysisCapabilities.ts",
+      "sha256": "dbaa79433c1b41a3a8ed8892a7d5a1988a0be6ef1cb7e7f7f21350f1307d5f3f"
+    },
+    {
+      "path": "lib/analysis/analysisWorkspace.ts",
+      "sha256": "fb4f571f0322ab82cf1acda03ab0c9b123a600800f826fdd4e9fa0196f5c9283"
+    },
+    {
+      "path": "app/dashboard/vehicles/[id]/analysis/page.tsx",
+      "sha256": "57a468809f67e54030b0d631e0105a66b2e166d22e8f2c7a810e4295ac96282a"
+    }
+  ],
+  "unchangedTranslatorSha256": "34b58577b02671880b439ff090b55eb14b50de7d2ea5f061e4dc8bd8d64646ba",
+  "tests": {
+    "command": "node --test <33 files in regression-files.txt>",
+    "total": 493,
+    "pass": 493,
+    "fail": 0,
+    "skipped": 0,
+    "newTests": 17,
+    "newInterpretationTests": 5,
+    "newActualAnalysisTests": 12,
+    "prior476": "Retained as dated evidence; affected set rerun with the correction."
+  },
+  "checks": {
+    "routeTypes": "next typegen: pass",
+    "typecheck": "tsc --noEmit --incremental false: pass",
+    "lint": "full-repository ESLint: pass",
+    "productionBuild": "npm run build / default Next 16.4.1 Turbopack: pass",
+    "syntheticComparison": "6 actual page renders: baseline, revision 2 and current correction for each exact counterexample; identical source/history to prior bounded comparison",
+    "freshDisputedChannels": "20 checks rerun: pass; boost, target, pedal, WGDC and rail, full/partial conflicts, N54/B58",
+    "authenticMhdBrowser": "pass within browser-verification.json scope",
+    "corpus": "All prior measurement/qualification fields and rejections unchanged; only new interpretation metadata omitted from projection equality and recorded separately"
+  },
+  "presentation": {
+    "trackedUiFiles": 136,
+    "onlyChangedUiFile": "app/dashboard/vehicles/[id]/analysis/page.tsx",
+    "changeScope": "Pre-render data selection only; rendered JSX, styles, labels, controls, section layout and all remaining page functions byte-identical after line-ending normalization",
+    "presentationTailSha256": "0db7d0bfe96ad9287c4d003b1a6e4273106c9d843b4d0f77b89f5533e111d6bb"
+  },
+  "warnings": [
+    "Existing Next middleware deprecation",
+    "Existing Node module-type notice",
+    "Existing React key warnings in the controlled server-render harness, also present in prior revision-2 logs"
+  ],
+  "limitations": [
+    "No authentic supported BM3 acceptance; Christos files not received.",
+    "Current stored provenance has no exact source-digest plus semantic-parser-version binding; affected admitted results cannot establish compatibility and are retained as history only.",
+    "Unchanged interpretations retain existing admission behavior, which is not universal certification of historical correctness.",
+    "Missing/unavailable source retains admitted historical display without fresh charts.",
+    "Historical persisted results are not repaired; separately approved reprocessing/version binding may be needed later.",
+    "A01 development advisories, reproduced local evidence-loading issue and Calibration restoration warning remain open."
+  ]
+}

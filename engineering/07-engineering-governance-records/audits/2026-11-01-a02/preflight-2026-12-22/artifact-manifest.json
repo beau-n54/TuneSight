@@ -1,0 +1,167 @@
+{
+  "recordedAt": "2026-12-22T01:24:30.154Z",
+  "algorithm": "SHA-256",
+  "scope": "Completed dated A02 preflight receipt and sanitised supporting evidence, including the superseded initial authentication hold. Excludes this manifest.",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 14635,
+      "sha256": "769a5f1967320d381d423491040b848977ad8911e347e5aee25289e9e942db71"
+    },
+    {
+      "path": "advisory-assessment.json",
+      "bytes": 9851,
+      "sha256": "345dc0d65316aa7b731fabb492e866df24a0555db8a8cc91cde450f0c19b02b4"
+    },
+    {
+      "path": "browser-verification.initial-blocked.json",
+      "bytes": 1344,
+      "sha256": "95133e4394905b58b22041efe34c6c8bfac8b28120c288d6b0e220ac5f168b71"
+    },
+    {
+      "path": "browser-verification.json",
+      "bytes": 5429,
+      "sha256": "d2feae93ab22333e31a9f420a6c6bc6dc1cd628f0c54477d803e94d808cc45f3"
+    },
+    {
+      "path": "build-attempts.json",
+      "bytes": 1807,
+      "sha256": "b33b2235e6c764560287e6fc08c63d0ab8385c0d6bac6c22f92cb6c54e3be555"
+    },
+    {
+      "path": "build-receipt.json",
+      "bytes": 354,
+      "sha256": "85e6f8204486d3b5ca810d5504c7f24c59143fcea56a3beceec3f295178fddac"
+    },
+    {
+      "path": "comparison.json",
+      "bytes": 217992,
+      "sha256": "dc5ab570c48a2ac509868d18a9edc0b030218a6d78f44a41e885882baf64a499"
+    },
+    {
+      "path": "conflicting-boost--read-time-correction.html",
+      "bytes": 89501,
+      "sha256": "dc2f3d9ebcd8700d271ceba7df9cc9bf812ff420c97654891625bf434ea8fdd5"
+    },
+    {
+      "path": "conflicting-boost--released-baseline.html",
+      "bytes": 83468,
+      "sha256": "0a3d10bff2968d8a1d0adc6096b930d4f0e2596f539d437c70c4a0107a61ed42"
+    },
+    {
+      "path": "conflicting-boost--revision-2.html",
+      "bytes": 91855,
+      "sha256": "52200baae95b12c6a5e5d5e83fa8b317235ce1e72f7792158bef44490ae7f8f6"
+    },
+    {
+      "path": "feature-scan.json",
+      "bytes": 733,
+      "sha256": "bcec15dc28d85312b179f2e60d8b180e0cc583ad9c62245138bd85b3d1c42b73"
+    },
+    {
+      "path": "focused-analysis.tap",
+      "bytes": 51487,
+      "sha256": "e8c584bad9a05e5d8a7b62840909f967da127489f45e11c0376cbfcc99f8c8c1"
+    },
+    {
+      "path": "focused-checks.json",
+      "bytes": 1661,
+      "sha256": "a88d41c97ef5d54c604ee2768be8e4626b4976c7f5a9118c07a6a1ebeceec23e"
+    },
+    {
+      "path": "focused-parser.tap",
+      "bytes": 5579,
+      "sha256": "7b537f06f39377dd7b2569c152baf3f051193d64b9dbd9c2e7c0d1d8f50c9410"
+    },
+    {
+      "path": "integrity.json",
+      "bytes": 1046,
+      "sha256": "224da0df1ec1ca8294456e501bc90eccbbd25a7a6980fd061a3ceabdc6085292"
+    },
+    {
+      "path": "original-bm3-collision--read-time-correction.html",
+      "bytes": 102949,
+      "sha256": "f5ba55cbbe205eca75cfd993a033c3abe7518199d48d33d82fda64cdea6fcdaa"
+    },
+    {
+      "path": "original-bm3-collision--released-baseline.html",
+      "bytes": 78327,
+      "sha256": "e1b250782af3508bab6597bd01dff6a9e7f0b4f98d6c3f2d05589ddec329a10c"
+    },
+    {
+      "path": "original-bm3-collision--revision-2.html",
+      "bytes": 106119,
+      "sha256": "fbc6bee39089c96efe32e05db91c2ab1485ec1935e88606e39e328b7a37697a0"
+    },
+    {
+      "path": "production-audit.json",
+      "bytes": 5993,
+      "sha256": "736a6fad5e32e40bc4ec25e64da4ff1906ba3ce25da0ab5ae4d4304c1bfe0216"
+    },
+    {
+      "path": "production-build-final.log",
+      "bytes": 2481,
+      "sha256": "e903940e790b1e64a1ae629183f178edabae7f77aa663403438a274d2c813135"
+    },
+    {
+      "path": "receipt-validation.json",
+      "bytes": 1103,
+      "sha256": "a5f6631252bfcd24d80b3c89ba75b408da7d3a30d40e055154a72e11e80010ea"
+    },
+    {
+      "path": "runtime-verification.json",
+      "bytes": 13840,
+      "sha256": "a7b57a7b272a0347dd84e400d95da5de229a7be7eb28c602a530905bdc4991af"
+    },
+    {
+      "path": "source-inputs.json",
+      "bytes": 102708,
+      "sha256": "cab54ff7864cc18385b715d79c8a0a55d5937085595feea55f9fc5497c2383c6"
+    },
+    {
+      "path": "ui/mhd-123-calibration-context.png",
+      "bytes": 65411,
+      "sha256": "7fcc8eea695a7180f600112fdcc5969e5c557f9f166ba8edf0fdcedf81342368"
+    },
+    {
+      "path": "ui/mhd-123-populated-charts.png",
+      "bytes": 70898,
+      "sha256": "940ee7cf885d00fac32d820b7d9c9e31fa952c2e68527074c2692ea49c963e84"
+    },
+    {
+      "path": "ui/mhd-123-selected-pull.png",
+      "bytes": 72508,
+      "sha256": "8d16fc6e5d596fe26bad83345307a82338d298297fd762950352610e442a01a8"
+    },
+    {
+      "path": "ui/mhd-123-stacked-summary.png",
+      "bytes": 80089,
+      "sha256": "dcbb37c5b9125f8adaa2edcdebb7fc7d42ad67d4f2cb2a6720660fd12449b932"
+    },
+    {
+      "path": "ui/mhd-144-gear-controls.png",
+      "bytes": 72096,
+      "sha256": "2ece6cad13286ef113b5ec8f79aad25fcce056da4a9945f481ac486ee5f6b8ba"
+    },
+    {
+      "path": "ui/mhd-144-selected-fourth-gear.png",
+      "bytes": 72840,
+      "sha256": "3b29066d93f6629a2101c277e2afb4ac6bb34579c841f1748d6a5a0b82bb9f48"
+    },
+    {
+      "path": "ui/mhd-144-whole-log.png",
+      "bytes": 72267,
+      "sha256": "e77d957214895caf6b5fcba9a8ab1cc736200ccf881a13fb4d7d32164e40910d"
+    },
+    {
+      "path": "ui/vercel-deployed-runtime.png",
+      "bytes": 108707,
+      "sha256": "9f019518f0f19eddfa3cb16e77431f839d2772cf059b029859d830ade3304147"
+    },
+    {
+      "path": "ui/vercel-project-runtime.png",
+      "bytes": 99237,
+      "sha256": "c226f079ab1f1f4242e5917dbda36489233de4a3a04900d747c4290ece129717"
+    }
+  ]
+}

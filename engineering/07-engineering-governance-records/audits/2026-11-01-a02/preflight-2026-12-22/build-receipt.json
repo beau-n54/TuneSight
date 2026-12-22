@@ -1,0 +1,12 @@
+{
+  "recordedAt": "2026-12-22T01:07:39.551Z",
+  "url": "http://127.0.0.1:3102",
+  "httpStatus": 200,
+  "buildId": "tBuK8aQ8PNkPjJ4jLfxKp",
+  "buildIdPresentInServedHtml": true,
+  "buildIdSha256": "160951cb03116b98c60e454caaea04895da7d7ca53c3126668ece1287897cdf5",
+  "next": "16.4.1",
+  "node": "v24.14.1",
+  "command": "npm run build",
+  "exitCode": 0
+}

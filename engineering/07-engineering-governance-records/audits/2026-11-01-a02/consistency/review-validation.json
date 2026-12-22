@@ -1,0 +1,45 @@
+{
+  "recordedAt": "2026-11-01T10:00:48.364Z",
+  "status": "pass",
+  "sourceSetSha256": "1016a530dfc2409ab64312be714a90294ebcd8ea761f52fcd0f37e7dbb6d6381",
+  "verifiedSourceFiles": 645,
+  "priorEvidenceArtifactsUnchanged": 69,
+  "localLinksValidated": 135,
+  "sanitizedTextFilesScanned": 31,
+  "presentationTailUnchanged": true,
+  "otherUiFilesUnchanged": true,
+  "translatorUnchanged": true,
+  "stagedFiles": 0,
+  "changeAllowlistPassed": true,
+  "syntheticSourceAndHistoryMatchEarlierComparison": true,
+  "storedProvenanceUnchanged": true,
+  "preservation": {
+    "stashesUnchanged": true,
+    "worktreesUnchanged": true,
+    "worktreeCount": 6,
+    "protectedFiles": 38
+  },
+  "limits": "Pattern checks supplement manual inspection; screenshots manually reviewed. No claim of a broad security audit or authentic supported BM3 acceptance.",
+  "reviewDocumentHashes": [
+    {
+      "path": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "sha256": "4b72786af0b5fde57739b47c401bd124700ea4bd5002cb582d791b65b06ce38e"
+    },
+    {
+      "path": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/pre-consistency-review.md",
+      "sha256": "44723aab10ff403aa6ae9c1b2fdc50cca1cf6296f3702d2afd501ab556e3ba7b"
+    },
+    {
+      "path": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/stored-result-issue.md",
+      "sha256": "f61508a30be9df1dc7ae03efaedd1ea13cfd3eb6ba3c5ffeefd4d753d6cc2ca0"
+    },
+    {
+      "path": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/consistency/README.md",
+      "sha256": "5109c32adf9dd00377daff84ac6b6987f25b7f2624eb1e40a509fe1241071d44"
+    },
+    {
+      "path": "engineering/07-engineering-governance-records/engineering-project-status.md",
+      "sha256": "90f494bcea214e68a4b9ecd6b8f2225a4cb0dbbc02c55c79393ae70d25938d8c"
+    }
+  ]
+}

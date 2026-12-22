@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-01",
+  "timezone": "Australia/Brisbane",
+  "base": "8b0b413094701c891ee09a2563d8ee9e63d8ec62",
+  "remoteMainVerified": "8b0b413094701c891ee09a2563d8ee9e63d8ec62",
+  "branch": "codex/a02-bm3-dispatch",
+  "node": "v24.14.1",
+  "next": "16.4.1",
+  "checks": {
+    "cleanInstall": {
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "packagesAdded": 406
+    },
+    "baselineNewTests": {
+      "tests": 38,
+      "passed": 19,
+      "failed": 19
+    },
+    "correctedNewTests": {
+      "tests": 38,
+      "passed": 38,
+      "failed": 0
+    },
+    "regressions": {
+      "command": "node --experimental-strip-types --test --test-concurrency=3 --test-reporter=tap <regression-files.txt>",
+      "files": 32,
+      "tests": 471,
+      "passed": 471,
+      "failed": 0,
+      "skipped": 0
+    },
+    "typegen": {
+      "command": "node node_modules/next/dist/bin/next typegen",
+      "exitCode": 0
+    },
+    "typecheck": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "exitCode": 0
+    },
+    "lint": {
+      "command": "node node_modules/eslint/bin/eslint.js .",
+      "exitCode": 0
+    },
+    "build": {
+      "command": "npm run build",
+      "mode": "Default Turbopack / Production",
+      "exitCode": 0
+    },
+    "originalLocalCorpus": {
+      "copies": 7,
+      "uniqueSources": 5,
+      "completeResultsUnchanged": true
+    },
+    "ownedSources": {
+      "files": 3,
+      "mhdRows": [
+        123,
+        144
+      ],
+      "unsupportedPreset": 1,
+      "completeResultsUnchanged": true
+    }
+  },
+  "testedFiles": [
+    {
+      "path": "lib/logging/translator.ts",
+      "sha256": "2d5fab38cecd9b0d859a0346b3ee92b243d4f9a41e23c653f94902bcc7661eaf"
+    },
+    {
+      "path": "lib/logging/translator.test.ts",
+      "sha256": "52ca65a35bb5a885752eac6c2e2b112848cce894fc17a8c83180262fa8a2347f"
+    },
+    {
+      "path": "lib/analysis/loggerDispatchRegression.test.ts",
+      "sha256": "f55e72c4f0d6c1ff3e6af9332268c917426595d6a0aebc6730c4cc239e2edb71"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a1c410d45e3200515bc131ecf3f6c73e5711f3e798220767f1450d33f9db6564"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "7e2f9569d7aa9511af605858e5f0bfd5b2834058dfd94beb263889bd54bdb461"
+    },
+    {
+      "path": "next.config.ts",
+      "sha256": "289234ef1522804a29371f6308be2f01d58c8f15b19f41513503733b13f9618b"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "01ff3da17b931f775ff3465ced99c761e9ac668e83e76e901338d8ff08192a52"
+    }
+  ],
+  "warnings": [
+    "Existing middleware-to-proxy deprecation notice.",
+    "Existing Node strip-types module-type notices."
+  ],
+  "boundaries": [
+    "No UI source or dependency/configuration/migration change.",
+    "No subscriber result rewrite or explicit reprocess action.",
+    "No commit, push, deployment or new ratification.",
+    "No authentic positive BM3 corpus or universal logger coverage claim."
+  ]
+}

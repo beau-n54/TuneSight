@@ -1,0 +1,11 @@
+{
+  "recordedAt": "2026-11-01T09:51:15.550Z",
+  "sourceSetSha256": "1016a530dfc2409ab64312be714a90294ebcd8ea761f52fcd0f37e7dbb6d6381",
+  "filesUnchanged": 645,
+  "buildId": "WuDvnsegThrFTLV2baq9o",
+  "buildIdFileSha256": "e498ea7c9f6caef9125e749daaec15b09d7a884251289839c9c5c83299ec0490",
+  "servedBuildIdMatches": true,
+  "rootStatus": 200,
+  "origin": "http://localhost:3102",
+  "nextVersion": "16.4.1"
+}

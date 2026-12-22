@@ -246,13 +246,21 @@ export default async function AnalysisPage({ params, searchParams }: PageProps) 
     log => readAnalysisSource(log, user.id, vehicle.id), query.log);
   const latestLog = selection.result ? selection.log : measurementSelection?.log ?? selection.log;
   const source = measurementSelection?.source ?? (latestLog ? await readAnalysisSource(latestLog, user.id, vehicle.id) : null);
-  const recovered = recoverAnalysisWorkspace({log: latestLog, owner: user.id, vehicle: vehicleContext, source});
+  // Existing stored provenance binds ownership/lifecycle, not this source digest
+  // and dispatch interpretation. Coincident metrics cannot establish compatibility.
+  // For affected reads retain that authority as history and present source facts;
+  // do not substitute unbound historical or newly inferred diagnostic conclusions.
+  const incompatibleStoredInterpretation = Boolean(selection.result) && source?.state === "available" && Boolean(source.digest)
+    && source.measurements?.interpretation.changedFromReleasedDispatch === true;
+  const useStoredInterpretation = Boolean(selection.result) && query.reprocess !== "1" && !incompatibleStoredInterpretation;
+  const recovered = recoverAnalysisWorkspace({log: latestLog, owner: user.id, vehicle: vehicleContext, source,
+    allowDiagnostics: !incompatibleStoredInterpretation});
   const factualEvidence = analysisEvidenceSections(source);
   const observations = sourceObservationEvents(source);
   const investigation = sourceInvestigation(source);
   const calibrationEvidence = readAnalysisCalibration(latestLog, user.id, vehicle.id).then(context =>
     resolveAnalysisCalibration(context, latestLog, user.id, vehicle.id, factualEvidence.ranges.map(range => range.channel)));
-  const diagnosticsAvailable = (Boolean(selection.result) && query.reprocess !== "1") || recovered.diagnostics;
+  const diagnosticsAvailable = useStoredInterpretation || recovered.diagnostics;
   const sourcePanel = <SourceMeasurements vehicleId={vehicle.id} vehicle={vehicleContext} logs={ownedLogs} selected={latestLog} source={source}
     diagnostics={diagnosticsAvailable} historyUnavailable={historyUnavailable} priorResultId={selection.result?.id ?? latestLog?.authoritative_log_summary_id ?? null}/>;
 
@@ -340,7 +348,7 @@ export default async function AnalysisPage({ params, searchParams }: PageProps) 
       : null;
 
   // Historical rows are immutable lineage, not current diagnostic authority.
-  const latestSummary = selection.result && query.reprocess !== "1" ? storedSummary : recovered.summaryRow;
+  const latestSummary = useStoredInterpretation ? storedSummary : recovered.summaryRow;
 
   const { data: historicalAuthorityLogs } = await supabase
     .from("logs")

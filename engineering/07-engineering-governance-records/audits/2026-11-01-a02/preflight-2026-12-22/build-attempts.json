@@ -1,0 +1,36 @@
+{
+  "attempts": [
+    {
+      "file": "production-build.log",
+      "result": "Sandbox font fetch denied; no successful build.",
+      "exitCode": 1,
+      "rawLogSha256": "101acf6c76f741e0f0777d1dc180af4e35aa9e64e30aab08c972e9868651eb7c"
+    },
+    {
+      "file": "production-build-network.log",
+      "result": "Turbopack CSS child worker exited before connection; advisory notification also emitted.",
+      "exitCode": 1,
+      "rawLogSha256": "95fe29687a9d1a3bbe286a8dff1e55857fad84e7d392b0f1ccca93e42fb04ad6"
+    },
+    {
+      "file": "production-build-retry.log",
+      "result": "Same CSS worker error after advisory reminder allowed continuation.",
+      "exitCode": 1,
+      "rawLogSha256": "77420e8ded05bdfebfe747c63179b5635e055e44fae62f603d7655dc06bb047b"
+    },
+    {
+      "file": "production-build-clean.log",
+      "result": "After preserving and removing failed generated cache from the candidate path, compilation/type checking/38-page generation completed; command then stopped on advisory notification.",
+      "exitCode": 1,
+      "rawLogSha256": "975693263ba72dca15d43305c1d2ef0a4f34a1247f9fee1a52f403e0f5746d91"
+    },
+    {
+      "file": "production-build-final.log",
+      "result": "Same unchanged build retried with regenerated cache: success, including TypeScript and 38 static pages. Advisory warning remains.",
+      "exitCode": 0,
+      "rawLogSha256": "e903940e790b1e64a1ae629183f178edabae7f77aa663403438a274d2c813135"
+    }
+  ],
+  "preservation": "Failed generated .next output retained outside the worktree under the external dated preflight directory. No app/dependency/config changes. Prior historical receipts unchanged.",
+  "diagnosticLimit": "Successful clean-cache retry resolves the observed build obstruction for this run; no claim of a general Turbopack fix."
+}

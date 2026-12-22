@@ -1,0 +1,38 @@
+{
+  "recordedAt": "2026-11-01T08:48:35.282Z",
+  "synthetic": true,
+  "baseline": "8b0b413094701c891ee09a2563d8ee9e63d8ec62",
+  "scope": "Existing authoritative stored-result presentation with a newly conflicted accessible source; real page and selection/provenance code, mocked read-only auth/database/source I/O",
+  "fixture": "BM3 boost 10 psi plus MHD Boost Mean PSI 22 psi; an owned, N54-qualified legacy authoritative summary retains average boost 22 psi",
+  "sourceSetSha256": "a60a5e2ffe99e0f9223a0419cbb20b2649bbba25e6139892a79c03577d9ef4a9",
+  "results": [
+    {
+      "revision": "released-baseline",
+      "sourceBoost": [
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22
+      ],
+      "qualifiedStoredLabelRendered": true,
+      "storedAverageBoost22Rendered": true,
+      "metricExcerpt": "Whole-log Average Boost (psi)</p><p class=\"mt-2 text-lg font-semibold text-white\">22.00</p></div><div class=\"bmw-border rounded-xl bg-zinc-950/80 p-4 shadow-lg ",
+      "htmlSha256": "4f571c40b3762edb9d57b275a7c0ce8e9800b57d84b5e40bb1d290b8e64a85f1"
+    },
+    {
+      "revision": "revision-2",
+      "sourceBoost": null,
+      "qualifiedStoredLabelRendered": true,
+      "storedAverageBoost22Rendered": true,
+      "metricExcerpt": "Whole-log Average Boost (psi)</p><p class=\"mt-2 text-lg font-semibold text-white\">22.00</p></div><div class=\"bmw-border rounded-xl bg-zinc-950/80 p-4 shadow-lg ",
+      "htmlSha256": "92879cd0ee03b7c0bbfbdd94dc294364ad20b78bbba77bc05b57d40335f3fc74"
+    }
+  ],
+  "allAnalysisWithholdingCriterionMet": false,
+  "interpretation": "Fresh-source withholding passes; unchanged admitted stored-summary presentation retains 22.00 psi. This is an existing persistence boundary, with a new source-versus-stored divergence for this corrected collision. No actual subscriber record was assessed or changed.",
+  "disposition": "Review hold on an unconditional all-Analysis withholding/release-ready claim. No implementation, authority change, data rewrite or UI change is authorised by this verification task."
+}

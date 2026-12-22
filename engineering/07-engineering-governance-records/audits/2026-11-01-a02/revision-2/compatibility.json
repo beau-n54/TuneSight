@@ -1,0 +1,529 @@
+{
+  "recordedAt": "2026-11-01T08:13:40.258Z",
+  "baseline": "8b0b413094701c891ee09a2563d8ee9e63d8ec62",
+  "scope": "Synthetic comparisons only. No authenticated BM3 file acceptance or logger identity attestation.",
+  "comparisons": [
+    {
+      "name": "originalBm3",
+      "synthetic": true,
+      "headers": [
+        "Time",
+        "RPM",
+        "Boost (psi)",
+        "Boost Target (psi)",
+        "Pedal Position (%)",
+        "Wastegate (%)"
+      ],
+      "released": {
+        "platform": "mhd",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "missingCoreChannels": [
+          "boostPsi",
+          "boostTargetPsi",
+          "throttle"
+        ]
+      },
+      "rejected": {
+        "platform": "bm3",
+        "kind": "supported_and_usable",
+        "values": [
+          10,
+          12,
+          95,
+          60
+        ],
+        "missingCoreChannels": []
+      },
+      "revised": {
+        "platform": "bm3",
+        "kind": "supported_and_usable",
+        "values": [
+          10,
+          12,
+          95,
+          60
+        ],
+        "missingCoreChannels": []
+      }
+    },
+    {
+      "name": "sharedComplete",
+      "synthetic": true,
+      "headers": [
+        "Time",
+        "RPM",
+        "Boost (Pre-Throttle)[psig]",
+        "Boost pressure (Target)[psig]",
+        "Accel. Pedal[%]",
+        "WGDC[%]"
+      ],
+      "released": {
+        "platform": "mhd",
+        "kind": "supported_and_usable",
+        "values": [
+          10,
+          12,
+          95,
+          60
+        ],
+        "missingCoreChannels": []
+      },
+      "rejected": {
+        "platform": "unknown",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      },
+      "revised": {
+        "platform": "mhd",
+        "kind": "supported_and_usable",
+        "values": [
+          10,
+          12,
+          95,
+          60
+        ],
+        "missingCoreChannels": []
+      }
+    },
+    {
+      "name": "xhpGenericRpm",
+      "synthetic": true,
+      "headers": [
+        "Time",
+        "Gear",
+        "Engine speed[1/min]"
+      ],
+      "released": {
+        "platform": "xhp",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      },
+      "rejected": {
+        "platform": "mhd",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "missingCoreChannels": [
+          "boostPsi",
+          "boostTargetPsi",
+          "throttle"
+        ]
+      },
+      "revised": {
+        "platform": "xhp",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      }
+    },
+    {
+      "name": "dimsportGenericRpm",
+      "synthetic": true,
+      "headers": [
+        "Time",
+        "Manifold Pressure",
+        "Engine Speed (RPM)"
+      ],
+      "released": {
+        "platform": "dimsport",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      },
+      "rejected": {
+        "platform": "bm3",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "missingCoreChannels": [
+          "boostPsi",
+          "boostTargetPsi",
+          "throttle"
+        ]
+      },
+      "revised": {
+        "platform": "dimsport",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      }
+    },
+    {
+      "name": "protoolGeneric",
+      "synthetic": true,
+      "headers": [
+        "ProTool",
+        "time",
+        "rpm"
+      ],
+      "released": {
+        "platform": "protool",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      },
+      "rejected": {
+        "platform": "mhd",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "missingCoreChannels": [
+          "boostPsi",
+          "boostTargetPsi",
+          "throttle"
+        ]
+      },
+      "revised": {
+        "platform": "protool",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      }
+    },
+    {
+      "name": "isolatedWastegate",
+      "synthetic": true,
+      "headers": [
+        "Time",
+        "RPM",
+        "Wastegate (%)"
+      ],
+      "released": {
+        "platform": "unknown",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      },
+      "rejected": {
+        "platform": "bm3",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          null,
+          null,
+          60
+        ],
+        "missingCoreChannels": [
+          "boostPsi",
+          "boostTargetPsi",
+          "throttle"
+        ]
+      },
+      "revised": {
+        "platform": "unknown",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      }
+    },
+    {
+      "name": "oldProtoolSubstring",
+      "synthetic": true,
+      "headers": [
+        "Boost Pressure Actual"
+      ],
+      "released": {
+        "platform": "bm3",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "missingCoreChannels": [
+          "time",
+          "rpm",
+          "boostPsi",
+          "boostTargetPsi",
+          "throttle"
+        ]
+      },
+      "rejected": {
+        "platform": "protool",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      },
+      "revised": {
+        "platform": "bm3",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "missingCoreChannels": [
+          "time",
+          "rpm",
+          "boostPsi",
+          "boostTargetPsi",
+          "throttle"
+        ]
+      }
+    },
+    {
+      "name": "emptyOpposing",
+      "synthetic": true,
+      "headers": [
+        "Time",
+        "RPM",
+        "Boost (psi)",
+        "Boost Target (psi)",
+        "Pedal Position (%)",
+        "Wastegate (%)",
+        "Boost Mean PSI"
+      ],
+      "released": {
+        "platform": "mhd",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "missingCoreChannels": [
+          "boostPsi",
+          "boostTargetPsi",
+          "throttle"
+        ]
+      },
+      "rejected": {
+        "platform": "unknown",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      },
+      "revised": {
+        "platform": "bm3",
+        "kind": "supported_and_usable",
+        "values": [
+          10,
+          12,
+          95,
+          60
+        ],
+        "missingCoreChannels": []
+      }
+    },
+    {
+      "name": "otherQuantity",
+      "synthetic": true,
+      "headers": [
+        "Time",
+        "RPM",
+        "Boost (psi)",
+        "Boost Target (psi)",
+        "Pedal Position (%)",
+        "Wastegate (%)",
+        "Ethanol Content (Active) (%)"
+      ],
+      "released": {
+        "platform": "mhd",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "missingCoreChannels": [
+          "boostPsi",
+          "boostTargetPsi",
+          "throttle"
+        ]
+      },
+      "rejected": {
+        "platform": "unknown",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      },
+      "revised": {
+        "platform": "bm3",
+        "kind": "supported_and_usable",
+        "values": [
+          10,
+          12,
+          95,
+          60
+        ],
+        "missingCoreChannels": []
+      }
+    },
+    {
+      "name": "conflictingBoost",
+      "synthetic": true,
+      "headers": [
+        "Time",
+        "RPM",
+        "Boost (psi)",
+        "Boost Target (psi)",
+        "Pedal Position (%)",
+        "Wastegate (%)",
+        "Boost Mean PSI"
+      ],
+      "released": {
+        "platform": "mhd",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          22,
+          null,
+          null,
+          null
+        ],
+        "missingCoreChannels": [
+          "boostTargetPsi",
+          "throttle"
+        ]
+      },
+      "rejected": {
+        "platform": "unknown",
+        "kind": "unsupported_source",
+        "values": [],
+        "missingCoreChannels": []
+      },
+      "revised": {
+        "platform": "bm3",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          12,
+          95,
+          60
+        ],
+        "missingCoreChannels": [
+          "boostPsi"
+        ]
+      }
+    },
+    {
+      "name": "ambiguousSharedBoost",
+      "synthetic": true,
+      "headers": [
+        "Time",
+        "RPM",
+        "Boost (Pre-Throttle)[psig]",
+        "Boost pressure (Target)[psig]",
+        "Accel. Pedal[%]",
+        "WGDC[%]",
+        "Boost Mean PSI"
+      ],
+      "released": {
+        "platform": "mhd",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          12,
+          95,
+          60
+        ],
+        "missingCoreChannels": [
+          "boostPsi"
+        ]
+      },
+      "rejected": {
+        "platform": "mhd",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          12,
+          95,
+          60
+        ],
+        "missingCoreChannels": [
+          "boostPsi"
+        ]
+      },
+      "revised": {
+        "platform": "mhd",
+        "kind": "invalid_or_incomplete_source",
+        "values": [
+          null,
+          12,
+          95,
+          60
+        ],
+        "missingCoreChannels": [
+          "boostPsi"
+        ]
+      }
+    }
+  ],
+  "sharedCompleteAnalysis": {
+    "equal": true,
+    "releasedSha256": "7fcc9aed21dfa70a6756da592d83dab215693a9d0c6e5d711f64fa254ea78486",
+    "revisedSha256": "7fcc9aed21dfa70a6756da592d83dab215693a9d0c6e5d711f64fa254ea78486",
+    "scope": "Entire parseSourceMeasurements object, including parsed log, all channels/units, timestamps, header evidence, blockers, source contract and sample count"
+  },
+  "sharedCompleteTranslation": {
+    "equalExceptContractLabel": true,
+    "mhdSha256": "642875b947a0b55249a9e326a24a199be8688d80571dff50f003f17d76c41a46",
+    "bm3Sha256": "642875b947a0b55249a9e326a24a199be8688d80571dff50f003f17d76c41a46",
+    "fields": [
+      "gear",
+      "throttleAngle",
+      "manifoldPressureReported",
+      "manifoldGaugePressure",
+      "manifoldGaugeTarget",
+      "railDeviationReported",
+      "loadActual",
+      "loadRequested",
+      "clutchTorque",
+      "massAirFlow",
+      "ignitionCyl1",
+      "ignitionCyl2",
+      "ignitionCyl3",
+      "ignitionCyl4",
+      "ignitionCyl5",
+      "ignitionCyl6",
+      "ignitionCyl7",
+      "ignitionCyl8",
+      "time",
+      "rpm",
+      "throttle",
+      "throttlePlate",
+      "acceleratorPedal",
+      "boostPsi",
+      "boostTargetPsi",
+      "boostErrorPsi",
+      "wgdc",
+      "railPressure",
+      "lpfp",
+      "afr",
+      "lambda",
+      "timingCyl1",
+      "timingCyl2",
+      "timingCyl3",
+      "timingCyl4",
+      "timingCyl5",
+      "timingCyl6",
+      "timingCyl7",
+      "timingCyl8",
+      "iat",
+      "ethanol"
+    ]
+  }
+}

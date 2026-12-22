@@ -1,0 +1,2065 @@
+TAP version 13
+# (node:21716) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///[isolated-worktree]/lib/analysis/loggerDispatchRegression.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to [isolated-worktree]\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A02 CSV-to-Analysis retains exact numbers, units, source headers and direct translation
+not ok 1 - A02 CSV-to-Analysis retains exact numbers, units, source headers and direct translation
+  ---
+  duration_ms: 3.0284
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\analysis\\loggerDispatchRegression.test.ts:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'invalid_or_incomplete_source'
+    - 'supported_and_usable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'supported_and_usable'
+  actual: 'invalid_or_incomplete_source'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/analysis/loggerDispatchRegression.test.ts:18:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: populated synthetic MHD and BM3 owned-source journeys retain exact pull intervals without persistence
+not ok 2 - populated synthetic MHD and BM3 owned-source journeys retain exact pull intervals without persistence
+  ---
+  duration_ms: 3.5546
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\analysis\\loggerDispatchRegression.test.ts:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'mhd' !== 'bm3'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'bm3'
+  actual: 'mhd'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/analysis/loggerDispatchRegression.test.ts:42:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: missing, conflicting and unsupported inputs remain qualified through Analysis
+not ok 3 - missing, conflicting and unsupported inputs remain qualified through Analysis
+  ---
+  duration_ms: 1.2526
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\analysis\\loggerDispatchRegression.test.ts:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + undefined
+    - [
+    -   10,
+    -   null,
+    -   10
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 10
+    1: ~
+    2: 10
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/analysis/loggerDispatchRegression.test.ts:53:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# (node:18236) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///[isolated-worktree]/lib/logging/translator.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to [isolated-worktree]\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A02 audit collision retains BM3 boost, target, pedal and wastegate through direct and automatic translation
+not ok 4 - A02 audit collision retains BM3 boost, target, pedal and wastegate through direct and automatic translation
+  ---
+  duration_ms: 6.8533
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        confidence: 0.9,
+        detectedHeaders: [
+          'Time',
+          'RPM',
+    ...
+        ],
+    +   missingCoreChannels: [
+    +     'boostPsi',
+    +     'boostTargetPsi',
+    +     'throttle'
+    +   ],
+    +   platform: 'mhd',
+    -   missingCoreChannels: [],
+    -   platform: 'bm3',
+        rowCount: 1,
+        rows: [
+          {
+    +       acceleratorPedal: null,
+    -       acceleratorPedal: 95,
+            afr: null,
+    +       boostErrorPsi: null,
+    +       boostPsi: null,
+    +       boostTargetPsi: null,
+    -       boostErrorPsi: 2,
+    -       boostPsi: 10,
+    -       boostTargetPsi: 12,
+            clutchTorque: null,
+            ethanol: null,
+            gear: null,
+            iat: null,
+            ignitionCyl1: null,
+    ...
+            rpm: 3000,
+    +       throttle: null,
+    -       throttle: 95,
+            throttleAngle: null,
+            throttlePlate: null,
+            time: 0,
+            timingCyl1: null,
+            timingCyl2: null,
+    ...
+            timingCyl8: null,
+    +       wgdc: null
+    -       wgdc: 60
+          }
+        ]
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    platform: 'bm3'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: 95
+        throttlePlate: ~
+        acceleratorPedal: 95
+        boostPsi: 10
+        boostTargetPsi: 12
+        boostErrorPsi: 2
+        wgdc: 60
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost (psi)'
+      3: 'Boost Target (psi)'
+      4: 'Pedal Position (%)'
+      5: 'Wastegate (%)'
+    missingCoreChannels:
+  actual:
+    platform: 'mhd'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: ~
+        throttlePlate: ~
+        acceleratorPedal: ~
+        boostPsi: ~
+        boostTargetPsi: ~
+        boostErrorPsi: ~
+        wgdc: ~
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost (psi)'
+      3: 'Boost Target (psi)'
+      4: 'Pedal Position (%)'
+      5: 'Wastegate (%)'
+    missingCoreChannels:
+      0: 'boostPsi'
+      1: 'boostTargetPsi'
+      2: 'throttle'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:15:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: mhd: supported layout is selected independently of generic hints and column order
+ok 5 - mhd: supported layout is selected independently of generic hints and column order
+  ---
+  duration_ms: 2.0512
+  type: 'test'
+  ...
+# Subtest: bm3: supported layout is selected independently of generic hints and column order
+not ok 6 - bm3: supported layout is selected independently of generic hints and column order
+  ---
+  duration_ms: 0.8225
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:24:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'mhd' !== 'bm3'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'bm3'
+  actual: 'mhd'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:27:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: bm3: supported layout is selected independently of generic hints and column order
+not ok 7 - bm3: supported layout is selected independently of generic hints and column order
+  ---
+  duration_ms: 0.5178
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:24:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'mhd' !== 'bm3'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'bm3'
+  actual: 'mhd'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:27:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: mhd: supported layout is selected independently of generic hints and column order
+ok 8 - mhd: supported layout is selected independently of generic hints and column order
+  ---
+  duration_ms: 1.2719
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost Mean PSI alias survives dispatch
+ok 9 - mhd: exact Boost Mean PSI alias survives dispatch
+  ---
+  duration_ms: 0.4018
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost PSI alias survives dispatch
+ok 10 - mhd: exact Boost PSI alias survives dispatch
+  ---
+  duration_ms: 0.3312
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost (PSI) alias survives dispatch
+ok 11 - mhd: exact Boost (PSI) alias survives dispatch
+  ---
+  duration_ms: 0.2825
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost (Pre-Throttle)[psig] alias survives dispatch
+ok 12 - mhd: exact Boost (Pre-Throttle)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.2953
+  type: 'test'
+  ...
+# Subtest: mhd: exact (RAM) Boost (Pre-Throttle)[psig] alias survives dispatch
+ok 13 - mhd: exact (RAM) Boost (Pre-Throttle)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.4476
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost target (PSI) alias survives dispatch
+ok 14 - mhd: exact Boost target (PSI) alias survives dispatch
+  ---
+  duration_ms: 0.2971
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost Target PSI alias survives dispatch
+ok 15 - mhd: exact Boost Target PSI alias survives dispatch
+  ---
+  duration_ms: 0.9497
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost Setpoint (PSI) alias survives dispatch
+ok 16 - mhd: exact Boost Setpoint (PSI) alias survives dispatch
+  ---
+  duration_ms: 0.2295
+  type: 'test'
+  ...
+# Subtest: mhd: exact Boost pressure (Target)[psig] alias survives dispatch
+ok 17 - mhd: exact Boost pressure (Target)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.1941
+  type: 'test'
+  ...
+# Subtest: mhd: exact (RAM) Boost Pressure (Target)[psig] alias survives dispatch
+ok 18 - mhd: exact (RAM) Boost Pressure (Target)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.1762
+  type: 'test'
+  ...
+# Subtest: mhd: exact Accel. Pedal[%] alias survives dispatch
+ok 19 - mhd: exact Accel. Pedal[%] alias survives dispatch
+  ---
+  duration_ms: 0.2354
+  type: 'test'
+  ...
+# Subtest: mhd: exact Accel Ped. Pos. (%) alias survives dispatch
+ok 20 - mhd: exact Accel Ped. Pos. (%) alias survives dispatch
+  ---
+  duration_ms: 0.1721
+  type: 'test'
+  ...
+# Subtest: mhd: exact WGDC Bank 1 (%) alias survives dispatch
+ok 21 - mhd: exact WGDC Bank 1 (%) alias survives dispatch
+  ---
+  duration_ms: 0.1615
+  type: 'test'
+  ...
+# Subtest: mhd: exact WGDC 1 (%) alias survives dispatch
+ok 22 - mhd: exact WGDC 1 (%) alias survives dispatch
+  ---
+  duration_ms: 0.1589
+  type: 'test'
+  ...
+# Subtest: mhd: exact WGDC[%] alias survives dispatch
+ok 23 - mhd: exact WGDC[%] alias survives dispatch
+  ---
+  duration_ms: 0.1328
+  type: 'test'
+  ...
+# Subtest: bm3: exact Boost (psi) alias survives dispatch
+not ok 24 - bm3: exact Boost (psi) alias survives dispatch
+  ---
+  duration_ms: 0.9414
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:39:62'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        confidence: 0.9,
+        detectedHeaders: [
+          'Time',
+          'RPM',
+    ...
+        ],
+    +   missingCoreChannels: [
+    +     'boostPsi',
+    +     'boostTargetPsi',
+    +     'throttle'
+    +   ],
+    +   platform: 'mhd',
+    -   missingCoreChannels: [],
+    -   platform: 'bm3',
+        rowCount: 1,
+        rows: [
+          {
+    +       acceleratorPedal: null,
+    -       acceleratorPedal: 95,
+            afr: null,
+    +       boostErrorPsi: null,
+    +       boostPsi: null,
+    +       boostTargetPsi: null,
+    -       boostErrorPsi: 2,
+    -       boostPsi: 10,
+    -       boostTargetPsi: 12,
+            clutchTorque: null,
+            ethanol: null,
+            gear: null,
+            iat: null,
+            ignitionCyl1: null,
+    ...
+            rpm: 3000,
+    +       throttle: null,
+    -       throttle: 95,
+            throttleAngle: null,
+            throttlePlate: null,
+            time: 0,
+            timingCyl1: null,
+            timingCyl2: null,
+    ...
+            timingCyl8: null,
+    +       wgdc: null
+    -       wgdc: 60
+          }
+        ]
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    platform: 'bm3'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: 95
+        throttlePlate: ~
+        acceleratorPedal: 95
+        boostPsi: 10
+        boostTargetPsi: 12
+        boostErrorPsi: 2
+        wgdc: 60
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost Target (psi)'
+      3: 'Pedal Position (%)'
+      4: 'Wastegate (%)'
+      5: 'Boost (psi)'
+    missingCoreChannels:
+  actual:
+    platform: 'mhd'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: ~
+        throttlePlate: ~
+        acceleratorPedal: ~
+        boostPsi: ~
+        boostTargetPsi: ~
+        boostErrorPsi: ~
+        wgdc: ~
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost Target (psi)'
+      3: 'Pedal Position (%)'
+      4: 'Wastegate (%)'
+      5: 'Boost (psi)'
+    missingCoreChannels:
+      0: 'boostPsi'
+      1: 'boostTargetPsi'
+      2: 'throttle'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:44:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: bm3: exact Boost Pressure (psi) alias survives dispatch
+not ok 25 - bm3: exact Boost Pressure (psi) alias survives dispatch
+  ---
+  duration_ms: 1.0459
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:39:62'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        confidence: 0.9,
+        detectedHeaders: [
+          'Time',
+          'RPM',
+    ...
+        ],
+    +   missingCoreChannels: [
+    +     'boostPsi',
+    +     'boostTargetPsi',
+    +     'throttle'
+    +   ],
+    +   platform: 'mhd',
+    -   missingCoreChannels: [],
+    -   platform: 'bm3',
+        rowCount: 1,
+        rows: [
+          {
+    +       acceleratorPedal: null,
+    -       acceleratorPedal: 95,
+            afr: null,
+    +       boostErrorPsi: null,
+    +       boostPsi: null,
+    +       boostTargetPsi: null,
+    -       boostErrorPsi: 2,
+    -       boostPsi: 10,
+    -       boostTargetPsi: 12,
+            clutchTorque: null,
+            ethanol: null,
+            gear: null,
+            iat: null,
+            ignitionCyl1: null,
+    ...
+            rpm: 3000,
+    +       throttle: null,
+    -       throttle: 95,
+            throttleAngle: null,
+            throttlePlate: null,
+            time: 0,
+            timingCyl1: null,
+            timingCyl2: null,
+    ...
+            timingCyl8: null,
+    +       wgdc: null
+    -       wgdc: 60
+          }
+        ]
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    platform: 'bm3'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: 95
+        throttlePlate: ~
+        acceleratorPedal: 95
+        boostPsi: 10
+        boostTargetPsi: 12
+        boostErrorPsi: 2
+        wgdc: 60
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost Target (psi)'
+      3: 'Pedal Position (%)'
+      4: 'Wastegate (%)'
+      5: 'Boost Pressure (psi)'
+    missingCoreChannels:
+  actual:
+    platform: 'mhd'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: ~
+        throttlePlate: ~
+        acceleratorPedal: ~
+        boostPsi: ~
+        boostTargetPsi: ~
+        boostErrorPsi: ~
+        wgdc: ~
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost Target (psi)'
+      3: 'Pedal Position (%)'
+      4: 'Wastegate (%)'
+      5: 'Boost Pressure (psi)'
+    missingCoreChannels:
+      0: 'boostPsi'
+      1: 'boostTargetPsi'
+      2: 'throttle'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:44:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: bm3: exact Boost (Pre-Throttle)[psig] alias survives dispatch
+not ok 26 - bm3: exact Boost (Pre-Throttle)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.524
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:39:62'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        confidence: 0.9,
+        detectedHeaders: [
+          'Time',
+          'RPM',
+    ...
+        ],
+    +   missingCoreChannels: [
+    +     'boostTargetPsi',
+    +     'throttle'
+    +   ],
+    +   platform: 'mhd',
+    -   missingCoreChannels: [],
+    -   platform: 'bm3',
+        rowCount: 1,
+        rows: [
+          {
+    +       acceleratorPedal: null,
+    -       acceleratorPedal: 95,
+            afr: null,
+    +       boostErrorPsi: null,
+    -       boostErrorPsi: 2,
+            boostPsi: 10,
+    +       boostTargetPsi: null,
+    -       boostTargetPsi: 12,
+            clutchTorque: null,
+            ethanol: null,
+            gear: null,
+            iat: null,
+            ignitionCyl1: null,
+    ...
+            rpm: 3000,
+    +       throttle: null,
+    -       throttle: 95,
+            throttleAngle: null,
+            throttlePlate: null,
+            time: 0,
+            timingCyl1: null,
+            timingCyl2: null,
+    ...
+            timingCyl8: null,
+    +       wgdc: null
+    -       wgdc: 60
+          }
+        ]
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    platform: 'bm3'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: 95
+        throttlePlate: ~
+        acceleratorPedal: 95
+        boostPsi: 10
+        boostTargetPsi: 12
+        boostErrorPsi: 2
+        wgdc: 60
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost Target (psi)'
+      3: 'Pedal Position (%)'
+      4: 'Wastegate (%)'
+      5: 'Boost (Pre-Throttle)[psig]'
+    missingCoreChannels:
+  actual:
+    platform: 'mhd'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: ~
+        throttlePlate: ~
+        acceleratorPedal: ~
+        boostPsi: 10
+        boostTargetPsi: ~
+        boostErrorPsi: ~
+        wgdc: ~
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost Target (psi)'
+      3: 'Pedal Position (%)'
+      4: 'Wastegate (%)'
+      5: 'Boost (Pre-Throttle)[psig]'
+    missingCoreChannels:
+      0: 'boostTargetPsi'
+      1: 'throttle'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:44:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: bm3: exact Boost Target (psi) alias survives dispatch
+not ok 27 - bm3: exact Boost Target (psi) alias survives dispatch
+  ---
+  duration_ms: 0.5302
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:39:62'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        confidence: 0.9,
+        detectedHeaders: [
+          'Time',
+          'RPM',
+    ...
+        ],
+    +   missingCoreChannels: [
+    +     'boostPsi',
+    +     'boostTargetPsi',
+    +     'throttle'
+    +   ],
+    +   platform: 'mhd',
+    -   missingCoreChannels: [],
+    -   platform: 'bm3',
+        rowCount: 1,
+        rows: [
+          {
+    +       acceleratorPedal: null,
+    -       acceleratorPedal: 95,
+            afr: null,
+    +       boostErrorPsi: null,
+    +       boostPsi: null,
+    +       boostTargetPsi: null,
+    -       boostErrorPsi: 2,
+    -       boostPsi: 10,
+    -       boostTargetPsi: 12,
+            clutchTorque: null,
+            ethanol: null,
+            gear: null,
+            iat: null,
+            ignitionCyl1: null,
+    ...
+            rpm: 3000,
+    +       throttle: null,
+    -       throttle: 95,
+            throttleAngle: null,
+            throttlePlate: null,
+            time: 0,
+            timingCyl1: null,
+            timingCyl2: null,
+    ...
+            timingCyl8: null,
+    +       wgdc: null
+    -       wgdc: 60
+          }
+        ]
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    platform: 'bm3'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: 95
+        throttlePlate: ~
+        acceleratorPedal: 95
+        boostPsi: 10
+        boostTargetPsi: 12
+        boostErrorPsi: 2
+        wgdc: 60
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost (psi)'
+      3: 'Pedal Position (%)'
+      4: 'Wastegate (%)'
+      5: 'Boost Target (psi)'
+    missingCoreChannels:
+  actual:
+    platform: 'mhd'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: ~
+        throttlePlate: ~
+        acceleratorPedal: ~
+        boostPsi: ~
+        boostTargetPsi: ~
+        boostErrorPsi: ~
+        wgdc: ~
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost (psi)'
+      3: 'Pedal Position (%)'
+      4: 'Wastegate (%)'
+      5: 'Boost Target (psi)'
+    missingCoreChannels:
+      0: 'boostPsi'
+      1: 'boostTargetPsi'
+      2: 'throttle'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:44:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: bm3: exact Target Boost (psi) alias survives dispatch
+ok 28 - bm3: exact Target Boost (psi) alias survives dispatch
+  ---
+  duration_ms: 0.38
+  type: 'test'
+  ...
+# Subtest: bm3: exact Boost pressure (Target)[psig] alias survives dispatch
+ok 29 - bm3: exact Boost pressure (Target)[psig] alias survives dispatch
+  ---
+  duration_ms: 0.5591
+  type: 'test'
+  ...
+# Subtest: bm3: exact Accel. Pedal[%] alias survives dispatch
+not ok 30 - bm3: exact Accel. Pedal[%] alias survives dispatch
+  ---
+  duration_ms: 0.8463
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:39:62'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        confidence: 0.9,
+        detectedHeaders: [
+          'Time',
+          'RPM',
+    ...
+        ],
+    +   missingCoreChannels: [
+    +     'boostPsi',
+    +     'boostTargetPsi'
+    +   ],
+    +   platform: 'mhd',
+    -   missingCoreChannels: [],
+    -   platform: 'bm3',
+        rowCount: 1,
+        rows: [
+          {
+            acceleratorPedal: 95,
+            afr: null,
+    +       boostErrorPsi: null,
+    +       boostPsi: null,
+    +       boostTargetPsi: null,
+    -       boostErrorPsi: 2,
+    -       boostPsi: 10,
+    -       boostTargetPsi: 12,
+            clutchTorque: null,
+            ethanol: null,
+            gear: null,
+            iat: null,
+            ignitionCyl1: null,
+    ...
+            timingCyl8: null,
+    +       wgdc: null
+    -       wgdc: 60
+          }
+        ]
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    platform: 'bm3'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: 95
+        throttlePlate: ~
+        acceleratorPedal: 95
+        boostPsi: 10
+        boostTargetPsi: 12
+        boostErrorPsi: 2
+        wgdc: 60
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost (psi)'
+      3: 'Boost Target (psi)'
+      4: 'Wastegate (%)'
+      5: 'Accel. Pedal[%]'
+    missingCoreChannels:
+  actual:
+    platform: 'mhd'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: 95
+        throttlePlate: ~
+        acceleratorPedal: 95
+        boostPsi: ~
+        boostTargetPsi: ~
+        boostErrorPsi: ~
+        wgdc: ~
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost (psi)'
+      3: 'Boost Target (psi)'
+      4: 'Wastegate (%)'
+      5: 'Accel. Pedal[%]'
+    missingCoreChannels:
+      0: 'boostPsi'
+      1: 'boostTargetPsi'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:44:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: bm3: exact Pedal Position (%) alias survives dispatch
+not ok 31 - bm3: exact Pedal Position (%) alias survives dispatch
+  ---
+  duration_ms: 0.7761
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:39:62'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        confidence: 0.9,
+        detectedHeaders: [
+          'Time',
+          'RPM',
+    ...
+        ],
+    +   missingCoreChannels: [
+    +     'boostPsi',
+    +     'boostTargetPsi',
+    +     'throttle'
+    +   ],
+    +   platform: 'mhd',
+    -   missingCoreChannels: [],
+    -   platform: 'bm3',
+        rowCount: 1,
+        rows: [
+          {
+    +       acceleratorPedal: null,
+    -       acceleratorPedal: 95,
+            afr: null,
+    +       boostErrorPsi: null,
+    +       boostPsi: null,
+    +       boostTargetPsi: null,
+    -       boostErrorPsi: 2,
+    -       boostPsi: 10,
+    -       boostTargetPsi: 12,
+            clutchTorque: null,
+            ethanol: null,
+            gear: null,
+            iat: null,
+            ignitionCyl1: null,
+    ...
+            rpm: 3000,
+    +       throttle: null,
+    -       throttle: 95,
+            throttleAngle: null,
+            throttlePlate: null,
+            time: 0,
+            timingCyl1: null,
+            timingCyl2: null,
+    ...
+            timingCyl8: null,
+    +       wgdc: null
+    -       wgdc: 60
+          }
+        ]
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    platform: 'bm3'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: 95
+        throttlePlate: ~
+        acceleratorPedal: 95
+        boostPsi: 10
+        boostTargetPsi: 12
+        boostErrorPsi: 2
+        wgdc: 60
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost (psi)'
+      3: 'Boost Target (psi)'
+      4: 'Wastegate (%)'
+      5: 'Pedal Position (%)'
+    missingCoreChannels:
+  actual:
+    platform: 'mhd'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: ~
+        throttlePlate: ~
+        acceleratorPedal: ~
+        boostPsi: ~
+        boostTargetPsi: ~
+        boostErrorPsi: ~
+        wgdc: ~
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost (psi)'
+      3: 'Boost Target (psi)'
+      4: 'Wastegate (%)'
+      5: 'Pedal Position (%)'
+    missingCoreChannels:
+      0: 'boostPsi'
+      1: 'boostTargetPsi'
+      2: 'throttle'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:44:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: bm3: exact Wastegate (%) alias survives dispatch
+not ok 32 - bm3: exact Wastegate (%) alias survives dispatch
+  ---
+  duration_ms: 1.3088
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:39:62'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        confidence: 0.9,
+        detectedHeaders: [
+          'Time',
+          'RPM',
+    ...
+        ],
+    +   missingCoreChannels: [
+    +     'boostPsi',
+    +     'boostTargetPsi',
+    +     'throttle'
+    +   ],
+    +   platform: 'mhd',
+    -   missingCoreChannels: [],
+    -   platform: 'bm3',
+        rowCount: 1,
+        rows: [
+          {
+    +       acceleratorPedal: null,
+    -       acceleratorPedal: 95,
+            afr: null,
+    +       boostErrorPsi: null,
+    +       boostPsi: null,
+    +       boostTargetPsi: null,
+    -       boostErrorPsi: 2,
+    -       boostPsi: 10,
+    -       boostTargetPsi: 12,
+            clutchTorque: null,
+            ethanol: null,
+            gear: null,
+            iat: null,
+            ignitionCyl1: null,
+    ...
+            rpm: 3000,
+    +       throttle: null,
+    -       throttle: 95,
+            throttleAngle: null,
+            throttlePlate: null,
+            time: 0,
+            timingCyl1: null,
+            timingCyl2: null,
+    ...
+            timingCyl8: null,
+    +       wgdc: null
+    -       wgdc: 60
+          }
+        ]
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    platform: 'bm3'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: 95
+        throttlePlate: ~
+        acceleratorPedal: 95
+        boostPsi: 10
+        boostTargetPsi: 12
+        boostErrorPsi: 2
+        wgdc: 60
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost (psi)'
+      3: 'Boost Target (psi)'
+      4: 'Pedal Position (%)'
+      5: 'Wastegate (%)'
+    missingCoreChannels:
+  actual:
+    platform: 'mhd'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: ~
+        throttlePlate: ~
+        acceleratorPedal: ~
+        boostPsi: ~
+        boostTargetPsi: ~
+        boostErrorPsi: ~
+        wgdc: ~
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost (psi)'
+      3: 'Boost Target (psi)'
+      4: 'Pedal Position (%)'
+      5: 'Wastegate (%)'
+    missingCoreChannels:
+      0: 'boostPsi'
+      1: 'boostTargetPsi'
+      2: 'throttle'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:44:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: bm3: exact WGDC[%] alias survives dispatch
+not ok 33 - bm3: exact WGDC[%] alias survives dispatch
+  ---
+  duration_ms: 0.4864
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:39:62'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        confidence: 0.9,
+        detectedHeaders: [
+          'Time',
+          'RPM',
+    ...
+        ],
+    +   missingCoreChannels: [
+    +     'boostPsi',
+    +     'boostTargetPsi',
+    +     'throttle'
+    +   ],
+    +   platform: 'mhd',
+    -   missingCoreChannels: [],
+    -   platform: 'bm3',
+        rowCount: 1,
+        rows: [
+          {
+    +       acceleratorPedal: null,
+    -       acceleratorPedal: 95,
+            afr: null,
+    +       boostErrorPsi: null,
+    +       boostPsi: null,
+    +       boostTargetPsi: null,
+    -       boostErrorPsi: 2,
+    -       boostPsi: 10,
+    -       boostTargetPsi: 12,
+            clutchTorque: null,
+            ethanol: null,
+            gear: null,
+            iat: null,
+            ignitionCyl1: null,
+    ...
+            rpm: 3000,
+    +       throttle: null,
+    -       throttle: 95,
+            throttleAngle: null,
+            throttlePlate: null,
+            time: 0,
+            timingCyl1: null,
+            timingCyl2: null,
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    platform: 'bm3'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: 95
+        throttlePlate: ~
+        acceleratorPedal: 95
+        boostPsi: 10
+        boostTargetPsi: 12
+        boostErrorPsi: 2
+        wgdc: 60
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost (psi)'
+      3: 'Boost Target (psi)'
+      4: 'Pedal Position (%)'
+      5: 'WGDC[%]'
+    missingCoreChannels:
+  actual:
+    platform: 'mhd'
+    confidence: 0.9
+    rowCount: 1
+    rows:
+      0:
+        gear: ~
+        throttleAngle: ~
+        manifoldPressureReported: ~
+        manifoldGaugePressure: ~
+        manifoldGaugeTarget: ~
+        railDeviationReported: ~
+        loadActual: ~
+        loadRequested: ~
+        clutchTorque: ~
+        massAirFlow: ~
+        ignitionCyl1: ~
+        ignitionCyl2: ~
+        ignitionCyl3: ~
+        ignitionCyl4: ~
+        ignitionCyl5: ~
+        ignitionCyl6: ~
+        ignitionCyl7: ~
+        ignitionCyl8: ~
+        time: 0
+        rpm: 3000
+        throttle: ~
+        throttlePlate: ~
+        acceleratorPedal: ~
+        boostPsi: ~
+        boostTargetPsi: ~
+        boostErrorPsi: ~
+        wgdc: 60
+        railPressure: ~
+        lpfp: ~
+        afr: ~
+        lambda: ~
+        timingCyl1: ~
+        timingCyl2: ~
+        timingCyl3: ~
+        timingCyl4: ~
+        timingCyl5: ~
+        timingCyl6: ~
+        timingCyl7: ~
+        timingCyl8: ~
+        iat: ~
+        ethanol: ~
+    detectedHeaders:
+      0: 'Time'
+      1: 'RPM'
+      2: 'Boost (psi)'
+      3: 'Boost Target (psi)'
+      4: 'Pedal Position (%)'
+      5: 'WGDC[%]'
+    missingCoreChannels:
+      0: 'boostPsi'
+      1: 'boostTargetPsi'
+      2: 'throttle'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:44:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: missing and invalid observations never choose another translator or become zero
+not ok 34 - missing and invalid observations never choose another translator or become zero
+  ---
+  duration_ms: 0.3583
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'mhd' !== 'bm3'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'bm3'
+  actual: 'mhd'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:53:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: conflicting aliases within one contract remain null, not a first-column winner
+not ok 35 - conflicting aliases within one contract remain null, not a first-column winner
+  ---
+  duration_ms: 0.3581
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    null !== 12
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 12
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:66:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: mixed MHD/BM3 contracts fail closed regardless of priority, header order or populated values
+not ok 36 - mixed MHD/BM3 contracts fail closed regardless of priority, header order or populated values
+  ---
+  duration_ms: 0.328
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'mhd' !== 'unknown'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unknown'
+  actual: 'mhd'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:73:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: shared headers, unsupported units and substring lookalikes do not establish logger identity
+not ok 37 - shared headers, unsupported units and substring lookalikes do not establish logger identity
+  ---
+  duration_ms: 0.3095
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:81:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'mhd' !== 'unknown'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unknown'
+  actual: 'mhd'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:89:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: unimplemented source hints stay unsupported, including the old boost-pressure substring collision
+not ok 38 - unimplemented source hints stay unsupported, including the old boost-pressure substring collision
+  ---
+  duration_ms: 0.4268
+  type: 'test'
+  location: '[isolated-worktree]\\lib\\logging\\translator.test.ts:95:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'bm3' !== 'protool'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'protool'
+  actual: 'bm3'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///[isolated-worktree]/lib/logging/translator.test.ts:98:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 19
+# fail 19
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 271.8136

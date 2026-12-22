@@ -1,0 +1,117 @@
+{
+  "recordedAt": "2026-11-01T08:16:28.091Z",
+  "revision": 2,
+  "baseline": "8b0b413094701c891ee09a2563d8ee9e63d8ec62",
+  "branch": "codex/a02-bm3-dispatch",
+  "remoteMain": "Last verified checkpoint 8b0b413094701c891ee09a2563d8ee9e63d8ec62; no integration or release in this revision",
+  "checks": {
+    "focusedRegressions": {
+      "files": 32,
+      "tests": 476,
+      "passed": 476,
+      "failed": 0,
+      "skipped": 0
+    },
+    "finalNewRegressions": {
+      "tests": 43,
+      "passed": 43,
+      "failed": 0,
+      "note": "Rerun after adding an optional rail-pressure-conflict assertion; no runtime change after the full suite or build"
+    },
+    "typegen": {
+      "command": "node node_modules/next/dist/bin/next typegen",
+      "exitCode": 0
+    },
+    "typecheck": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "rerunAfterFinalTestAssertion": true
+    },
+    "lint": {
+      "command": "node node_modules/eslint/bin/eslint.js .",
+      "exitCode": 0,
+      "finalChangedSourceLintExitCode": 0
+    },
+    "build": {
+      "command": "npm run build",
+      "mode": "Next 16.4.1 default Turbopack Production build",
+      "exitCode": 0,
+      "initialAttempts": [
+        {
+          "exitCode": 1,
+          "reason": "CSS worker exited before connection"
+        },
+        {
+          "exitCode": 1,
+          "reason": "Same failure outside sandbox with existing cache"
+        }
+      ],
+      "resolution": "Preserved generated .next cache outside worktree; fresh default build succeeded without configuration changes"
+    },
+    "cleanInstall": {
+      "reusedFrom": "../evidence/validation.json",
+      "reason": "Dependency manifests/lock and installed versions unchanged"
+    },
+    "ownedMhd": {
+      "files": 2,
+      "rows": [
+        123,
+        144
+      ],
+      "channels": 21,
+      "entireAnalysisOutputsEqualReleasedBaseline": true
+    },
+    "localCorpus": {
+      "copies": 7,
+      "uniqueSources": 5,
+      "allResultsUnchanged": true
+    },
+    "sharedLayout": {
+      "entireAnalysisOutputEqualReleasedBaseline": true,
+      "allTranslatedSemanticsEqualExceptContractLabel": true
+    },
+    "browser": {
+      "freshRevision2Execution": false,
+      "priorEvidence": "../evidence/browser-verification.json",
+      "reuseLimits": "Prior bounded desktop MHD observations only. UI source unchanged; complete MHD outputs freshly rechecked. No authentic positive BM3 browser validation."
+    }
+  },
+  "testedFiles": [
+    {
+      "path": "lib/logging/translator.ts",
+      "sha256": "34b58577b02671880b439ff090b55eb14b50de7d2ea5f061e4dc8bd8d64646ba"
+    },
+    {
+      "path": "lib/logging/translator.test.ts",
+      "sha256": "2b6dbd885e5c324462c5cec9efc202adba5b1cff2ebbb6fc2015809584cccc6e"
+    },
+    {
+      "path": "lib/analysis/loggerDispatchRegression.test.ts",
+      "sha256": "53d5d939ad65fb629d13b792fb2c47a9ec165bd77beb36dc2eb30f9b45c04b56"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a1c410d45e3200515bc131ecf3f6c73e5711f3e798220767f1450d33f9db6564"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "7e2f9569d7aa9511af605858e5f0bfd5b2834058dfd94beb263889bd54bdb461"
+    },
+    {
+      "path": "next.config.ts",
+      "sha256": "289234ef1522804a29371f6308be2f01d58c8f15b19f41513503733b13f9618b"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "01ff3da17b931f775ff3465ced99c761e9ac668e83e76e901338d8ff08192a52"
+    }
+  ],
+  "limitations": [
+    "Christos files unavailable; positive BM3 is synthetic contract evidence.",
+    "Malformed BM3 bytes still reject duplicate headers before dispatch.",
+    "Unrelated legacy routing, including Boost Pressure Actual, intentionally retained.",
+    "Unsupported optional aliases stay unassigned; no hybrid translation.",
+    "Pre-existing local evidence-loading and Calibration restoration limitations and development advisories remain open."
+  ],
+  "state": "Uncommitted revision for review; no push, deployment, subscriber rewrite or ratification"
+}

@@ -1,0 +1,87 @@
+{
+  "recordedAt": "2026-11-01T09:53:43.176Z",
+  "origin": "http://localhost:3102",
+  "buildId": "WuDvnsegThrFTLV2baq9o",
+  "sourceSetSha256": "1016a530dfc2409ab64312be714a90294ebcd8ea761f52fcd0f37e7dbb6d6381",
+  "method": "Authenticated local Production build, native desktop observation and interaction. Hard reload after candidate server started. No uploads, reprocess actions or subscriber mutations.",
+  "supportedFileEvidence": "The same original owned MHD exports identified by byte hashes in owned-source-validation.json. Both source interpretation markers are unchanged-from-released. This is distinct from synthetic BM3 render evidence.",
+  "checks": [
+    {
+      "sample": "owned-mhd-123",
+      "result": "pass",
+      "loading": true,
+      "availableChannels": 21,
+      "summarySourceEventIntervals": 38,
+      "wholeLogSamples": 123,
+      "populatedLineCharts": true,
+      "pull": {
+        "samples": 47,
+        "originalRows": [
+          42,
+          88
+        ],
+        "rpm": [
+          3094,
+          5812
+        ],
+        "durationSeconds": 6.33
+      },
+      "interaction": "Existing Individual Pull state loads correctly; Engineer View returns to all 123 samples."
+    },
+    {
+      "sample": "owned-mhd-144",
+      "result": "pass",
+      "sourceSelection": true,
+      "loading": true,
+      "availableChannels": 21,
+      "summarySourceEventIntervals": 42,
+      "wholeLogSamples": 144,
+      "chartEvents": 46,
+      "populatedLineCharts": true,
+      "gear": {
+        "gear": 4,
+        "samples": 24,
+        "originalRows": [
+          103,
+          126
+        ],
+        "seconds": [
+          15.025,
+          18.228
+        ],
+        "rpm": [
+          5344,
+          6516
+        ]
+      },
+      "interaction": "Expand recorded run/gear controls, select fourth gear, then Return to whole log restores all 144 samples."
+    },
+    {
+      "result": "pass",
+      "navigation": [
+        "Summary",
+        "Telemetry Workspace",
+        "Evidence",
+        "Calibration Context"
+      ],
+      "layout": "Approved stacked full-width sections retained; source-identical presentation tail and unchanged other UI source corroborate bounded browser observation."
+    },
+    {
+      "result": "existing limitation unchanged",
+      "calibration": "Source available, 21 observed channels; Definition/XDF Evidence unavailable; relationships Not evaluated."
+    }
+  ],
+  "screenshots": [
+    "ui/mhd-123-calibration-context.png",
+    "ui/mhd-123-populated-charts.png",
+    "ui/mhd-123-stacked-summary.png",
+    "ui/mhd-144-gear-controls.png",
+    "ui/mhd-144-selected-fourth-gear.png",
+    "ui/mhd-144-whole-log.png"
+  ],
+  "limitations": [
+    "Desktop checks only; not pixel-perfect, mobile or universal UI acceptance.",
+    "No supported authentic BM3 source was available. Positive BM3 evidence remains synthetic real-page rendering, not an authentic BM3 browser journey.",
+    "Existing Calibration restoration/evidence limitation remains open."
+  ]
+}

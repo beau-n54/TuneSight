@@ -1,0 +1,321 @@
+{
+  "recordedAt": "2026-11-01T09:02:37.250Z",
+  "evidenceIntegrityPass": true,
+  "baseline": "8b0b413094701c891ee09a2563d8ee9e63d8ec62",
+  "candidateSourceSetSha256": "a60a5e2ffe99e0f9223a0419cbb20b2649bbba25e6139892a79c03577d9ef4a9",
+  "sourceFilesChecked": 643,
+  "sourceMismatches": [],
+  "runtimeChangesThisComparison": [],
+  "uiChangesThisComparison": [],
+  "syntheticOnly": true,
+  "finalComparisonRenders": 4,
+  "storedRowsIdenticalAcrossAllRuns": true,
+  "result": "Stored metrics, stored finding markup and provenance unchanged. Fresh measurements/charts change, newly exposing finite or availability disagreements with retained stored surfaces.",
+  "holdScope": "A02-affected current-source/historical-result combinations only; no new fresh-parser defect or authentic MHD regression established",
+  "implementationUnchanged": true,
+  "reusedValidation": [
+    "476 focused tests",
+    "final 43 new tests",
+    "type-check",
+    "lint on unchanged application code",
+    "local Production build",
+    "authentic populated MHD browser smoke",
+    "20 fresh-source conflict cases"
+  ],
+  "broadReruns": 0,
+  "evidenceScriptLint": {
+    "command": "node node_modules/eslint/bin/eslint.js engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/compare.mjs",
+    "exitCode": 0,
+    "scope": "New standalone evidence script only; no application suite rerun"
+  },
+  "subscriberAccess": false,
+  "subscriberWrites": false,
+  "reprocessing": false,
+  "commits": false,
+  "pushes": false,
+  "deployments": false,
+  "unexpectedChanges": [],
+  "stagedChanges": "",
+  "previousEvidenceHashMismatches": [],
+  "localLinks": [
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "historical/rejected-selection/README.md",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "revision-2/validation.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "final-verification/validation.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "final-verification/stored-boundary.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "bounded-comparison/README.md",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "stored-result-issue.md",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "evidence/baseline-collision.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "revision-2/compatibility.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "../../../../lib/logging/translator.ts",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "../../../../lib/logging/channelRecognition.ts",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "../../../../lib/logging/mhd.ts",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "../../../../lib/logging/bm3.ts",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "revision-2/translator.diff",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "revision-2/validation.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "evidence/validation.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "revision-2/local-corpus-validation.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "revision-2/owned-source-validation.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "final-verification/browser-verification.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "evidence/browser-verification.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "final-verification/source-inputs.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "revision-2/owned-source-validation.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "final-verification/conflict-paths.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "final-verification/stored-boundary.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "revision-2/artifact-manifest.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "revision-2/review-validation.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "final-verification/artifact-manifest.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "final-verification/review-validation.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "bounded-comparison/artifact-manifest.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "href": "bounded-comparison/review-validation.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/stored-result-issue.md",
+      "href": "bounded-comparison/README.md",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/stored-result-issue.md",
+      "href": "bounded-comparison/comparison.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/stored-result-issue.md",
+      "href": "../../../../app/dashboard/vehicles/[id]/analysis/page.tsx",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "href": "../stored-result-issue.md",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "href": "compare.mjs",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "href": "../final-verification/source-inputs.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "href": "comparison.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "href": "../stored-result-issue.md",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "href": "comparison.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "href": "original-bm3-collision--released-baseline.html",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "href": "original-bm3-collision--revision-2.html",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "href": "conflicting-boost--released-baseline.html",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "href": "conflicting-boost--revision-2.html",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "href": "review-validation.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "href": "artifact-manifest.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/engineering-project-status.md",
+      "href": "audits/2026-11-01-a02/README.md",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/engineering-project-status.md",
+      "href": "audits/2026-11-01-a02/final-verification/browser-verification.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/engineering-project-status.md",
+      "href": "audits/2026-11-01-a02/final-verification/source-inputs.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/engineering-project-status.md",
+      "href": "audits/2026-11-01-a02/final-verification/stored-boundary.json",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/engineering-project-status.md",
+      "href": "audits/2026-11-01-a02/bounded-comparison/README.md",
+      "exists": true
+    },
+    {
+      "from": "engineering/07-engineering-governance-records/engineering-project-status.md",
+      "href": "audits/2026-11-01-a02/stored-result-issue.md",
+      "exists": true
+    }
+  ],
+  "privacyScan": {
+    "files": 11,
+    "findings": []
+  },
+  "preservation": {
+    "stashesUnchanged": true,
+    "worktreesUnchanged": true,
+    "worktreeCount": 6,
+    "protectedFiles": 38
+  },
+  "diffWhitespaceCheck": "",
+  "reviewDocuments": [
+    {
+      "path": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "sha256": "44723aab10ff403aa6ae9c1b2fdc50cca1cf6296f3702d2afd501ab556e3ba7b"
+    },
+    {
+      "path": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/stored-result-issue.md",
+      "sha256": "7d6c69123e5147afd06a796f59d63f579b726ba0a52fd7e3293729fa06e07ac7"
+    },
+    {
+      "path": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/bounded-comparison/README.md",
+      "sha256": "d5402a9a40cd85fdbf2055d99dd190c5e90be8249430ec04705e2f18c1bd67e0"
+    },
+    {
+      "path": "engineering/07-engineering-governance-records/engineering-project-status.md",
+      "sha256": "65cae118e984f182a67450848871c81efb7de8a89fa713d27aba0e8e9b5b1a5a"
+    }
+  ]
+}

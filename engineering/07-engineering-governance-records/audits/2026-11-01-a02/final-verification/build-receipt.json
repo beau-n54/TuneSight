@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-11-01T08:46:34.974Z",
+  "sourceSetSha256": "a60a5e2ffe99e0f9223a0419cbb20b2649bbba25e6139892a79c03577d9ef4a9",
+  "sourceHashesUnchangedAfterBuild": true,
+  "buildId": "d4SsueAOn_H38rR7oyJmK",
+  "buildIdFileSha256": "afe8cc0357fa89b0a2f6af08332babe735d85d44752fa82eda6ff323c468e497",
+  "runtimeNext": "16.4.1",
+  "localOrigin": "http://localhost:3102",
+  "rootStatus": 200,
+  "servedHtmlContainsBuildId": true
+}

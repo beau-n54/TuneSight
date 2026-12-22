@@ -6,7 +6,7 @@ This document forms part of TuneSight's Engineering Governance Framework.
 
 **Status:** Active Living Record
 
-**Last Updated:** 31 October 2026
+**Last Updated:** 1 November 2026
 
 
 
@@ -66,11 +66,11 @@ The rewritten Engineering Architecture Bible completed Constitutional Audit, Fou
 
 **Current Engineering Phase:** A01 Next dependency-security correction released and verified on 31 October 2026, closed only within its approved Next advisory scope. Approved Analysis presentation under TS-RAT-029 is preserved. R02–R03, R01 and Security/Trust retain their historical TS-RAT-028/027/026 scopes; wider project and functional gates remain open.
 
-**Current Active Work Package:** A01 documentation closure only; the application correction and bounded Production verification are complete. No additional implementation is activated. All application/UI, dependency, configuration and migration source is unchanged by this documentation package.
+**Current Active Work Package:** A02 only: the reproduced BM3 logger-dispatch correction, authorised by Beau on 1 November 2026. The revised translator and subsequently authorised narrow read-time Analysis data/finding-selection correction are prepared in an isolated branch for review. No visual/layout/label/control change, commit, push, deployment, subscriber-result rewrite or existing-record reprocessing is authorised.
 
 **Current Objective:** Preserve the approved shared Analysis UI and current functionality/security alongside the accepted Calibration baseline; retain explicit cylinder-count, diagnostic, exact-handoff and other unfinished programme boundaries.
 
-**Next Authorised Objective:** Finish the authorised A01 documentation commit/push and report any automatic deployment, then stop for the night. A02 BM3 dispatch correction is the recommended tomorrow checkpoint only: it is not started or authorised by this instruction. R04–R05 and later programmes retain their existing unresolved boundaries; no broader closure is granted.
+**Next Authorised Objective:** Return the bounded A02 correction and its evidence to Beau and Bob for review. Release and any later durable reprocessing require separate authority. R04–R05 and other backlog items retain their existing unresolved boundaries; no broader closure is granted.
 
 **Next Subsystem Definition:** No subsystem is newly authorised. U2–U6 are complete within R02. Broader Analysis/Explanation, professional server revisions, physical bridge/mobile qualification, commercial and launch work retain separate gates.
 
@@ -150,6 +150,18 @@ Runtime Implementation
 Standards define stable, assessable and implementation-independent obligations. They constrain applicable Architecture and implementation without owning either. Ratification of the Framework changes no runtime capability, contract, Work Package or production status.
 
 ---
+
+## A02 Logger Dispatch — Local Review, 1 November 2026
+
+The [current A02 review](audits/2026-11-01-a02/README.md) covers the unchanged revised BM3 dispatcher plus Beau's subsequently authorised narrow read-time Analysis consistency correction. Baseline remains `8b0b413094701c891ee09a2563d8ee9e63d8ec62` on isolated branch `codex/a02-bm3-dispatch`. No commit, push or deployment has occurred. Earlier rejected, revised, final-verification and comparison evidence remains preserved as dated history.
+
+The [six-render comparison](audits/2026-11-01-a02/consistency/comparison.json) reuses the exact original synthetic sources and admitted historical records. The original collision now shows fresh/chart/current-metric boost 10 psi; conflicting boost is withheld across charts and current metrics. Target 12 psi, pedal 95% and WGDC 60% survive. Incompatible stored verdicts, diagnostic events and dependent conclusions no longer appear as current. Stored rows, authority and provenance remain unchanged. The demonstrated mixed-current-view hold is resolved locally, pending review and separate release approval; this is not historical-result correction or Production closure.
+
+Compatibility is based on A02 source-contract/interpretation evidence and the limits of existing provenance, never matching stored numbers. Affected admitted history cannot establish current source-digest/parser compatibility, so current display uses the existing source-only factual path without fabricating diagnostic conclusions. Unaffected MHD/shared/already-direct-BM3 behavior is retained. Missing source retains admitted history without fresh charts. Durable reprocessing/version binding remains separate and unauthorised.
+
+[Current validation](audits/2026-11-01-a02/consistency/validation.json): 493/493 affected tests pass, including 17 new interpretation/real-Analysis cases; type generation, type-check, full lint and default Production build pass. Build **WuDvnsegThrFTLV2baq9o** is tied to [645 source hashes](audits/2026-11-01-a02/consistency/source-inputs.json). Twenty disputed-channel checks also pass. [Authentic owned MHD browser checks](audits/2026-11-01-a02/consistency/browser-verification.json) cover populated 123-/144-row sources, charts, pull/gear selection, navigation and stacked sections. Existing corpus measurement/qualification fields and rejection results remain unchanged, with new interpretation metadata recorded separately. Supported BM3 evidence is synthetic; duplicate-header BM3 files remain rejected and Christos's files have not arrived.
+
+Only authorised pre-render data/finding selection changes in the Analysis page. Rendering JSX, all other UI files, styling, labels, navigation and controls remain unchanged. No dependency, configuration, migration, authentication/RLS or evidence-authority control changed. Historical results are not rewritten, deleted or reprocessed. Six unrelated worktrees, 38 modified/untracked files and all stashes are preserved. A01's scoped closure and explicitly open development advisories, local evidence-loading issue and Calibration restoration warning remain. No ratification ID is allocated; no other implementation starts.
 
 ## A01 Next Advisory Release and Documentation Closure — 31 October 2026
 

@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-01",
+  "timezone": "Australia/Brisbane",
+  "candidate": "Isolated A02 worktree based on 8b0b413094701c891ee09a2563d8ee9e63d8ec62; local Next 16.4.1 Production build on localhost:3102",
+  "browser": "Existing authenticated DuckDuckGo desktop session, 1532 x 824 window",
+  "observations": [
+    "Existing Production dashboard and garage were accessible; this is reference access, not A02 Production verification.",
+    "Local candidate loaded the latest existing MHD source: 123 rows, 21 channel/unit mappings, populated summary and charts.",
+    "Existing Individual Pull interaction selected 47 samples, original source rows 42-88, 3094-5812 RPM and 6.33 seconds.",
+    "Explicit older-log selection loaded 144 samples. Existing recorded-run/gear disclosure expanded and displayed third/fourth gear intervals. Fourth-gear Inspect segment selected exactly 24 samples, original source rows 103-126.",
+    "Telemetry, Evidence and Calibration Context navigation worked. Existing appearance, controls and full-width section structure were observed; application/UI source is unchanged.",
+    "Calibration Context retained 21 observed telemetry channels but Definition/XDF Evidence unavailable and relationships Not evaluated. The existing local evidence-loading limitation remains open.",
+    "Original owned 123-row and 144-row files were downloaded read-only through the application's owner-checked links; both contain MHD metadata. An older one-column preset was also retrieved and remains unsupported."
+  ],
+  "screenshots": [
+    "ui/candidate-b58-telemetry.png",
+    "ui/candidate-b58-pull.png",
+    "ui/candidate-calibration-context-open-limit.png",
+    "ui/candidate-mhd-144-gear-disclosure.png",
+    "ui/candidate-mhd-144-fourth-gear.png"
+  ],
+  "limitations": [
+    "The B58 vehicle label does not establish logger or ECU identity; retrieved file metadata and exact headers were inspected separately.",
+    "No accessible supported authentic BM3 browser source was established. Positive BM3 journeys are synthetic regressions; the local BM3 export-formatted bytes retain their duplicate-header rejection.",
+    "No mobile, exhaustive pixel comparison, browser-console instrumentation or full Calibration workspace restoration run was performed.",
+    "No A02 deployment or fresh Production populated smoke is claimed. Existing A01 acceptance and open issues retain their scope.",
+    "No upload, explicit read-only reprocess control, persisted reprocessing, subscriber mutation, migration, push or deployment was performed."
+  ]
+}

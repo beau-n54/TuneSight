@@ -1,0 +1,111 @@
+{
+  "recordedAt": "2026-11-01T08:50:28.477Z",
+  "executedDate": "1 November 2026, Australia/Brisbane",
+  "candidate": "Unchanged revised A02; locally built Production mode, not a Vercel deployment",
+  "baseline": "8b0b413094701c891ee09a2563d8ee9e63d8ec62",
+  "branch": "codex/a02-bm3-dispatch",
+  "sourceSetSha256": "a60a5e2ffe99e0f9223a0419cbb20b2649bbba25e6139892a79c03577d9ef4a9",
+  "sourceFileCount": 643,
+  "buildId": "d4SsueAOn_H38rR7oyJmK",
+  "localOrigin": "http://localhost:3102",
+  "method": "Authenticated existing owned records in the desktop browser; fresh reload after starting this build, native window screenshots and read-only UI controls. Local server receipt independently verifies exact BUILD_ID in served HTML.",
+  "browserWindowPixels": {
+    "width": 1532,
+    "height": 824
+  },
+  "samples": [
+    {
+      "sampleId": "owned-mhd-123",
+      "sourceSha256": "bd4eb0ba873a8d1123aff01cdbd270bd53f94a75f43d62f1e2558e5cc7489880",
+      "rows": 123,
+      "availableChannelMappings": 21,
+      "identityEvidence": "Prior owner-checked original-source custody and complete baseline/candidate comparison; same records selected in this fresh browser pass, no fresh download or data mutation"
+    },
+    {
+      "sampleId": "owned-mhd-144",
+      "sourceSha256": "3b238eed09f23984ce2ef9a85fe02a8a7c7b8268f64ce382e128db2812fe309e",
+      "rows": 144,
+      "availableChannelMappings": 21,
+      "identityEvidence": "Prior owner-checked original-source custody and complete baseline/candidate comparison; same records selected in this fresh browser pass, no fresh download or data mutation"
+    }
+  ],
+  "checks": [
+    {
+      "check": "144-row loading and charts",
+      "result": "pass",
+      "observed": "Fresh reload, 144 RPM samples, whole-log charts populated; 21 available channel mappings"
+    },
+    {
+      "check": "144-row run/gear selection",
+      "result": "pass",
+      "observed": "Recorded intervals expand; gear 3 and 4 shown. Fourth-gear Inspect segment selects rows 103–126, 24 samples, 15.025–18.228 s, 5344–6516 RPM; original time origin retained"
+    },
+    {
+      "check": "Source selection",
+      "result": "pass",
+      "observed": "Existing owned-log dropdown and View selected log navigate to the 123-row record"
+    },
+    {
+      "check": "123-row loading and charts",
+      "result": "pass",
+      "observed": "123 RPM samples, one detected pull, 42 detected events; populated line charts and retained unit qualifications"
+    },
+    {
+      "check": "123-row pull selection",
+      "result": "pass",
+      "observed": "Individual Pull selects 47 samples, rows 42–88, 3094–5812 RPM, 6.33 seconds, 22 events"
+    },
+    {
+      "check": "Analysis navigation and stacking",
+      "result": "pass",
+      "observed": "Summary, Telemetry Workspace, Evidence and Calibration Context anchors work. Engineering Summary, Primary Results, Telemetry, Evidence, Investigation and Calibration Context retain the full-width stacked flow"
+    },
+    {
+      "check": "Existing Calibration limitation",
+      "result": "unchanged limitation",
+      "observed": "Source available, 21 observed channels, Definition/XDF Evidence unavailable; relationships Not evaluated"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "ui/mhd-144-whole-log.png",
+      "sha256": "736e0958df99c3a806b6e49c288bcaa1fa563a10c3740b64d5a41ebc4fd1b280"
+    },
+    {
+      "path": "ui/mhd-144-gear-controls.png",
+      "sha256": "b0e5eed92c05a157c75161cd1d39549e2bf92696b520723b823fa3c7c2ee5436"
+    },
+    {
+      "path": "ui/mhd-123-whole-log.png",
+      "sha256": "6f5ebcb401aa98651af81a07ff9554ab755b97ed630973307b9e5510dc5e8acd"
+    },
+    {
+      "path": "ui/mhd-123-pull.png",
+      "sha256": "2b898ba09e7a6aa794a4c314d31b45eb9bf639121a689d2c59348be9462b5dfb"
+    },
+    {
+      "path": "ui/mhd-123-populated-charts.png",
+      "sha256": "89f7e1072a4f6ffa68dcce19322a7f49638cc3ba6cc1ea44e157a93cb2942782"
+    },
+    {
+      "path": "ui/mhd-123-stacked-evidence-investigation.png",
+      "sha256": "3bc7dc3b48be2b601a5a12226c883f58680df23355eec7c250cf1dbcd61f861a"
+    },
+    {
+      "path": "ui/mhd-123-calibration-context.png",
+      "sha256": "9eff526d629720d3fffb448482ec2de8a56585181629c64e4e4a60f8bacaf000"
+    },
+    {
+      "path": "ui/mhd-123-stacked-summary.png",
+      "sha256": "ebff2dd7ba15bd9036c8c1d786d2a7f5af5c130c6e930f97280fe3e6493f5753"
+    }
+  ],
+  "privacy": "Saved screenshots visually inspected; vehicle/record identifiers, source filenames, private URLs, credentials and account details are not in the retained viewports. A gear-result capture containing a hover URL was excluded rather than altered.",
+  "limits": [
+    "Bounded desktop observation, not pixel-perfect/mobile certification or exhaustive interaction coverage.",
+    "No supported authentic BM3 browser acceptance; positive BM3 CSV-to-Analysis coverage is synthetic.",
+    "Owned MHD export metadata/custody does not independently prove vehicle identity or physical acquisition circumstances.",
+    "No upload, reprocess control, subscriber write, record replacement, commit, push or deployment.",
+    "Existing local evidence-loading and Calibration restoration limitations remain open."
+  ]
+}

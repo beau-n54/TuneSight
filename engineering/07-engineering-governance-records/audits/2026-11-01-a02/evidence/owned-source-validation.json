@@ -1,0 +1,281 @@
+{
+  "recordedAt": "2026-11-01T07:54:11.923Z",
+  "scope": "Original owned file evidence, distinct from controlled synthetic fixtures. Export metadata does not prove vehicle/ECU identity or physical acquisition circumstances.",
+  "allResultsUnchanged": true,
+  "results": [
+    {
+      "sampleId": "owned-mhd-123",
+      "provenance": "Existing owned source downloaded through the authenticated owner-checked application link on 1 November 2026; no upload/reprocessing/write",
+      "sha256": "bd4eb0ba873a8d1123aff01cdbd270bd53f94a75f43d62f1e2558e5cc7489880",
+      "bytes": 29684,
+      "sourceMetadata": {
+        "mhdVersionLabelPresent": true,
+        "bm3VersionLabelPresent": false
+      },
+      "baselineResultSha256": "c927ca9059ba058219e4f66a0cc53f4dd2cfec731b9c7890e7f878f47eeb5598",
+      "candidateResultSha256": "c927ca9059ba058219e4f66a0cc53f4dd2cfec731b9c7890e7f878f47eeb5598",
+      "resultUnchanged": true,
+      "result": {
+        "sourceFormat": "mhd",
+        "sampleCount": 123,
+        "channels": [
+          {
+            "key": "gear",
+            "unit": "gear",
+            "finiteCount": 123
+          },
+          {
+            "key": "manifold_pressure_reported",
+            "unit": "psi (reference unverified)",
+            "finiteCount": 123
+          },
+          {
+            "key": "rail_deviation_reported",
+            "unit": "MPa (sign convention unverified)",
+            "finiteCount": 123
+          },
+          {
+            "key": "load_actual",
+            "unit": "%",
+            "finiteCount": 123
+          },
+          {
+            "key": "load_requested",
+            "unit": "%",
+            "finiteCount": 123
+          },
+          {
+            "key": "clutch_torque",
+            "unit": "Nm",
+            "finiteCount": 123
+          },
+          {
+            "key": "mass_air_flow",
+            "unit": "g/s",
+            "finiteCount": 123
+          },
+          {
+            "key": "rpm",
+            "unit": "rpm",
+            "finiteCount": 123
+          },
+          {
+            "key": "boost",
+            "unit": "psi",
+            "finiteCount": 123
+          },
+          {
+            "key": "boost_target",
+            "unit": "psi",
+            "finiteCount": 123
+          },
+          {
+            "key": "accelerator_pedal",
+            "unit": "%",
+            "finiteCount": 123
+          },
+          {
+            "key": "iat",
+            "unit": "°C",
+            "finiteCount": 123
+          },
+          {
+            "key": "afr",
+            "unit": "AFR",
+            "finiteCount": 123
+          },
+          {
+            "key": "rail_pressure",
+            "unit": "psi",
+            "finiteCount": 123
+          },
+          {
+            "key": "wgdc",
+            "unit": "%",
+            "finiteCount": 123
+          },
+          {
+            "key": "timing_correction_cyl_1",
+            "unit": "°",
+            "finiteCount": 123
+          },
+          {
+            "key": "timing_correction_cyl_2",
+            "unit": "°",
+            "finiteCount": 123
+          },
+          {
+            "key": "timing_correction_cyl_3",
+            "unit": "°",
+            "finiteCount": 123
+          },
+          {
+            "key": "timing_correction_cyl_4",
+            "unit": "°",
+            "finiteCount": 123
+          },
+          {
+            "key": "timing_correction_cyl_5",
+            "unit": "°",
+            "finiteCount": 123
+          },
+          {
+            "key": "timing_correction_cyl_6",
+            "unit": "°",
+            "finiteCount": 123
+          }
+        ],
+        "blockers": [
+          "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract."
+        ]
+      }
+    },
+    {
+      "sampleId": "owned-mhd-144",
+      "provenance": "Existing owned source downloaded through the authenticated owner-checked application link on 1 November 2026; no upload/reprocessing/write",
+      "sha256": "3b238eed09f23984ce2ef9a85fe02a8a7c7b8268f64ce382e128db2812fe309e",
+      "bytes": 33478,
+      "sourceMetadata": {
+        "mhdVersionLabelPresent": true,
+        "bm3VersionLabelPresent": false
+      },
+      "baselineResultSha256": "d76a452489ab15bc4aca9d0f3a386f4466f206113fd0dc8c5f4f0c4e141ac14d",
+      "candidateResultSha256": "d76a452489ab15bc4aca9d0f3a386f4466f206113fd0dc8c5f4f0c4e141ac14d",
+      "resultUnchanged": true,
+      "result": {
+        "sourceFormat": "mhd",
+        "sampleCount": 144,
+        "channels": [
+          {
+            "key": "gear",
+            "unit": "gear",
+            "finiteCount": 144
+          },
+          {
+            "key": "manifold_pressure_reported",
+            "unit": "psi (reference unverified)",
+            "finiteCount": 144
+          },
+          {
+            "key": "rail_deviation_reported",
+            "unit": "MPa (sign convention unverified)",
+            "finiteCount": 144
+          },
+          {
+            "key": "load_actual",
+            "unit": "%",
+            "finiteCount": 144
+          },
+          {
+            "key": "load_requested",
+            "unit": "%",
+            "finiteCount": 144
+          },
+          {
+            "key": "clutch_torque",
+            "unit": "Nm",
+            "finiteCount": 144
+          },
+          {
+            "key": "mass_air_flow",
+            "unit": "g/s",
+            "finiteCount": 144
+          },
+          {
+            "key": "rpm",
+            "unit": "rpm",
+            "finiteCount": 144
+          },
+          {
+            "key": "boost",
+            "unit": "psi",
+            "finiteCount": 144
+          },
+          {
+            "key": "boost_target",
+            "unit": "psi",
+            "finiteCount": 144
+          },
+          {
+            "key": "accelerator_pedal",
+            "unit": "%",
+            "finiteCount": 144
+          },
+          {
+            "key": "iat",
+            "unit": "°C",
+            "finiteCount": 144
+          },
+          {
+            "key": "afr",
+            "unit": "AFR",
+            "finiteCount": 144
+          },
+          {
+            "key": "rail_pressure",
+            "unit": "psi",
+            "finiteCount": 144
+          },
+          {
+            "key": "wgdc",
+            "unit": "%",
+            "finiteCount": 144
+          },
+          {
+            "key": "timing_correction_cyl_1",
+            "unit": "°",
+            "finiteCount": 144
+          },
+          {
+            "key": "timing_correction_cyl_2",
+            "unit": "°",
+            "finiteCount": 144
+          },
+          {
+            "key": "timing_correction_cyl_3",
+            "unit": "°",
+            "finiteCount": 144
+          },
+          {
+            "key": "timing_correction_cyl_4",
+            "unit": "°",
+            "finiteCount": 144
+          },
+          {
+            "key": "timing_correction_cyl_5",
+            "unit": "°",
+            "finiteCount": 144
+          },
+          {
+            "key": "timing_correction_cyl_6",
+            "unit": "°",
+            "finiteCount": 144
+          }
+        ],
+        "blockers": [
+          "throttle: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "lpfp: no unambiguous finite observations accepted by the mhd channel/unit contract.",
+          "ethanol: no unambiguous finite observations accepted by the mhd channel/unit contract."
+        ]
+      }
+    },
+    {
+      "sampleId": "owned-preset",
+      "provenance": "Existing owned source downloaded through the authenticated owner-checked application link on 1 November 2026; no upload/reprocessing/write",
+      "sha256": "108c39d0c27e434cb8ec574d24a2141ace1b80309c80c533b802a1083fa5a0bf",
+      "bytes": 3369,
+      "sourceMetadata": {
+        "mhdVersionLabelPresent": false,
+        "bm3VersionLabelPresent": false
+      },
+      "baselineResultSha256": "56ba87843ad43cd7a4b9b64af7c4ad1af0abfbe74f3e7f339eb525ed87f79fd8",
+      "candidateResultSha256": "56ba87843ad43cd7a4b9b64af7c4ad1af0abfbe74f3e7f339eb525ed87f79fd8",
+      "resultUnchanged": true,
+      "result": {
+        "error": "Ambiguous or invalid log headers."
+      }
+    }
+  ]
+}
