@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-22T01:57:18.283Z",
+  "status": "pass",
+  "applicationCommit": "5b182b06bf0322f947e5d05cbbf7ce4826b7a918",
+  "unchangedSourceFiles": 645,
+  "historicalArtifactsVerified": 134,
+  "exactHistoricalReviewCopies": 2,
+  "ratificationHistoryUnchanged": true,
+  "localLinksValidated": 230,
+  "sanitizedTextFilesScanned": 12,
+  "credentialPatternHits": 0,
+  "manualScreenshotReview": "8 Production/deployment images inspected; no credentials, auth state or raw subscriber files",
+  "newArtifactsHashed": 15,
+  "documentationOnlyDiff": true,
+  "noUnchangedApplicationSuitesRerun": true,
+  "limits": "Pattern and link checks supplement inspection; historical copied documents retain original relative link bases and are described as byte-exact snapshots."
+}

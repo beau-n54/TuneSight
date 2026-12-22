@@ -1,0 +1,234 @@
+{
+  "observedAt": "2026-12-22T01:50:01.541Z",
+  "canonicalAlias": "https://tunesight-beta.vercel.app",
+  "applicationCommit": "5b182b06bf0322f947e5d05cbbf7ce4826b7a918",
+  "deploymentId": "DuRCSU4jgiZXHbNHKXFT8GSZRriU",
+  "deploymentUrl": "https://tunesight-jsgc2r2cm-beau-n54s-projects.vercel.app",
+  "vercelState": "Ready",
+  "environment": "Production",
+  "commitLinkVerified": true,
+  "nodeMajor": "24.x",
+  "cases": [
+    {
+      "source": "Existing authentic MHD: MHD stage 2+ first pull",
+      "expectedRows": 123,
+      "summary": "38 source-derived intervals; 6 checks; 2 need channels",
+      "sourceRecovered": true,
+      "sections": [
+        {
+          "height": 365.4500122070313,
+          "id": "engineering-summary",
+          "width": 1468.800048828125,
+          "x": 24,
+          "y": 373.5500183105469
+        },
+        {
+          "height": 1679.1875,
+          "id": "primary-engineering-results",
+          "width": 1468.800048828125,
+          "x": 24,
+          "y": 763
+        },
+        {
+          "height": 4492.96240234375,
+          "id": "engineering-telemetry",
+          "width": 1468.800048828125,
+          "x": 24,
+          "y": 2466.1875
+        },
+        {
+          "height": 258.0874938964844,
+          "id": "engineering-evidence",
+          "width": 1468.800048828125,
+          "x": 24,
+          "y": 6983.14990234375
+        },
+        {
+          "height": 485.5750122070313,
+          "id": "engineering-investigation",
+          "width": 1468.800048828125,
+          "x": 24,
+          "y": 7265.23779296875
+        },
+        {
+          "height": 4005.587646484375,
+          "id": "calibration-context",
+          "width": 1468.800048828125,
+          "x": 24,
+          "y": 7774.8125
+        }
+      ],
+      "wholeLogSamples": 123,
+      "selectedPull": {
+        "samples": 47,
+        "originalRows": "42–88",
+        "durationSeconds": 6.33,
+        "rpmRange": [
+          3094,
+          5812
+        ]
+      },
+      "returnedToWholeLog": true,
+      "navigation": [
+        {
+          "name": "Summary",
+          "urlFragment": "engineering-summary"
+        },
+        {
+          "name": "Telemetry Workspace",
+          "urlFragment": "engineering-telemetry"
+        },
+        {
+          "name": "Primary Results",
+          "urlFragment": "primary-engineering-results"
+        },
+        {
+          "name": "Evidence",
+          "urlFragment": "engineering-evidence"
+        },
+        {
+          "name": "Investigation",
+          "urlFragment": "engineering-investigation"
+        },
+        {
+          "name": "Calibration Context",
+          "urlFragment": "calibration-context"
+        }
+      ],
+      "calibrationContext": {
+        "sourceAvailable": true,
+        "observedChannels": 21,
+        "exactDefinitionSourceAdmitted": true,
+        "directRelationships": 0,
+        "relatedSystemRelationships": 13,
+        "sourceDescribedRelationships": 6,
+        "channelsWithoutExactBindings": 21,
+        "tableOccurrences": 12,
+        "platformRuleContractQualified": false
+      }
+    },
+    {
+      "source": "Existing authentic MHD: 2nd pull with new turbo",
+      "expectedRows": 144,
+      "wholeLogSamples": 144,
+      "summary": "42 source-derived intervals; 6 checks; 2 need channels",
+      "sourceRecovered": true,
+      "selectedGear": {
+        "gear": 4,
+        "samples": 24,
+        "originalRows": "103–126",
+        "seconds": [
+          15.025,
+          18.228
+        ],
+        "rpmRange": [
+          5344,
+          6516
+        ]
+      },
+      "returnedToWholeLog": true,
+      "navigation": [
+        {
+          "name": "Summary",
+          "urlFragment": "engineering-summary"
+        },
+        {
+          "name": "Primary Results",
+          "urlFragment": "primary-engineering-results"
+        },
+        {
+          "name": "Telemetry Workspace",
+          "urlFragment": "engineering-telemetry"
+        },
+        {
+          "name": "Evidence",
+          "urlFragment": "engineering-evidence"
+        },
+        {
+          "name": "Investigation",
+          "urlFragment": "engineering-investigation"
+        },
+        {
+          "name": "Calibration Context",
+          "urlFragment": "calibration-context"
+        }
+      ],
+      "sections": [
+        {
+          "height": 365.4500122070313,
+          "id": "engineering-summary",
+          "width": 1468.800048828125,
+          "x": 24,
+          "y": 373.55029296875
+        },
+        {
+          "height": 1679.1875,
+          "id": "primary-engineering-results",
+          "width": 1468.800048828125,
+          "x": 24,
+          "y": 763
+        },
+        {
+          "height": 4492.96240234375,
+          "id": "engineering-telemetry",
+          "width": 1468.800048828125,
+          "x": 24,
+          "y": 2466.1875
+        },
+        {
+          "height": 258.0874938964844,
+          "id": "engineering-evidence",
+          "width": 1468.800048828125,
+          "x": 24,
+          "y": 6983.150207519531
+        },
+        {
+          "height": 485.5750122070313,
+          "id": "engineering-investigation",
+          "width": 1468.800048828125,
+          "x": 24,
+          "y": 7265.237701416016
+        },
+        {
+          "height": 4005.587646484375,
+          "id": "calibration-context",
+          "width": 1468.800048828125,
+          "x": 24,
+          "y": 7774.812698364258
+        }
+      ],
+      "calibrationContext": {
+        "sourceAvailable": true,
+        "observedChannels": 21,
+        "exactDefinitionSourceAdmitted": true,
+        "directRelationships": 0,
+        "relatedSystemRelationships": 13,
+        "sourceDescribedRelationships": 6,
+        "channelsWithoutExactBindings": 21,
+        "platformRuleContractQualified": false,
+        "tableOccurrences": 12
+      }
+    }
+  ],
+  "syntheticRecordsUploaded": false,
+  "subscriberWrites": false,
+  "reprocessing": false,
+  "consoleWarningsAndErrors": [],
+  "deployedNextVersion": "16.4.1",
+  "buildWarnings": [
+    "npm cache-dir environment option warning (twice)",
+    "unrs-resolver@1.11.1 install script not covered by allowScripts",
+    "Existing middleware convention deprecation"
+  ],
+  "buildCompleted": true,
+  "status": "pass",
+  "completedAt": "2026-12-22T01:53:53.324Z",
+  "limitations": [
+    "Bounded authenticated desktop smoke, not exhaustive visual or security acceptance.",
+    "Source recovery and qualified channels observed; original files were not newly downloaded or byte-rehashed in this browser pass.",
+    "Synthetic BM3 validation remains local evidence; no authentic positive BM3 acceptance.",
+    "No raw authentication state, cookies, credentials, private source files or subscriber identifiers are included.",
+    "Two browser instrumentation timeouts during source navigation resolved to the expected populated pages; no captured application console warnings/errors.",
+    "Existing local evidence-loading issue and Calibration restoration warning remain open; current successful source loading does not close those historical issues."
+  ]
+}

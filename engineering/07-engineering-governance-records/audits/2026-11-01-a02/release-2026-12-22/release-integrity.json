@@ -1,0 +1,79 @@
+{
+  "checkedAt": "2026-12-22T01:48:10.802Z",
+  "applicationCommit": "5b182b06bf0322f947e5d05cbbf7ce4826b7a918",
+  "previousRemoteMain": "8b0b413094701c891ee09a2563d8ee9e63d8ec62",
+  "sourceSetSha256": "1016a530dfc2409ab64312be714a90294ebcd8ea761f52fcd0f37e7dbb6d6381",
+  "sourceFilesMatched": 645,
+  "approvedSourceBlobs": [
+    {
+      "path": "app/dashboard/vehicles/[id]/analysis/page.tsx",
+      "reviewedWorkingSha256": "57a468809f67e54030b0d631e0105a66b2e166d22e8f2c7a810e4295ac96282a",
+      "releasedBlobSha256": "0e94f7a2c8f3927f12028c3cf68989124fa167c1cc4df5af6fb440611a4689cd",
+      "equalAfterNormalGitLineEndingNormalization": true
+    },
+    {
+      "path": "lib/analysis/analysisCapabilities.ts",
+      "reviewedWorkingSha256": "dbaa79433c1b41a3a8ed8892a7d5a1988a0be6ef1cb7e7f7f21350f1307d5f3f",
+      "releasedBlobSha256": "d5ec024ac88ab3f41e5290bf480c9e9d0701cbc628a13f1ebe90b275a2bcbbe9",
+      "equalAfterNormalGitLineEndingNormalization": true
+    },
+    {
+      "path": "lib/analysis/analysisWorkspace.test.ts",
+      "reviewedWorkingSha256": "2c45efd19ac907a455ea7ff8fba438d68aafcbcab452235a6dae3faa7413fb73",
+      "releasedBlobSha256": "3fde0f485edca35e77ffdf1210ae20c198242ed44fae2a2b0de2e6152f933603",
+      "equalAfterNormalGitLineEndingNormalization": true
+    },
+    {
+      "path": "lib/analysis/analysisWorkspace.ts",
+      "reviewedWorkingSha256": "fb4f571f0322ab82cf1acda03ab0c9b123a600800f826fdd4e9fa0196f5c9283",
+      "releasedBlobSha256": "0c698682d269df4e61b6e89aca42f0954076b0e3e2422597ef72f994cf6a1696",
+      "equalAfterNormalGitLineEndingNormalization": true
+    },
+    {
+      "path": "lib/analysis/loggerDispatchRegression.test.ts",
+      "reviewedWorkingSha256": "53d5d939ad65fb629d13b792fb2c47a9ec165bd77beb36dc2eb30f9b45c04b56",
+      "releasedBlobSha256": "53d5d939ad65fb629d13b792fb2c47a9ec165bd77beb36dc2eb30f9b45c04b56",
+      "equalAfterNormalGitLineEndingNormalization": true
+    },
+    {
+      "path": "lib/analysis/sourceInterpretation.test.ts",
+      "reviewedWorkingSha256": "a778c5d59f0ff768d6768f8a7ce36b654aa2221029a0cfd05af7d20905140902",
+      "releasedBlobSha256": "a778c5d59f0ff768d6768f8a7ce36b654aa2221029a0cfd05af7d20905140902",
+      "equalAfterNormalGitLineEndingNormalization": true
+    },
+    {
+      "path": "lib/analysis/sourceInterpretation.ts",
+      "reviewedWorkingSha256": "447550414a3c2e6835c4d7e5bc7003a6d4b87b521b76c110d022d1b15fdcc482",
+      "releasedBlobSha256": "447550414a3c2e6835c4d7e5bc7003a6d4b87b521b76c110d022d1b15fdcc482",
+      "equalAfterNormalGitLineEndingNormalization": true
+    },
+    {
+      "path": "lib/logging/translator.test.ts",
+      "reviewedWorkingSha256": "2b6dbd885e5c324462c5cec9efc202adba5b1cff2ebbb6fc2015809584cccc6e",
+      "releasedBlobSha256": "2b6dbd885e5c324462c5cec9efc202adba5b1cff2ebbb6fc2015809584cccc6e",
+      "equalAfterNormalGitLineEndingNormalization": true
+    },
+    {
+      "path": "lib/logging/translator.ts",
+      "reviewedWorkingSha256": "34b58577b02671880b439ff090b55eb14b50de7d2ea5f061e4dc8bd8d64646ba",
+      "releasedBlobSha256": "18616a7dc2b115efcfe5f1e933c4ce80f840905300861731b82ec2d0145e63fb",
+      "equalAfterNormalGitLineEndingNormalization": true
+    }
+  ],
+  "unrelatedWorktreesUnchanged": 6,
+  "protectedFilesUnchanged": 38,
+  "stashUnchanged": true,
+  "historicalReviews": [
+    {
+      "originalPath": "engineering/07-engineering-governance-records/audits/2026-11-01-a02/README.md",
+      "preservedPath": "historical/review-at-release.md",
+      "sha256": "4b72786af0b5fde57739b47c401bd124700ea4bd5002cb582d791b65b06ce38e"
+    },
+    {
+      "originalPath": "engineering/07-engineering-governance-records/engineering-project-status.md",
+      "preservedPath": "historical/project-status-at-release.md",
+      "sha256": "90f494bcea214e68a4b9ecd6b8f2225a4cb0dbbc02c55c79393ae70d25938d8c"
+    }
+  ],
+  "notes": "Git normalizes source line endings only; raw historical audit bytes were verified exact in the application commit. No implementation edits after review."
+}

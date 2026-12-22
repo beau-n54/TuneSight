@@ -6,7 +6,7 @@ This document forms part of TuneSight's Engineering Governance Framework.
 
 **Status:** Active Living Record
 
-**Last Updated:** 1 November 2026
+**Last Updated:** 22 December 2026
 
 
 
@@ -64,13 +64,13 @@ Architecture specifications answer what each Engineering Domain is. Work Package
 
 The rewritten Engineering Architecture Bible completed Constitutional Audit, Founder Amendment Pass, Editorial Amendment Pass, Founder Review and explicit Founder Ratification. It is now the authoritative architectural reference for TuneSight.
 
-**Current Engineering Phase:** A01 Next dependency-security correction released and verified on 31 October 2026, closed only within its approved Next advisory scope. Approved Analysis presentation under TS-RAT-029 is preserved. R02–R03, R01 and Security/Trust retain their historical TS-RAT-028/027/026 scopes; wider project and functional gates remain open.
+**Current Engineering Phase:** A02 released and verified on 22 December 2026, closed only for the bounded BM3 dispatch defect and authorised read-time Analysis consistency correction. A01 retains only its approved Next advisory closure. Approved Analysis presentation under TS-RAT-029 and Security/Trust/R01/R02–R03 scopes under TS-RAT-026/027/028 remain unchanged; wider programme gates remain open.
 
-**Current Active Work Package:** A02 only: the reproduced BM3 logger-dispatch correction, authorised by Beau on 1 November 2026. The revised translator and subsequently authorised narrow read-time Analysis data/finding-selection correction are prepared in an isolated branch for review. No visual/layout/label/control change, commit, push, deployment, subscriber-result rewrite or existing-record reprocessing is authorised.
+**Current Active Work Package:** A02 release and documentation closure only, explicitly authorised by Beau. Application commit `5b182b06bf0322f947e5d05cbbf7ce4826b7a918` is released and its Production smoke passed. This documentation checkpoint records the outcome; no further implementation, visual UI change, migration, subscriber rewrite or historical-result reprocessing is authorised.
 
 **Current Objective:** Preserve the approved shared Analysis UI and current functionality/security alongside the accepted Calibration baseline; retain explicit cylinder-count, diagnostic, exact-handoff and other unfinished programme boundaries.
 
-**Next Authorised Objective:** Return the bounded A02 correction and its evidence to Beau and Bob for review. Release and any later durable reprocessing require separate authority. R04–R05 and other backlog items retain their existing unresolved boundaries; no broader closure is granted.
+**Next Authorised Objective:** Report the documentation-only commit and any separate automatic deployment outcome, then stop. No new work package is authorised. Authentic positive BM3 acceptance, historical-result follow-up, assessed unpatched production/development advisories and existing limitations remain open for a later bounded decision.
 
 **Next Subsystem Definition:** No subsystem is newly authorised. U2–U6 are complete within R02. Broader Analysis/Explanation, professional server revisions, physical bridge/mobile qualification, commercial and launch work retain separate gates.
 
@@ -151,7 +151,23 @@ Standards define stable, assessable and implementation-independent obligations. 
 
 ---
 
+## A02 Release Closure — 22 December 2026
+
+The [final sanitised receipt](audits/2026-11-01-a02/release-2026-12-22/RELEASE-RECORD.md) records Beau's explicit release authority, exact reviewed source hashes, normal fast-forward integration and application commit `5b182b06bf0322f947e5d05cbbf7ce4826b7a918`. Vercel [DuRCSU4jgiZXHbNHKXFT8GSZRriU](https://vercel.com/beau-n54s-projects/tunesight/DuRCSU4jgiZXHbNHKXFT8GSZRriU) was **Ready / Production** with canonical `tunesight-beta.vercel.app` mapped to that exact commit; deployed build reports Next 16.4.1 and Node 24.x settings. Any later documentation-only automatic deployment is a separate checkpoint, not this application verification.
+
+Authenticated Production smoke passed on the existing 123-/144-row MHD sources: populated charts, 47-row pull and 24-row fourth-gear selection, return to whole log, all six section links and the approved stacked full-width sections. Both source-evidence views loaded 21 observed channels and admitted Definition/XDF evidence; exact bindings and platform diagnostic qualification remain limited. No new regression or captured console error was observed. Unchanged November 493-test/20-channel/type/lint evidence and completed December preflight were reused; no broad suite was rerun for documentation.
+
+**A02 closes only the bounded dispatch defect and approved read-time consistency scope. Authentic positive BM3 acceptance remains outstanding. Historical stored results were not rewritten, deleted or reprocessed.** No visual UI, dependency, configuration, migration, authentication/RLS, ownership or evidence-authority change was introduced. Synthetic BM3 acceptance evidence remains local; malformed duplicate-header files remain rejection evidence.
+
+The assessed but unpatched Next/ws/semver production advisories and earlier development advisories remain open with the [recorded applicability](audits/2026-11-01-a02/preflight-2026-12-22/advisory-assessment.json). No reachable release blocker was demonstrated under the assessed configuration; this is not a clean security audit or a waiver. The local evidence-loading issue, Calibration restoration warning, missing exact bindings/diagnostics, broader historical-result/versioning work and other programme limitations remain open. Successful source loading does not close them.
+
+Earlier reviews remain dated history, including the [byte-exact pre-release status snapshot](audits/2026-11-01-a02/release-2026-12-22/historical/project-status-at-release.md). The [execution note](engineering-ratification-register.md#a02-release-execution-note-22-december-2026) does not allocate a ratification ID or expand prior ratification. Unrelated worktrees, 38 protected files and stash were preserved. No other work package is started or newly authorised.
+
+---
+
 ## A02 Logger Dispatch — Local Review, 1 November 2026
+
+**Historical pre-release snapshot:** the statements below describe 1 November only. Current release status is recorded immediately above.
 
 The [current A02 review](audits/2026-11-01-a02/README.md) covers the unchanged revised BM3 dispatcher plus Beau's subsequently authorised narrow read-time Analysis consistency correction. Baseline remains `8b0b413094701c891ee09a2563d8ee9e63d8ec62` on isolated branch `codex/a02-bm3-dispatch`. No commit, push or deployment has occurred. Earlier rejected, revised, final-verification and comparison evidence remains preserved as dated history.
 
@@ -759,7 +775,7 @@ THOR and MHD orange remain independent physical-validation targets. The Founder-
 
 ### Next Authorised Objective
 
-Security and Trust, R01 and R02–R03 remain complete within TS-RAT-026/027/028. Return the R02–R03 closure evidence to Founder and Bob. R04 and every later programme require a new bounded instruction; no future implementation is authorised by this record.
+Security and Trust, R01 and R02–R03 remain complete within TS-RAT-026/027/028. A02 is released and verified only within the bounded dispatch and approved read-time consistency scope recorded in the 22 December closure above. Report the documentation checkpoint and separate automatic deployment outcome, then stop. R04 and every other programme require a new bounded instruction; no further implementation or subscriber reprocessing is authorised by this record.
 
 ---
 

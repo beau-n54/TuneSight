@@ -1,0 +1,97 @@
+{
+  "recordedAt": "2026-12-22T01:57:18.281Z",
+  "algorithm": "SHA-256",
+  "artifacts": [
+    {
+      "path": "github-deployment-status.json",
+      "sha256": "7c6420a330e172e97060d817701bfa687c20bcfedcc2c422a9fd7ba71fcd912d",
+      "bytes": 326
+    },
+    {
+      "path": "historical/project-status-at-release.md",
+      "sha256": "90f494bcea214e68a4b9ecd6b8f2225a4cb0dbbc02c55c79393ae70d25938d8c",
+      "bytes": 99700
+    },
+    {
+      "path": "historical/README.md",
+      "sha256": "5fdbf6cd50f2c25a8bf3280eda9461d468a0f814b1462d410e527cb724edc96e",
+      "bytes": 840
+    },
+    {
+      "path": "historical/review-at-release.md",
+      "sha256": "4b72786af0b5fde57739b47c401bd124700ea4bd5002cb582d791b65b06ce38e",
+      "bytes": 4479
+    },
+    {
+      "path": "production-verification.json",
+      "sha256": "b37063d98b13275e33f991888f7f20cc82784a7904722f7b6f33269202aefabe",
+      "bytes": 7058
+    },
+    {
+      "path": "release-integrity.json",
+      "sha256": "e42e6d066335a838aa91a8e8b3882cb366775ca7c00ef5998495ed6a330e581c",
+      "bytes": 4017
+    },
+    {
+      "path": "RELEASE-RECORD.md",
+      "sha256": "e605ef5d68834785eedcd77c516e57e29a5a303b4573407197896f1aabc546c2",
+      "bytes": 11058
+    },
+    {
+      "path": "ui/application-deployment-ready.png",
+      "sha256": "f31764ba4876418917bbeed07ede4b23d709857d24922ba90f942ddec88c1b75",
+      "bytes": 125536
+    },
+    {
+      "path": "ui/mhd-123-calibration-context.png",
+      "sha256": "14f5d8ab5e155b04e581ff83b6efc5becbbf2c1f57c4f7855100e795e001b8f6",
+      "bytes": 105189
+    },
+    {
+      "path": "ui/mhd-123-populated-charts.png",
+      "sha256": "a076611dd82364e5a219f8675b44ec991db4a6c02d56b15249537e874f934800",
+      "bytes": 118254
+    },
+    {
+      "path": "ui/mhd-123-selected-pull.png",
+      "sha256": "ec5d6d19b23f462cab038d64371331277b5c2eeb6ae9c0d04887af558d63d6f6",
+      "bytes": 122388
+    },
+    {
+      "path": "ui/mhd-123-stacked-summary.png",
+      "sha256": "661e3fb096c6778e78cf9e1ead0e5e275bc8612473e384bdedf2e630a505a414",
+      "bytes": 102966
+    },
+    {
+      "path": "ui/mhd-144-gear-controls.png",
+      "sha256": "9c8616a04b63964ad63b2ea30ac1483d1d483fb27a2b4fb8a89b31c06f44305c",
+      "bytes": 115579
+    },
+    {
+      "path": "ui/mhd-144-selected-fourth-gear.png",
+      "sha256": "2f4d3c7863d382db39713a07e0935c459980d7eb9328f3e9ac5882449516b30f",
+      "bytes": 119983
+    },
+    {
+      "path": "ui/mhd-144-whole-log.png",
+      "sha256": "a2a62d3cd8bf1cf1060c5a7e9bef6dc648cd59f1854f2d92f239b7c0f36ce046",
+      "bytes": 121167
+    }
+  ],
+  "reviewIndex": {
+    "path": "../README.md",
+    "sha256": "15dfe0c7ba0966dd5baf4dcb80ceb2c39e2a2dca12c7dc179519b7922cd6f46f"
+  },
+  "documentHashes": [
+    {
+      "path": "engineering/07-engineering-governance-records/engineering-project-status.md",
+      "normalization": "UTF-8; CRLF normalized to LF, as in committed Git source",
+      "sha256": "03ad7123b2a82c115de4def4d59d6e8641f1887d4b74ff73741c88647e402495"
+    },
+    {
+      "path": "engineering/07-engineering-governance-records/engineering-ratification-register.md",
+      "normalization": "UTF-8; CRLF normalized to LF, as in committed Git source",
+      "sha256": "6d5df7125a4c1ac0656d0d4b2d45aa0e4bf60e7d4c5c49815cc65a96a833a014"
+    }
+  ]
+}

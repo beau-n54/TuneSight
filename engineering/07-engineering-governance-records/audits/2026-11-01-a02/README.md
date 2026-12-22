@@ -1,3 +1,9 @@
+## Release status — 22 December 2026
+
+**A02 released and verified; closed only within the approved dispatch and read-time consistency scope.** See the [final receipt](release-2026-12-22/RELEASE-RECORD.md) for application commit, exact Production mapping, smoke results and open limitations. The body below is the preserved **1 November pre-release review**, not current release authority or deployment status. Its [byte-exact original](release-2026-12-22/historical/review-at-release.md) and all earlier validation remain dated history. Authentic positive BM3 acceptance, durable historical-result follow-up and assessed unpatched advisories remain open. No other package is started.
+
+---
+
 # A02 BM3 logger-dispatch correction — current review record
 
 **1 November 2026 (AEST): prepared locally for review only.** The revised parser is unchanged. Beau has now authorised and the candidate implements the narrow read-time Analysis consistency correction needed for affected source/historical-result combinations. It resolves the demonstrated current-view disagreement without changing historical records. No release, commit, push or deployment is authorised or performed.
